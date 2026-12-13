@@ -3,177 +3,356 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCNA Fresher Mock Interview – Voice Practice</title>
-<meta name="claude:search" content="A mock interview practice tool for CCNA freshers. It asks 10 networking questions (OSI, VLAN, subnetting, DHCP, STP, NAT and more), takes spoken or typed answers, then scores each answer out of 10, lists mistakes, shows the correct model answer and gives an overall score at the end. Dark themed quiz-style page; also called a networking interview trainer.">
+<title>NetPrep – CCNA Fresher Mock Interview</title>
+<meta name="claude:search" content="A CCNA fresher mock interview practice site with an animated doll interviewer who asks 25 networking questions per session. You pick topics (routing, switching, security, IPv6, cables and topologies and more) or paste a job description and company name to get an automatic interview plan, answer by voice or typing, and get a score out of 10, mistakes, the model answer and an overall result. Light cream and indigo design; also called a networking interview trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0f172a; --card:#1e293b; --card2:#273449; --text:#e2e8f0; --muted:#94a3b8;
-    --accent:#38bdf8; --good:#34d399; --bad:#f87171; --warn:#fbbf24; --line:#334155;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-  header h1{font-size:1.15rem;margin:0;letter-spacing:.2px}
-  header h1 span{color:var(--accent)}
-  .pill{font-size:.8rem;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
-  h2{margin:0 0 8px;font-size:1.5rem}
-  h3{margin:0 0 8px;font-size:1rem;color:var(--accent)}
-  p{margin:8px 0}
-  .muted{color:var(--muted)}
-  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-weight:600;transition:.15s}
-  .btn{background:var(--accent);color:#04202e}
-  .btn:hover{filter:brightness(1.1)}
-  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-  .btn.ghost:hover{background:var(--card2)}
-  .btn.rec{background:var(--bad);color:#2a0606}
-  .btn:disabled{opacity:.4;cursor:not-allowed}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
-  .progress div{height:100%;background:var(--accent);transition:width .3s}
-  .qtext{font-size:1.3rem;font-weight:600;margin:6px 0 16px}
-  textarea{width:100%;min-height:130px;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical}
-  textarea:focus{outline:2px solid var(--accent);border-color:transparent}
-  .timer{font-variant-numeric:tabular-nums;font-size:1.1rem;color:var(--muted);min-width:56px}
-  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px;animation:pulse 1s infinite}
-  @keyframes pulse{50%{opacity:.25}}
-  .hidden{display:none!important}
-  .score-big{font-size:3rem;font-weight:800;line-height:1}
-  .score-big small{font-size:1.2rem;color:var(--muted);font-weight:600}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-  .chip{font-size:.85rem;padding:5px 10px;border-radius:8px;border:1px solid}
-  .chip.ok{color:var(--good);border-color:#14614a;background:#0f2a24}
-  .chip.no{color:var(--bad);border-color:#7a2b2b;background:#2c1517}
-  .box{background:var(--card2);border-radius:10px;padding:14px;margin:10px 0}
-  .box.good{border-left:4px solid var(--good)}
-  .box.bad{border-left:4px solid var(--bad)}
-  .box.model{border-left:4px solid var(--accent)}
-  ul{margin:6px 0 6px 18px;padding:0}
-  li{margin:4px 0}
-  .transcript{white-space:pre-wrap;color:var(--muted);font-style:italic}
-  table{width:100%;border-collapse:collapse;margin-top:8px}
-  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:.92rem}
-  th{color:var(--muted);font-weight:600}
-  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:80px}
-  .bar i{display:block;height:100%}
-  .grade{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;margin-top:10px}
-  .note{font-size:.85rem;color:var(--warn);margin-top:8px}
-  details summary{cursor:pointer;color:var(--accent);margin-top:8px}
-  @media(max-width:520px){h2{font-size:1.25rem}.qtext{font-size:1.1rem}}
+:root{
+  --bg:#f6f1e7; --paper:#fffdf8; --ink:#17203d; --muted:#6b7390; --line:#e6dfcf;
+  --indigo:#3b2fcf; --indigo-d:#2a20a6; --indigo-l:#ecebff;
+  --coral:#ff6a4d; --good:#12a37f; --good-l:#dcf6ee; --warn:#e8a200; --warn-l:#fff3d1; --bad:#e5484d; --bad-l:#ffe5e5;
+  --shadow:0 1px 0 #fff inset,0 10px 30px -12px rgba(23,32,61,.25);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;
+  background-image:radial-gradient(circle at 12% 8%,#ffe9d6 0,transparent 32%),radial-gradient(circle at 92% 2%,#e3e1ff 0,transparent 34%)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:1.35rem;display:flex;gap:10px;align-items:center}
+.brand i{font-style:normal;background:var(--indigo);color:#fff;border-radius:10px;padding:2px 9px;font-size:1rem}
+.brand small{font-family:"DM Sans";font-weight:500;color:var(--muted);font-size:.85rem}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--muted)}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--indigo);color:#fff;font-weight:700;border-radius:14px;padding:13px 22px;box-shadow:0 8px 18px -8px var(--indigo);transition:.15s}
+.btn:hover{background:var(--indigo-d);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.coral{background:var(--coral);box-shadow:0 8px 18px -8px var(--coral)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:#fff;transform:none}
+.btn.sm{padding:8px 14px;font-size:.9rem;border-radius:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+label.f{display:block;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--indigo-l);border-color:var(--indigo)}
+textarea{resize:vertical;min-height:110px}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.85rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.chip.ok{background:var(--good-l);border-color:#a8e5d0;color:#066a50}
+.chip.no{background:var(--bad-l);border-color:#f7bcbc;color:#9c1f24}
+.chip.mix{background:var(--indigo-l);border-color:#d3d0ff;color:var(--indigo-d);font-weight:700}
+
+/* ---------- HOME ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-bottom:22px}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--coral);position:relative}
+.hero p{font-size:1.08rem;color:#3b4366;max-width:520px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-family:Fraunces;font-size:1.4rem}
+.stat span{font-size:.8rem;color:var(--muted)}
+.setup .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin:6px 0 14px;background:#efe9da;padding:5px;border-radius:14px;width:fit-content}
+.tab{background:transparent;padding:9px 16px;border-radius:10px;font-weight:700;color:var(--muted)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tcard{text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;transition:.15s;position:relative;display:flex;flex-direction:column;gap:3px}
+.tcard:hover{border-color:#c9c4f5;transform:translateY(-2px)}
+.tcard .ico{font-size:1.6rem}
+.tcard b{font-size:.98rem}
+.tcard small{color:var(--muted);font-size:.78rem;line-height:1.3}
+.tcard em{font-style:normal;font-size:.75rem;color:var(--indigo);font-weight:700;margin-top:4px}
+.tcard.on{border-color:var(--indigo);background:var(--indigo-l)}
+.tcard.on::after{content:"✓";position:absolute;top:10px;right:12px;background:var(--indigo);color:#fff;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.quick{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.mixbox{background:#fff;border:1.5px dashed #cfc8b3;border-radius:14px;padding:14px;margin-top:16px}
+.mixbox h3{font-size:1.05rem;margin-bottom:8px}
+.why{font-size:.9rem;color:#3b4366;background:var(--warn-l);border-radius:12px;padding:10px 13px;margin-top:12px}
+.startrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.startrow label{font-size:.9rem;color:var(--muted)}
+
+/* ---------- DOLL ---------- */
+.dollbox{position:relative;display:flex;flex-direction:column;align-items:center}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink);min-height:84px;width:100%;margin-bottom:18px}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-12px;width:22px;height:22px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.btag{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:3px}
+.btext{font-weight:500;font-size:1.02rem}
+.doll{width:min(250px,60vw);filter:drop-shadow(0 14px 14px rgba(23,32,61,.18))}
+.doll .halo{fill:#ffe0d2}
+.doll .ring{fill:none;stroke:var(--coral);stroke-width:4;opacity:0;transform-origin:110px 130px;transform-box:fill-box}
+.listening .ring{animation:ringp 1.2s infinite}
+@keyframes ringp{0%{opacity:.8;transform:scale(.92)}100%{opacity:0;transform:scale(1.1)}}
+.doll .float{animation:flt 4s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-4px)}}
+.doll .hair{fill:#2a1a18}
+.doll .skin{fill:#f3c4a0}
+.doll .blazer{fill:var(--indigo)}
+.doll .lap{fill:var(--indigo-d)}
+.doll .shirt{fill:#fff}
+.doll .badge{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+.doll .badge-t{font:800 7px DM Sans,sans-serif;fill:var(--ink)}
+.doll .lan{stroke:var(--coral);stroke-width:3;fill:none}
+.doll .eye-w{fill:#fff;stroke:#2a1a18;stroke-width:1.2}
+.doll .pupil{fill:#2a1a18}
+.doll .shine{fill:#fff}
+.doll .brow{fill:none;stroke:#2a1a18;stroke-width:3;stroke-linecap:round;transition:d .25s}
+.doll .cheek{fill:#ff9a8b;opacity:.45}
+.doll .nose{fill:none;stroke:#d79c7a;stroke-width:2.2;stroke-linecap:round}
+.doll .mouth{fill:none;stroke:#8b2c3b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.doll .mouth.open{fill:#7a2231}
+.doll .mouth.smile{fill:#fff}
+.doll .headset{fill:none;stroke:#1d2540;stroke-width:6;stroke-linecap:round}
+.doll .cup{fill:#1d2540}
+.doll .mic{fill:none;stroke:#1d2540;stroke-width:3;stroke-linecap:round}
+.doll .mictip{fill:var(--coral)}
+.doll .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.08)}}
+.nameplate{margin-top:6px;font-family:Fraunces;font-weight:800}
+.nameplate small{display:block;font-family:"DM Sans";font-weight:500;color:var(--muted);text-align:center}
+
+/* ---------- INTERVIEW ---------- */
+.ivgrid{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+.ivleft{position:sticky;top:12px}
+.progress{display:flex;gap:3px;margin-bottom:14px}
+.progress i{flex:1;height:7px;border-radius:9px;background:#e4dccb}
+.progress i.done{background:var(--indigo)}
+.progress i.now{background:var(--coral)}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qtitle{font-family:Fraunces;font-size:1.45rem;font-weight:600;line-height:1.25;margin:4px 0 16px}
+.microw{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.mic{width:72px;height:72px;border-radius:50%;background:var(--indigo);color:#fff;font-size:1.8rem;display:grid;place-items:center;box-shadow:0 10px 22px -8px var(--indigo);position:relative;transition:.15s}
+.mic:hover{transform:scale(1.05)}
+.mic.rec{background:var(--bad);box-shadow:0 10px 22px -8px var(--bad)}
+.mic.rec::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--bad);animation:ringp 1.1s infinite}
+.timer{font-variant-numeric:tabular-nums;font-size:1.5rem;font-weight:700}
+.status{font-size:.9rem;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-right:6px;animation:blk 1s infinite}
+@keyframes blk{50%{opacity:.2}}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted);margin-top:8px}
+.fbhead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.ringscore{position:relative;width:96px;height:96px;flex:none}
+.ringscore svg{transform:rotate(-90deg)}
+.ringscore b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fraunces;font-size:1.6rem}
+.ringscore b small{font-size:.7rem;color:var(--muted);display:block;text-align:center;margin-top:-6px}
+.box{border-radius:14px;padding:14px 16px;margin:12px 0;border:1px solid}
+.box h4{margin:0 0 6px;font-size:.95rem}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:4px 0}
+.box.good{background:var(--good-l);border-color:#a8e5d0}
+.box.bad{background:var(--bad-l);border-color:#f7bcbc}
+.box.model{background:var(--indigo-l);border-color:#d3d0ff}
+.box.tip{background:var(--warn-l);border-color:#f3dc92}
+.say{white-space:pre-wrap;background:#faf6ec;border-radius:12px;padding:12px;color:#454d6f;font-style:italic;margin:6px 0}
+
+/* ---------- RESULT ---------- */
+.resgrid{display:grid;grid-template-columns:320px 1fr;gap:22px}
+.bigring{position:relative;width:200px;height:200px;margin:8px auto}
+.bigring svg{transform:rotate(-90deg)}
+.bigring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fraunces;font-size:2.8rem;text-align:center;line-height:1}
+.bigring b small{display:block;font-family:"DM Sans";font-size:.85rem;color:var(--muted);font-weight:500}
+.grade{display:inline-block;padding:7px 16px;border-radius:999px;font-weight:800;color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);font-size:.92rem}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.bar{height:9px;background:#ece5d4;border-radius:9px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:9px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+.note{font-size:.85rem;color:#8a5a00}
+
+@media(max-width:860px){
+  .hero,.ivgrid,.resgrid{grid-template-columns:1fr}
+  .ivleft{position:static}
+  .setup .grid2{grid-template-columns:1fr}
+  .doll{width:170px}
+  .bubble{min-height:70px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>🎤 <span>CCNA</span> Fresher Mock Interview</h1>
+  <div class="top">
+    <div class="brand"><i>Net</i>Prep <small>CCNA fresher mock interview</small></div>
     <div class="pill" id="bestPill">Best: –</div>
-  </header>
+  </div>
 
-  <!-- INTRO -->
-  <section id="intro" class="card">
-    <h2>Interview ku ready ah?</h2>
-    <p class="muted">10 CCNA fresher questions. Question-ah kelunga, mic-la answer pannunga (English / Tanglish technical words-oda). Every answer-ku marks, mistakes, correct answer kidaikum. Kadaisila overall score.</p>
-    <div class="box">
-      <h3>How it works</h3>
-      <ul>
-        <li>🔊 <b>Listen</b> – interviewer question-ah voice-la padikum (optional).</li>
-        <li>🎙️ <b>Record</b> – Start press pannitu answer sollunga. Stop pannunga.</li>
-        <li>✏️ Transcript-la speech mistakes irundha neengale edit pannikalam.</li>
-        <li>📊 <b>Analyse</b> – marks /10, enna miss pannunga, correct answer.</li>
-      </ul>
-    </div>
-    <p class="note" id="srWarn"></p>
-    <div class="row" style="margin-top:14px">
-      <button class="btn" id="startBtn">Start Interview</button>
-      <label class="muted"><input type="checkbox" id="ttsToggle" checked> Question-ah voice-la read pannu</label>
-    </div>
-  </section>
-
-  <!-- QUESTION -->
-  <section id="qView" class="hidden">
-    <div class="progress"><div id="progBar" style="width:0"></div></div>
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <span class="pill" id="qCount">Question 1 / 10</span>
-        <span class="pill" id="qTopic"></span>
-      </div>
-      <div class="qtext" id="qText"></div>
-      <div class="row" style="margin-bottom:12px">
-        <button class="btn ghost" id="speakBtn">🔊 Repeat question</button>
-        <button class="btn" id="recBtn">🎙️ Start Answering</button>
-        <span class="timer" id="timer">0:00</span>
-        <span id="recStatus" class="muted"></span>
-      </div>
-      <textarea id="answerBox" placeholder="Mic press pannitu pesunga — ingae transcript varum. Type pannavum mudiyum."></textarea>
-      <div class="row" style="margin-top:12px;justify-content:space-between">
-        <button class="btn ghost" id="skipBtn">Skip (0 marks)</button>
-        <button class="btn" id="submitBtn">Submit &amp; Analyse →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEEDBACK -->
-  <section id="fbView" class="hidden">
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:flex-start">
-        <div>
-          <span class="pill" id="fbCount"></span>
-          <div class="qtext" id="fbQ" style="margin-top:10px;font-size:1.1rem"></div>
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="hero">
+      <div>
+        <h1>Interview-ku <em>ready</em> ah? Priya kelvi kekkura.</h1>
+        <p>Every session = <b>25 questions</b>. Topic neengale choose pannunga, illa unga <b>Job Description + Company</b> kuduthaa naane interview plan pannuren. Voice-la answer sollunga – marks, mistakes, correct answer ellam kidaikkum.</p>
+        <div class="stats">
+          <div class="stat"><b id="statQ">93</b><span>questions</span></div>
+          <div class="stat"><b>12</b><span>topics</span></div>
+          <div class="stat"><b>25</b><span>per session</span></div>
         </div>
-        <div class="score-big" id="fbScore"></div>
+      </div>
+      <div class="dollbox" id="dollHome"></div>
+    </div>
+
+    <div class="card setup">
+      <div class="grid2">
+        <div>
+          <label class="f" for="company">Company (optional)</label>
+          <input type="text" id="company" list="companies" placeholder="e.g. TCS, Cisco, Airtel, Zoho…" autocomplete="off">
+          <datalist id="companies">
+            <option>TCS</option><option>Infosys</option><option>Wipro</option><option>HCL</option><option>Cognizant</option>
+            <option>Tech Mahindra</option><option>Accenture</option><option>Capgemini</option><option>Cisco</option>
+            <option>Juniper</option><option>Palo Alto Networks</option><option>Fortinet</option><option>Airtel</option>
+            <option>Jio</option><option>Tata Communications</option><option>Amazon</option><option>Microsoft</option>
+            <option>Zoho</option><option>HDFC Bank</option><option>Aruba</option>
+          </datalist>
+        </div>
+        <div>
+          <label class="f" for="role">Role</label>
+          <select id="role">
+            <option value="ne">Network Engineer (Fresher)</option>
+            <option value="noc">NOC / L1 Support Engineer</option>
+            <option value="sec">Network Security Engineer</option>
+            <option value="wl">Wireless Network Engineer</option>
+            <option value="cloud">Network Automation / Cloud Engineer</option>
+            <option value="sys">System / Helpdesk Engineer</option>
+          </select>
+        </div>
       </div>
 
-      <h3>Un answer</h3>
-      <div class="box transcript" id="fbTranscript"></div>
-      <div class="muted" id="fbStats"></div>
+      <div class="tabs">
+        <button class="tab on" data-tab="jd">🎯 Auto from JD</button>
+        <button class="tab" data-tab="topics">📚 Choose topics</button>
+      </div>
 
-      <h3 style="margin-top:16px">Concepts check</h3>
-      <div class="chips" id="fbChips"></div>
+      <div id="tabJd">
+        <label class="f" for="jd">Paste the Job Description</label>
+        <textarea id="jd" placeholder="Paste JD here… (responsibilities, skills required – OSPF, VLAN, firewall, troubleshooting…)"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn coral sm" id="buildBtn">✨ Build my interview</button></div>
+        <div class="why hidden" id="whyBox"></div>
+      </div>
 
-      <div class="box good" id="fbGoodBox"><b>✅ Nalla sonna points</b><ul id="fbGood"></ul></div>
-      <div class="box bad" id="fbBadBox"><b>❌ Mistakes / Miss pannunga</b><ul id="fbBad"></ul></div>
-      <div class="box model"><b>📘 Correct / Model answer</b><p id="fbModel"></p></div>
-      <div class="box"><b>💡 Interview tip</b><p id="fbTip"></p></div>
+      <div id="tabTopics" class="hidden">
+        <div class="quick">
+          <button class="btn ghost sm" id="allBtn">Select all</button>
+          <button class="btn ghost sm" id="clearBtn">Clear</button>
+          <button class="btn ghost sm" id="basicBtn">Basics pack</button>
+        </div>
+        <div class="tgrid" id="topicGrid"></div>
+      </div>
 
-      <div class="row" style="justify-content:flex-end;margin-top:14px">
-        <button class="btn ghost" id="retryBtn">Retry this question</button>
-        <button class="btn" id="nextBtn">Next →</button>
+      <div class="mixbox">
+        <h3>Your interview mix</h3>
+        <div class="chips" id="mixChips"></div>
+        <div class="note" id="mixNote"></div>
+      </div>
+
+      <div class="startrow">
+        <label><input type="checkbox" id="ttsToggle" checked> Priya voice-la question kekkanum 🔊</label>
+        <button class="btn" id="startBtn">Start 25-question interview →</button>
+      </div>
+      <p class="note hidden" id="srWarn"></p>
+    </div>
+  </section>
+
+  <!-- ================= INTERVIEW ================= -->
+  <section id="iv" class="hidden">
+    <div class="ivgrid">
+      <div class="ivleft">
+        <div class="dollbox" id="dollIv"></div>
+      </div>
+      <div>
+        <div class="progress" id="prog"></div>
+
+        <div class="card" id="askPanel">
+          <div class="qhead">
+            <span class="pill" id="qCount"></span>
+            <span class="pill" id="qTopic"></span>
+          </div>
+          <div class="qtitle" id="qText"></div>
+          <div class="microw">
+            <button class="mic" id="recBtn" title="Start / stop answering">🎙️</button>
+            <div><div class="timer" id="timer">0:00</div><div class="status" id="recStatus">Mic press pannitu pesunga</div></div>
+            <button class="btn ghost sm" id="speakBtn" style="margin-left:auto">🔊 Repeat</button>
+          </div>
+          <textarea id="answerBox" placeholder="Transcript ingae varum. Type pannavum, edit pannavum mudiyum."></textarea>
+          <div class="hint">Tip: 1–2 minute-la, "what it is → how it works → example" order-la sollunga.</div>
+          <div class="actions">
+            <div class="row" style="display:flex;gap:8px">
+              <button class="btn ghost sm" id="skipBtn">Skip</button>
+              <button class="btn ghost sm" id="endBtn">End interview</button>
+            </div>
+            <button class="btn" id="submitBtn">Submit &amp; Analyse →</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="fbPanel">
+          <div class="fbhead">
+            <div>
+              <span class="pill" id="fbCount"></span>
+              <div class="qtitle" id="fbQ" style="font-size:1.15rem;margin:10px 0 0"></div>
+            </div>
+            <div class="ringscore" id="fbRing"></div>
+          </div>
+          <h4 style="margin:14px 0 4px">Un answer</h4>
+          <div class="say" id="fbSay"></div>
+          <div class="muted" id="fbStats" style="font-size:.85rem"></div>
+          <h4 style="margin:14px 0 6px">Concept check</h4>
+          <div class="chips" id="fbChips"></div>
+          <div class="box good"><h4>✅ Nalla sonna points</h4><ul id="fbGood"></ul></div>
+          <div class="box bad"><h4>❌ Mistakes / miss pannunga</h4><ul id="fbBad"></ul></div>
+          <div class="box model"><h4>📘 Correct / model answer</h4><div id="fbModel"></div></div>
+          <div class="box tip hidden" id="fbTipBox"><h4>💡 Interview tip</h4><div id="fbTip"></div></div>
+          <div class="actions">
+            <button class="btn ghost" id="retryBtn">Retry this question</button>
+            <button class="btn" id="nextBtn">Next →</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- RESULT -->
-  <section id="resView" class="hidden">
-    <div class="card" style="text-align:center">
-      <p class="muted">Overall Score</p>
-      <div class="score-big" id="resScore"></div>
-      <div class="grade" id="resGrade"></div>
-      <p id="resMsg" class="muted"></p>
-    </div>
-    <div class="card">
-      <h3>Question-wise marks</h3>
-      <table>
-        <thead><tr><th>#</th><th>Topic</th><th>Marks</th><th style="width:30%"></th></tr></thead>
-        <tbody id="resTable"></tbody>
-      </table>
-    </div>
-    <div class="card">
-      <h3>Strong topics</h3><div class="chips" id="resStrong"></div>
-      <h3 style="margin-top:14px">Revise pannanum</h3><div class="chips" id="resWeak"></div>
-      <h3 style="margin-top:14px">Delivery</h3><p class="muted" id="resDelivery"></p>
-      <details><summary>Ella question-oda mistakes &amp; correct answers paaru</summary><div id="resReview"></div></details>
-    </div>
-    <div class="row" style="justify-content:center">
-      <button class="btn" id="againBtn">Try Again</button>
+  <!-- ================= RESULT ================= -->
+  <section id="res" class="hidden">
+    <div class="resgrid">
+      <div class="card" style="text-align:center">
+        <div class="muted">Overall score</div>
+        <div class="bigring" id="resRing"></div>
+        <div class="grade" id="resGrade"></div>
+        <p id="resMsg" class="muted"></p>
+        <div class="dollbox" id="dollRes" style="margin-top:12px"></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="margin-bottom:10px">Topic-wise marks</h3>
+          <table><thead><tr><th>Topic</th><th>Qs</th><th>Avg /10</th><th style="width:32%"></th></tr></thead><tbody id="resTopics"></tbody></table>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="margin-bottom:8px">Strong topics</h3><div class="chips" id="resStrong"></div>
+          <h3 style="margin:14px 0 8px">Revise pannanum</h3><div class="chips" id="resWeak"></div>
+          <h3 style="margin:14px 0 6px">Delivery</h3><div class="muted" id="resDelivery"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:6px">Question-wise review</h3>
+          <div id="resReview"></div>
+        </div>
+        <div class="startrow">
+          <button class="btn ghost" id="weakBtn">Practice weak topics</button>
+          <button class="btn" id="againBtn">New interview</button>
+        </div>
+      </div>
     </div>
   </section>
 </div>
 
 <script>
-/* ============ QUESTION BANK ============ */
-// Each concept: kw = regexes (matched against lowercase transcript). w = weight. tip = what to say if missed.
-const Q = [
+const C=(n,kw,w)=>({n,kw:Array.isArray(kw)?kw:[kw],tip:n,w:w||1});
+const N=(t,q,cs,model,tip,pit,pos)=>({t,q,concepts:cs,model,tip:tip||"",pit:pit||[],pos:pos||""});
+const OLDQ = [
 {
   topic:"Networking Devices",
   q:"What is the difference between a hub, a switch and a router?",
@@ -329,53 +508,878 @@ const Q = [
   tip:"Interviewers want a *process*, not a guess. Use words like 'first… then… finally' and go bottom-up."
 }
 ];
+const NEWQ = [
+/* ================= FUNDAMENTALS ================= */
+N('fund',"What happens when you type www.google.com in a browser and press Enter?",[
+ C("DNS resolves the domain name to an IP address","dns|resolv|ip address of"),
+ C("ARP finds the MAC address of the default gateway / next hop","\\barp\\b|mac address"),
+ C("TCP three-way handshake with the server (port 80/443)","handshake|\\btcp\\b|\\bsyn\\b|443|\\b80\\b"),
+ C("TLS/HTTPS negotiation for a secure connection","tls|ssl|https|encrypt|certificate"),
+ C("HTTP request is sent and the server returns the web page","http (get )?request|http get|response|web page|server (sends|returns)"),
+ C("Packets are routed hop by hop through routers and the ISP","rout|hop|gateway|isp")
+],"First the browser checks its cache, then DNS resolves www.google.com to an IP address. The PC uses ARP to get the MAC address of its default gateway and sends the packet to the router. A TCP three-way handshake is made with the server on port 443, TLS/HTTPS negotiates encryption, and then the browser sends an HTTP GET request. The packets are routed hop by hop across the ISP and internet, and the server returns the web page."),
+N('fund',"What is a default gateway and why does a host need it?",[
+ C("It is the router interface/IP that a host uses to reach other networks","router|interface|next hop|exit"),
+ C("Used when the destination is outside the local subnet","different (network|subnet)|outside|other network|remote network|not (in|on) (the )?same"),
+ C("The host compares the destination with its own subnet using the mask","subnet mask|compare|same (network|subnet)"),
+ C("Without it only local communication works – no internet or remote networks","without|cannot|can't|no internet|only local|fail")
+],"A default gateway is the IP address of the router interface that a host sends traffic to when the destination is outside its own subnet. The host uses its subnet mask to decide whether the destination is local or remote. If it is remote, the packet goes to the gateway. Without a gateway, the host can talk only inside its own network and cannot reach the internet or other subnets."),
+N('fund',"Explain encapsulation and the PDU name at each layer.",[
+ C("Encapsulation means adding headers as data moves down the layers","header|encapsulat|wrap|add"),
+ C("Transport layer PDU is a segment (TCP) or datagram (UDP)","segment|datagram"),
+ C("Network layer PDU is a packet with IP addresses","packet"),
+ C("Data link PDU is a frame with MAC addresses and a trailer/FCS","frame|\\bfcs\\b|trailer"),
+ C("Physical layer sends bits; the receiver does de-encapsulation","\\bbits?\\b|de-?encapsulat|decapsulat")
+],"Encapsulation is the process of adding a header (and trailer) at each layer as data goes down the stack. Application data becomes a segment (or datagram for UDP) at the Transport layer with port numbers, a packet at the Network layer with IP addresses, and a frame at the Data Link layer with MAC addresses and an FCS trailer. The Physical layer sends it as bits. The receiver reverses the process, called de-encapsulation."),
+N('fund',"What is the difference between a MAC address and an IP address?",[
+ C("MAC is a 48-bit physical address burned into the NIC","48|physical|hardware|burned|burnt|nic"),
+ C("IP is a logical address that can change (32-bit in IPv4)","logical|32|change|assign"),
+ C("MAC works at Layer 2, IP at Layer 3","layer (2|two)|layer (3|three)|data ?link|network layer"),
+ C("MAC is used inside the local segment; IP is used end to end across networks","local|segment|end[\\s-]to[\\s-]end|across|between networks|hop"),
+ C("ARP maps IP to MAC","\\barp\\b")
+],"A MAC address is a 48-bit physical address burned into the network card and works at Layer 2 inside a local segment. An IP address is a logical address, 32-bit in IPv4, assigned by the admin or DHCP, and works at Layer 3 for end-to-end delivery across networks. The IP address stays the same from source to destination while the MAC changes at every hop, and ARP maps an IP to a MAC."),
+N('fund',"What is the difference between unicast, multicast and broadcast?",[
+ C("Unicast – one sender to one specific receiver","unicast|one to one|one-to-one"),
+ C("Broadcast – one to all devices in the broadcast domain (ARP, DHCP Discover)","broadcast[\\s\\S]{0,60}(all|every)|one to all|one-to-all|ff:ff|255\\.255\\.255\\.255"),
+ C("Multicast – one to a selected group (OSPF 224.0.0.5, video streaming)","multicast[\\s\\S]{0,60}(group|selected|subscri)|224\\.|one to many|one-to-many"),
+ C("Routers do not forward broadcasts by default","router[\\s\\S]{0,50}(not|don't|doesn't|block)|stop"),
+ C("Gives examples of each","arp|dhcp|ospf|video|streaming|ping")
+],"Unicast is one-to-one communication, like a normal web request. Broadcast is one-to-all inside a broadcast domain, for example ARP requests or DHCP Discover, and routers do not forward it. Multicast is one-to-many to a group of interested receivers, for example OSPF hellos on 224.0.0.5 or IPTV streaming."),
 
-/* ============ HELPERS ============ */
+/* ================= IP ADDRESSING ================= */
+N('ip',"What is the difference between public and private IP addresses? Name the private ranges.",[
+ C("Public IPs are globally unique and routable on the internet (given by ISP)","public[\\s\\S]{0,80}(unique|internet|routable|isp|global)"),
+ C("Private IPs are used inside LANs and are not routed on the internet","private[\\s\\S]{0,80}(inside|lan|not (routable|routed)|internal|local)"),
+ C("10.0.0.0/8","\\b10\\.0\\.0\\.0|10 dot 0|\\b10\\.x"),
+ C("172.16.0.0/12 (172.16 – 172.31)","172\\.(16|31)|172 dot 16"),
+ C("192.168.0.0/16","192\\.168|192 dot 168"),
+ C("NAT lets private hosts reach the internet","\\bnat\\b|translat")
+],"Public IP addresses are globally unique, assigned by the ISP/IANA and routable on the internet. Private IP addresses (RFC 1918) are used inside LANs and are not routed on the internet: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. NAT translates private addresses to a public address so internal hosts can reach the internet."),
+N('ip',"Explain IPv4 address classes A, B, C, D and E.",[
+ C("Class A: 1–126, default mask 255.0.0.0 (/8)","class a[\\s\\S]{0,60}(1|126|255\\.0\\.0\\.0|/8)|\\b126\\b"),
+ C("Class B: 128–191, default mask 255.255.0.0 (/16)","class b[\\s\\S]{0,60}(128|191|255\\.255\\.0\\.0|/16)|\\b191\\b"),
+ C("Class C: 192–223, default mask 255.255.255.0 (/24)","class c[\\s\\S]{0,60}(192|223|255\\.255\\.255\\.0|/24)|\\b223\\b"),
+ C("Class D: 224–239 for multicast","class d|\\b239\\b|224"),
+ C("Class E: 240–255 experimental; 127 is loopback","class e|experimental|240|127")
+],"Class A is 1–126 with default mask 255.0.0.0 (/8), Class B is 128–191 with 255.255.0.0 (/16), and Class C is 192–223 with 255.255.255.0 (/24). Class D, 224–239, is for multicast and Class E, 240–255, is experimental. 127.0.0.0/8 is reserved for loopback. Today classless addressing (CIDR) is used instead of classes."),
+N('ip',"If you subnet 192.168.1.0/24 into /26 subnets, how many subnets and hosts do you get?",[
+ C("/26 borrows 2 bits from the host part, so 4 subnets","4 subnets|four subnets|2 bits|two bits|borrow|\\b4\\b|four"),
+ C("The subnet mask is 255.255.255.192","192"),
+ C("Each subnet has 64 addresses (block size 64)","\\b64\\b|sixty[\\s-]?four|block size"),
+ C("62 usable hosts per subnet (64 − 2)","\\b62\\b|sixty[\\s-]?two"),
+ C("Subnets start at .0, .64, .128 and .192","64[\\s\\S]{0,25}128|\\.128|\\.192")
+],"A /26 borrows 2 bits from the host part of a /24, so there are 2^2 = 4 subnets. The mask is 255.255.255.192 and each subnet has 64 addresses (block size 64), which gives 62 usable hosts after removing the network and broadcast addresses. The subnets start at 192.168.1.0, .64, .128 and .192."),
+N('ip',"What is APIPA and when does a PC get it?",[
+ C("APIPA = Automatic Private IP Addressing, range 169.254.x.x","169\\.254|apipa|automatic private"),
+ C("The PC gives itself this address when it cannot reach a DHCP server","dhcp[\\s\\S]{0,60}(fail|not|unavailable|down|unreachable|no response)|no dhcp|cannot (reach|contact|find)|(could not|cannot|can't|unable|fail\\w*|not able)[\\s\\S]{0,50}dhcp"),
+ C("It allows only local communication in the same subnet – no internet","local|same (network|subnet)|no internet|cannot (access|reach)"),
+ C("Fix by checking the cable, the DHCP server and running ipconfig /renew","renew|cable|dhcp server|release|check")
+],"APIPA (Automatic Private IP Addressing) is when a Windows PC assigns itself an address in 169.254.0.0/16 because it could not get an address from a DHCP server. With it, the PC can talk only to other APIPA hosts in the same subnet, with no internet. To fix it, check the cable/port, make sure the DHCP server is reachable and run ipconfig /release and /renew."),
+N('ip',"What is ARP and how does it work?",[
+ C("ARP maps a known IP address to the unknown MAC address","ip[\\s\\S]{0,40}mac|mac[\\s\\S]{0,40}ip|resolv"),
+ C("An ARP request is a broadcast asking 'who has this IP?'","broadcast|who has|request"),
+ C("The owner replies with a unicast ARP reply containing its MAC","reply|unicast|respond"),
+ C("The result is stored in the ARP cache/table","cache|\\barp table|store"),
+ C("Works inside the same subnet; for remote hosts the gateway's MAC is used","gateway|same (subnet|network)|local")
+],"ARP (Address Resolution Protocol) finds the MAC address that belongs to a known IP address in the same subnet. The sender broadcasts an ARP request, 'who has this IP?'. The owner replies with a unicast ARP reply carrying its MAC address, and the sender stores it in the ARP cache. For a remote destination, the host ARPs for the default gateway's MAC instead."),
+N('ip',"What are CIDR and VLSM?",[
+ C("CIDR = Classless Inter-Domain Routing, written with a prefix like /24 instead of classes","classless|prefix|slash|/\\d+"),
+ C("CIDR allows route summarisation / supernetting","summar|supernet|aggregat"),
+ C("VLSM = using different subnet masks inside the same network","variable|different (subnet )?mask|different (size|length)"),
+ C("They avoid wasting IP addresses","waste|efficient|conserve|save"),
+ C("Example: /30 for point-to-point links, /24 for a LAN","/30|point[\\s-]to[\\s-]point|serial|link")
+],"CIDR (Classless Inter-Domain Routing) uses a prefix length such as /24 instead of fixed classes and allows route summarisation. VLSM (Variable Length Subnet Masking) means using different mask lengths inside one network so each subnet is sized for its need, for example /30 for point-to-point router links and /24 for a LAN. Together they avoid wasting IP addresses."),
+N('ip',"What is ICMP and where is it used?",[
+ C("ICMP = Internet Control Message Protocol, Layer 3, for error reporting and diagnostics","internet control|layer (3|three)|error|diagnos|control message"),
+ C("Ping uses ICMP echo request and echo reply","ping|echo"),
+ C("Traceroute uses TTL and 'time exceeded' messages","traceroute|tracert|ttl|time exceeded"),
+ C("Destination unreachable messages","unreachable"),
+ C("Firewalls/ACLs may block ICMP","block|firewall|acl")
+],"ICMP (Internet Control Message Protocol) works at Layer 3 and is used for error reporting and diagnostics. Ping uses ICMP echo request and echo reply to test reachability. Traceroute uses increasing TTL values and the ICMP 'time exceeded' replies to find each hop. ICMP also sends 'destination unreachable' messages. Firewalls sometimes block ICMP, so a failed ping does not always mean the host is down."),
+
+/* ================= SWITCHING ================= */
+N('sw',"What is the difference between an access port and a trunk port?",[
+ C("Access port carries traffic of one VLAN and connects end devices","access[\\s\\S]{0,80}(single|one|end device|pc|host|untagged)"),
+ C("Trunk port carries multiple VLANs between switches/routers","trunk[\\s\\S]{0,80}(multiple|many|all|switch|between)"),
+ C("Trunks use 802.1Q tagging","802\\.?1q|dot ?1q|tag"),
+ C("Native VLAN carries untagged traffic","native"),
+ C("Commands: switchport mode access / switchport mode trunk","switchport|mode (access|trunk)")
+],"An access port belongs to a single VLAN and connects end devices like PCs and printers; frames are untagged. A trunk port carries traffic of multiple VLANs between switches or to a router, using 802.1Q tags to identify the VLAN. The native VLAN is the one VLAN whose traffic is sent untagged on a trunk. They are configured with switchport mode access and switchport mode trunk."),
+N('sw',"What is EtherChannel and why do we use it?",[
+ C("Bundles multiple physical links into one logical link","bundl|multiple (physical )?links|logical|aggregat|combin|port[\\s-]?channel"),
+ C("Gives more bandwidth, redundancy and load balancing","bandwidth|redundan|load balanc|fail"),
+ C("STP sees it as a single link so no ports are blocked","stp|spanning|block|loop"),
+ C("Negotiated with LACP (802.3ad) or PAgP, or static 'on'","lacp|pagp|802\\.?3ad"),
+ C("Both sides must have matching configuration (speed, duplex, VLANs)","match|same|both (sides|ends)|consistent")
+],"EtherChannel bundles several physical links between switches into one logical link (port-channel). It increases bandwidth, gives redundancy and load balances traffic. Spanning Tree treats the bundle as one link, so no member port is blocked. It is formed using LACP (IEEE 802.3ad, open standard), PAgP (Cisco) or static mode, and both sides must have matching speed, duplex and VLAN settings."),
+N('sw',"What is port security on a switch?",[
+ C("Restricts which MAC addresses, and how many, can use a port","mac address|maximum|limit|restrict"),
+ C("Violation modes: shutdown, restrict, protect","shutdown|restrict|protect|violation"),
+ C("Sticky MAC learns and saves addresses automatically","sticky"),
+ C("Protects against unauthorised devices and MAC flooding","flood|unauthori|rogue|attack|secur"),
+ C("In shutdown mode the port goes err-disabled and must be re-enabled","err[\\s-]?disable|shut(down)? and no shut|recover")
+],"Port security limits which MAC addresses, and how many, are allowed on a switch port. Allowed MACs can be configured statically or learned with sticky. When a violation happens the switch takes one of three actions: shutdown (port goes err-disabled, the default), restrict (drops and logs) or protect (drops silently). It protects against rogue devices and MAC flooding attacks."),
+N('sw',"How does a switch learn and forward frames?",[
+ C("Learns the source MAC of each incoming frame and records the port in the MAC table","learn|source mac|mac (address )?table|cam"),
+ C("Known destination: forwards only out of the correct port","forward|known|specific port|destination mac"),
+ C("Unknown unicast or broadcast: flooded out all ports except the incoming one","flood|unknown|all ports|except"),
+ C("Filtering: if the destination is on the same port, the frame is dropped","filter|same port|not sent back"),
+ C("Aging timer removes old entries (default 300 s)","aging|age|300|timeout|timer")
+],"A switch learns by reading the source MAC address of every incoming frame and storing it with the port in its MAC address table. For a known destination MAC it forwards the frame only out of that port. For broadcast or unknown unicast it floods the frame out of all ports except the one it came in on. If the destination is on the same port, it filters the frame. Entries age out after 300 seconds by default."),
+N('sw',"What are CDP and LLDP?",[
+ C("Discovery protocols that show directly connected neighbours","neighbo|discover|directly connected|adjacent"),
+ C("CDP is Cisco proprietary; LLDP is the vendor-neutral standard (802.1AB)","proprietary|cisco|802\\.?1ab|vendor[\\s-](neutral|independent)|standard"),
+ C("They share device name, model, interface and IP","device id|hostname|name|model|platform|interface|ip"),
+ C("Commands: show cdp neighbors / show lldp neighbors","show cdp|show lldp|neighbors"),
+ C("Security – disable them on untrusted/edge ports","secur|disable|turn off|risk")
+],"CDP (Cisco Discovery Protocol) is Cisco proprietary and LLDP (IEEE 802.1AB) is the vendor-neutral standard. Both are Layer 2 discovery protocols that share information such as device name, model, interface and IP with directly connected neighbours. They are checked with show cdp neighbors or show lldp neighbors. For security they should be disabled on untrusted or edge ports."),
+N('sw',"How does inter-VLAN routing work? Explain router-on-a-stick.",[
+ C("Devices in different VLANs need a Layer 3 device to communicate","layer (3|three)|router|different vlan|can't|cannot"),
+ C("Router-on-a-stick uses one trunk link to the router with sub-interfaces","sub[\\s-]?interface|router on a stick|router-on-a-stick|one (physical )?(link|interface)"),
+ C("Each sub-interface uses dot1Q encapsulation with the VLAN ID","encapsulation|dot ?1q|802\\.?1q|vlan id"),
+ C("The sub-interface IP is the default gateway for that VLAN","default gateway|gateway|ip address"),
+ C("Alternative: a Layer 3 switch with SVIs","svi|layer (3|three) switch|switched virtual|multilayer")
+],"Different VLANs are different subnets, so they need a Layer 3 device to talk to each other. In router-on-a-stick, one physical router interface connects to the switch over a trunk and is divided into sub-interfaces, one per VLAN, each configured with encapsulation dot1Q <vlan-id> and an IP address that acts as that VLAN's default gateway. A Layer 3 switch can do the same with SVIs (interface vlan) and is faster."),
+
+/* ================= ROUTING ================= */
+N('rt',"What is the difference between distance-vector and link-state routing protocols?",[
+ C("Distance vector shares its routing table with neighbours periodically – 'routing by rumour' (RIP)","distance vector[\\s\\S]{0,100}(neighbo|periodic|rumor|rumour|rip|table|hop)"),
+ C("Link-state: every router builds the full topology map from LSAs and runs SPF/Dijkstra (OSPF)","link[\\s-]?state[\\s\\S]{0,100}(topology|map|lsa|spf|dijkstra|ospf|database)"),
+ C("Link-state converges faster and scales better","fast|converge|scal"),
+ C("Distance vector uses hop count and is slower with loop risk","hop count|loop|slow|infinity"),
+ C("EIGRP is an advanced distance-vector/hybrid protocol using DUAL","eigrp|hybrid|dual")
+],"Distance-vector protocols like RIP share their whole routing table with neighbours periodically and only know distance (hop count) and direction – 'routing by rumour' – so they converge slowly and can have loops. Link-state protocols like OSPF share link information (LSAs) so every router builds the complete topology map and runs the SPF algorithm to find the best path. They converge faster and scale better. EIGRP is an advanced distance-vector (hybrid) protocol using DUAL."),
+N('rt',"Explain how OSPF works.",[
+ C("OSPF is a link-state, open standard IGP; its metric is cost based on bandwidth","link[\\s-]?state|open standard|igp|cost|bandwidth"),
+ C("Routers become neighbours by exchanging Hello packets (multicast 224.0.0.5)","hello|neighbo|adjacen|224\\.0\\.0\\.5"),
+ C("They exchange LSAs to build the same LSDB and run SPF to calculate the best path","lsa|lsdb|database|spf|dijkstra"),
+ C("Areas – Area 0 is the backbone, for scalability","area ?(0|zero)|backbone|areas"),
+ C("DR/BDR election on multi-access networks; each router has a router-ID","\\bdr\\b|\\bbdr\\b|designated|router[\\s-]?id"),
+ C("Neighbours must match area, subnet and hello/dead timers","timer|dead|same area|same subnet|mtu|match")
+],"OSPF is an open-standard, link-state interior gateway protocol that uses cost (based on bandwidth) as its metric. Routers discover neighbours with Hello packets to 224.0.0.5, and neighbours must match area, subnet, hello/dead timers and authentication. They then exchange LSAs so all routers have the same link-state database, and each runs the SPF (Dijkstra) algorithm to build the best paths. Large networks are split into areas around backbone Area 0, and on multi-access networks a DR and BDR are elected."),
+N('rt',"What are administrative distance and metric?",[
+ C("Administrative distance (AD) measures how trustworthy the route source is – lower is better","trust|believab|reliab|source|lower"),
+ C("AD is used to choose between routes to the same network learned from different protocols","different (routing )?protocol|between protocols|same (prefix|destination|network)|which (protocol|route source)"),
+ C("Metric is the cost to reach a network within the same protocol (hop count, cost, bandwidth+delay)","metric[\\s\\S]{0,80}(best path|within|same protocol|cost|hop|bandwidth)|cost"),
+ C("Default AD: connected 0, static 1, EIGRP 90, OSPF 110, RIP 120","\\b110\\b|\\b120\\b|\\b90\\b|connected 0|static 1"),
+ C("The longest prefix match is checked before AD and metric","longest|prefix")
+],"Administrative distance tells how trustworthy a routing source is; lower is better. When two protocols offer a route to the same network, the router installs the one with the lower AD (connected 0, static 1, EIGRP 90, OSPF 110, RIP 120). The metric is used within the same protocol to choose the best path, for example hop count for RIP or cost for OSPF. The router first looks for the longest prefix match."),
+N('rt',"What is a default route and when do you use it?",[
+ C("Route 0.0.0.0/0 matching any destination that is not in the routing table","0\\.0\\.0\\.0|gateway of last resort|any (other )?destination|quad[\\s-]?zero|all (other )?traffic"),
+ C("Used on stub/edge routers pointing to the ISP/internet","isp|internet|stub|edge|exit"),
+ C("Configured as: ip route 0.0.0.0 0.0.0.0 <next-hop or exit interface>","ip route"),
+ C("It is the last resort – used only if no more specific route exists","last resort|most specific|longest|no (other|specific)")
+],"A default route (0.0.0.0/0) matches every destination not found in the routing table, so it acts as the 'gateway of last resort'. It is typically used on stub or edge routers to send all internet-bound traffic to the ISP. It is configured with ip route 0.0.0.0 0.0.0.0 <next-hop>. Because of longest prefix match, it is used only when no more specific route exists."),
+N('rt',"What is BGP and how is it different from OSPF?",[
+ C("BGP is an exterior gateway protocol used between autonomous systems – the internet","exterior|egp|autonomous system|\\bas\\b|internet|between (isps|organi)"),
+ C("OSPF is an interior gateway protocol used inside one AS","interior|igp|inside|within|single as|one as"),
+ C("BGP is path-vector and decides using attributes and policies, not just cost","path[\\s-]?vector|attribute|polic|as[\\s-]?path|local pref"),
+ C("eBGP is between different ASes, iBGP inside the same AS","ebgp|ibgp|external|internal"),
+ C("BGP runs over TCP port 179 with manually configured neighbours","179|tcp|manual|neighbou?r")
+],"BGP is the exterior gateway protocol that connects autonomous systems and runs the internet. OSPF is an interior gateway protocol used inside one AS. BGP is a path-vector protocol that picks routes using attributes and policies (AS-path, local preference) rather than only cost. eBGP runs between different ASes and iBGP inside the same AS. It runs over TCP port 179 and neighbours are configured manually."),
+N('rt',"How do you read the routing table on a Cisco router?",[
+ C("show ip route displays the routing table","show ip route"),
+ C("Route codes: C connected, L local, S static, O OSPF, D EIGRP","\\bc\\b[\\s\\S]{0,20}connected|codes?|connected|\\bo\\b[\\s\\S]{0,10}ospf"),
+ C("Each entry shows prefix, [AD/metric], next-hop and exit interface","next[\\s-]?hop|via|metric|\\[\\d+/\\d+\\]|exit interface|admin"),
+ C("Verify protocols with show ip protocols / show ip ospf neighbor","show ip protocols|ospf neighbor|show ip ospf|eigrp neighbor"),
+ C("Gateway of last resort shows the default route","last resort|default")
+],"I use show ip route. The codes at the top explain the source of each route: C connected, L local, S static, O OSPF, D EIGRP. Each line shows the prefix, the [AD/metric], the next-hop address and the exit interface. 'Gateway of last resort' shows the default route. To verify protocols I use show ip protocols and show ip ospf neighbor / show ip eigrp neighbors."),
+
+/* ================= IP SERVICES ================= */
+N('svc',"How does DNS work?",[
+ C("DNS translates domain names to IP addresses","translat|resolv|domain name[\\s\\S]{0,40}ip|name to ip"),
+ C("Query goes from the client to the recursive resolver, then root, TLD and authoritative servers","resolver|root|tld|authoritative|recursive|hierarch"),
+ C("Answers are cached for the TTL","cache|ttl"),
+ C("Uses UDP port 53 (TCP for zone transfers)","53|udp"),
+ C("Record types: A, AAAA, CNAME, MX, PTR","\\ba record|aaaa|cname|\\bmx\\b|\\bptr\\b|record")
+],"DNS translates human-readable domain names into IP addresses. The client asks its local/recursive resolver; if it is not cached, the resolver queries a root server, then the TLD server (.com) and finally the authoritative server, and returns the answer which is cached for the TTL. It uses UDP port 53 (TCP for zone transfers). Common records are A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail) and PTR (reverse lookup)."),
+N('svc',"What are NTP, Syslog and SNMP used for?",[
+ C("NTP synchronises clocks across devices (UDP 123) – needed for correct logs and certificates","ntp|clock|time|synchron"),
+ C("Syslog sends log messages to a central server with severity levels 0–7","syslog|log|severity|level"),
+ C("SNMP monitors and manages devices (manager, agent, MIB, traps)","snmp|monitor|agent|mib|trap|manager|community"),
+ C("SNMPv3 adds authentication and encryption; v1/v2c community strings are plain text","v3|secure|encrypt|authentic"),
+ C("Together they are used for NMS/NOC monitoring and troubleshooting","nms|noc|monitor|troubleshoot|central")
+],"NTP keeps the clocks of all devices synchronised, which is needed so logs and certificates have the correct time. Syslog sends log messages from devices to a central server, with severity levels 0 (emergency) to 7 (debug). SNMP lets a network management system monitor and manage devices through agents, MIBs and traps; SNMPv3 adds authentication and encryption. Together they support monitoring and troubleshooting in a NOC."),
+N('svc',"What is DHCP relay (ip helper-address) and why is it needed?",[
+ C("DHCP Discover is a broadcast, and routers do not forward broadcasts","broadcast|router[\\s\\S]{0,50}(not|don't|block)"),
+ C("The DHCP server is often in a different subnet/VLAN","different (subnet|vlan|network)|remote|another (subnet|network)|central"),
+ C("The relay agent converts the broadcast into a unicast to the DHCP server","unicast|relay|helper|forward"),
+ C("Configured on the router/L3 interface with ip helper-address <server-ip>","ip helper|helper-address|interface"),
+ C("One central server can serve many VLANs","many|multiple|central|single (dhcp )?server")
+],"A client's DHCP Discover is a broadcast, and routers do not forward broadcasts. If the DHCP server is in another subnet, the router interface facing the clients is configured with ip helper-address <server-ip>. The router then acts as a DHCP relay agent and forwards the request as a unicast to the server. This lets one central DHCP server serve many VLANs and subnets."),
+N('svc',"What is HSRP / first-hop redundancy?",[
+ C("It gives a redundant default gateway so hosts keep working if a router fails","redundan|backup|fail|high availab|default gateway"),
+ C("Routers share a virtual IP and virtual MAC that hosts use as the gateway","virtual ip|virtual mac|virtual (router|gateway)|vip"),
+ C("Active and standby routers – priority decides, preempt can take over","active|standby|priority|preempt"),
+ C("HSRP is Cisco proprietary; VRRP is the open standard; GLBP can load balance","hsrp|vrrp|glbp|proprietary|standard"),
+ C("Hello messages detect failure and the standby takes over","hello|detect|take over|takeover|failover")
+],"First-hop redundancy protocols such as HSRP, VRRP and GLBP give hosts a highly available default gateway. Two or more routers share a virtual IP and virtual MAC; hosts use the virtual IP as their gateway. One router is active (highest priority) and another is standby. If the active router fails, hello messages stop and the standby takes over without any change on the hosts. HSRP is Cisco proprietary and VRRP is the open standard."),
+N('svc',"What is QoS and why is it needed?",[
+ C("QoS prioritises important traffic when the network is congested","priorit|congest|important|critical"),
+ C("Voice and video are sensitive to delay, jitter and packet loss","voice|video|voip|latency|delay|jitter|packet loss"),
+ C("Classification and marking (DSCP / CoS)","classif|mark|dscp|cos|tag"),
+ C("Queuing/scheduling, policing and shaping tools","queu|police|policing|shap|llq|cbwfq"),
+ C("Measured by bandwidth, delay, jitter and loss","bandwidth|jitter")
+],"Quality of Service gives priority to important traffic when the network is congested. Voice and video are sensitive to delay, jitter and packet loss, while file downloads are not. QoS first classifies and marks traffic (DSCP/CoS), then applies queuing and scheduling (for example LLQ for voice), and policing or shaping to control rates. It is measured with bandwidth, delay, jitter and packet loss."),
+
+/* ================= SECURITY ================= */
+N('sec',"What is an ACL? Explain standard vs extended ACL and where you place them.",[
+ C("An ACL is an ordered list of permit/deny rules that filters traffic","permit|deny|filter|rules|list"),
+ C("Standard ACL checks only the source IP (1–99)","standard[\\s\\S]{0,80}(source|1[\\s-]?99|only)"),
+ C("Extended ACL checks source, destination, protocol and ports (100–199)","extended[\\s\\S]{0,100}(destination|protocol|port|100)"),
+ C("Placement: standard close to the destination, extended close to the source","close to (the )?(destination|source)|near (the )?(destination|source)|closest"),
+ C("Processed top-down, first match wins, implicit deny at the end","top[\\s-]?down|first match|implicit deny|deny any|sequential"),
+ C("Applied on an interface in/out with ip access-group","access-group|inbound|outbound|interface")
+],"An Access Control List is an ordered list of permit and deny statements used to filter traffic. A standard ACL (1–99) checks only the source IP, so it is placed close to the destination. An extended ACL (100–199) checks source, destination, protocol and port numbers, so it is placed close to the source. ACLs are processed top-down, the first match wins, and there is an implicit 'deny any' at the end. They are applied to an interface with ip access-group in or out."),
+N('sec',"What is the difference between a firewall, IDS and IPS?",[
+ C("Firewall filters traffic by rules (IP, ports, state) at the network perimeter","firewall[\\s\\S]{0,100}(filter|rule|perimeter|block|allow|port)"),
+ C("IDS detects and alerts only; it is passive and does not block","ids[\\s\\S]{0,100}(detect|alert|monitor|passive|not block)|intrusion detection"),
+ C("IPS sits inline and actively blocks threats","ips[\\s\\S]{0,100}(inline|block|prevent|active)|intrusion prevention"),
+ C("Stateful firewall tracks connections; NGFW adds application awareness","stateful|ngfw|next[\\s-]?gen|application"),
+ C("Examples: Cisco ASA/FTD, Palo Alto, Fortinet, Snort","asa|palo|forti|snort|check point|cisco")
+],"A firewall allows or blocks traffic based on rules such as IP, port and connection state, usually at the network perimeter; a stateful firewall tracks connections and a next-generation firewall adds application awareness. An IDS monitors a copy of the traffic and only detects and alerts. An IPS sits inline and can actively drop malicious traffic. Examples are Cisco ASA/FTD, Palo Alto, Fortinet and Snort."),
+N('sec',"What is a VPN? Explain site-to-site vs remote-access VPN and IPsec.",[
+ C("A VPN creates an encrypted tunnel over an untrusted network like the internet","tunnel|encrypt|secure|private|internet"),
+ C("Site-to-site connects two offices/networks (router or firewall to router or firewall)","site[\\s-]?to[\\s-]?site|two (offices|sites|networks)|branch|office"),
+ C("Remote-access connects a single user with a VPN client (AnyConnect/SSL)","remote[\\s-]?access|client|anyconnect|ssl|user|work from home"),
+ C("IPsec provides confidentiality, integrity and authentication (ESP/AH)","ipsec|esp|\\bah\\b|integrity|authentic"),
+ C("IKE phases negotiate keys and security associations","ike|phase|security association|\\bsa\\b|key")
+],"A VPN creates an encrypted tunnel across an untrusted network such as the internet. A site-to-site VPN permanently connects two networks, for example head office and branch, between routers or firewalls. A remote-access VPN connects one user's laptop using a client such as Cisco AnyConnect, usually over SSL/TLS. IPsec is the common framework: IKE negotiates keys and security associations, and ESP provides confidentiality, integrity and authentication."),
+N('sec',"What is AAA? Compare RADIUS and TACACS+.",[
+ C("AAA = Authentication, Authorization, Accounting","authentication[\\s\\S]{0,60}authorization|authentication[\\s\\S]{0,100}accounting|aaa"),
+ C("Authentication = who you are; Authorization = what you can do; Accounting = what you did","who you are|what you can|what you did|identity|permission|log|track"),
+ C("RADIUS: open standard, UDP 1812/1813, encrypts only the password","radius|1812|1813|udp"),
+ C("TACACS+: Cisco, TCP 49, separates AAA and encrypts the whole payload – used for device admin","tacacs|\\b49\\b|tcp|cisco"),
+ C("Used for device login control or 802.1X network access","802\\.?1x|login|device|admin|wifi|network access")
+],"AAA stands for Authentication (who you are), Authorization (what you are allowed to do) and Accounting (what you did). RADIUS is an open standard over UDP 1812/1813 that combines authentication and authorization and encrypts only the password; it is common for network access such as 802.1X and WiFi. TACACS+ is Cisco's protocol over TCP 49, separates the three A's and encrypts the whole payload, so it is preferred for device administration."),
+N('sec',"Name common network attacks and how to mitigate them.",[
+ C("DoS/DDoS – flooding a target; mitigate with rate limiting, firewall, IPS","dos|ddos|denial|flood"),
+ C("MITM / ARP spoofing – use DAI, DHCP snooping and encryption","mitm|man[\\s-]in[\\s-]the[\\s-]middle|arp spoof|spoof|dai|snooping"),
+ C("Phishing / social engineering – user awareness training and email filtering","phish|social engineering|awareness|training"),
+ C("Malware/ransomware – antivirus, patching, backups, segmentation","malware|ransomware|virus|antivirus|patch|backup"),
+ C("Password attacks – strong passwords, MFA and lockout","password|brute|mfa|multi[\\s-]?factor|2fa|lockout"),
+ C("Defence in depth and least privilege","defen[cs]e in depth|layered|least privilege|segment")
+],"Common attacks are DoS/DDoS (mitigated with rate limiting, firewalls and IPS), man-in-the-middle and ARP spoofing (DHCP snooping, DAI, encryption), phishing (user awareness and email filtering), malware and ransomware (antivirus, patching, backups) and password attacks (strong passwords, MFA, lockout). The overall approach is defence in depth and least privilege."),
+N('sec',"How do you secure access to a Cisco switch or router?",[
+ C("Use enable secret (encrypted) instead of enable password","enable secret|encrypt|service password"),
+ C("Use SSH instead of Telnet (domain name, crypto key, transport input ssh)","ssh|telnet|crypto key|transport input"),
+ C("Protect console/VTY lines with login local or AAA","vty|console|login local|username|aaa|password"),
+ C("Set a login banner and exec-timeout","banner|exec[\\s-]?timeout|timeout|login block"),
+ C("Shut down unused ports and move them to an unused VLAN","unused|shutdown|shut down|disable|native vlan"),
+ C("Restrict management access using an ACL on the VTY lines","access-class|acl|management|restrict")
+],"I set enable secret (encrypted) instead of enable password and enable service password-encryption. For remote access I use SSH instead of Telnet: set a domain name, generate RSA keys and configure transport input ssh with login local or AAA on the VTY lines. I add a login banner, exec-timeout and login block-for, restrict the VTY lines with an ACL, and shut down unused ports in an unused VLAN."),
+N('sec',"What are DHCP snooping and Dynamic ARP Inspection (DAI)?",[
+ C("DHCP snooping marks ports trusted/untrusted and blocks rogue DHCP servers","trusted|untrusted|rogue|snooping"),
+ C("It builds a binding table of IP–MAC–port–VLAN","binding|table|ip[\\s\\S]{0,20}mac"),
+ C("DAI checks ARP packets against that table to stop ARP spoofing / MITM","dai|dynamic arp|arp[\\s\\S]{0,40}(spoof|poison|inspect|valid)"),
+ C("Uplinks and the DHCP server port are trusted; user ports are untrusted","uplink|server|access port|user port|trust")
+],"DHCP snooping is a Layer 2 security feature that marks switch ports as trusted (uplinks, DHCP server) or untrusted (user ports) and drops DHCP offers from untrusted ports, which stops rogue DHCP servers. It also builds a binding table of IP, MAC, port and VLAN. Dynamic ARP Inspection uses that table to validate ARP packets and drop spoofed ones, preventing ARP poisoning and man-in-the-middle attacks."),
+
+/* ================= WIRELESS ================= */
+N('wl',"Explain the WiFi standards 802.11 a/b/g/n/ac/ax and their frequency bands.",[
+ C("802.11b/g/n use the 2.4 GHz band","2\\.4|two point four"),
+ C("802.11a/n/ac use the 5 GHz band","\\b5 ?ghz|five ghz|5 gigahertz"),
+ C("Newer names: n = WiFi 4, ac = WiFi 5, ax = WiFi 6","wifi ?(4|5|6)|wi-fi ?(4|5|6)|wi fi ?(4|5|6)"),
+ C("Speed increases with each standard (11 Mbps → 54 Mbps → hundreds of Mbps → Gbps)","mbps|gbps|speed|faster|throughput"),
+ C("ac/ax add MU-MIMO, beamforming, OFDMA and 6 GHz (WiFi 6E)","mimo|ofdma|beamform|6 ?ghz")
+],"802.11b (11 Mbps) and 802.11g (54 Mbps) use 2.4 GHz; 802.11a (54 Mbps) uses 5 GHz; 802.11n (WiFi 4) uses 2.4 and 5 GHz with MIMO up to 600 Mbps; 802.11ac (WiFi 5) uses 5 GHz with MU-MIMO and gigabit speeds; and 802.11ax (WiFi 6) works on 2.4 and 5 GHz (6 GHz in WiFi 6E) and adds OFDMA for better efficiency in crowded places."),
+N('wl',"What are SSID, BSSID, AP and WLC? Autonomous vs lightweight AP?",[
+ C("SSID is the network name that users see","ssid|network name"),
+ C("BSSID is the MAC address of the AP's radio","bssid|mac"),
+ C("An Access Point connects wireless clients to the wired network","access point|\\bap\\b|bridge|wired"),
+ C("WLC (Wireless LAN Controller) manages lightweight APs centrally using CAPWAP","wlc|controller|central|capwap"),
+ C("Autonomous AP works alone and is configured individually; lightweight AP depends on the WLC","autonomous|standalone|individual|lightweight|thin")
+],"The SSID is the WiFi network name, and the BSSID is the MAC address of a particular AP radio. An access point connects wireless clients to the wired LAN. An autonomous AP works standalone and is configured individually, which is fine for small offices. A lightweight AP joins a Wireless LAN Controller (WLC) over a CAPWAP tunnel and is managed centrally, which is better for large networks."),
+N('wl',"WEP vs WPA vs WPA2 vs WPA3 – which one is best?",[
+ C("WEP is old and broken – never use it","wep[\\s\\S]{0,60}(weak|old|broken|insecure|crack|vulnerab)"),
+ C("WPA used TKIP as a temporary fix","wpa[\\s\\S]{0,40}tkip|tkip"),
+ C("WPA2 uses AES-CCMP; Personal (PSK) vs Enterprise (802.1X/RADIUS)","aes|ccmp|psk|personal|enterprise|802\\.?1x|radius"),
+ C("WPA3 is newest and strongest – SAE protects against offline password guessing","wpa3|sae|latest|newest|strongest"),
+ C("Recommend WPA2/WPA3 with a strong passphrase","strong (pass|password)|best|recommend|wpa3|wpa2")
+],"WEP is very old and easily cracked, so it should never be used. WPA introduced TKIP as a temporary fix. WPA2 uses AES-CCMP and comes in Personal (pre-shared key) and Enterprise (802.1X with RADIUS). WPA3 is the newest and strongest, using SAE to protect against offline password guessing. I would recommend WPA3, or at least WPA2-AES, with a strong passphrase."),
+N('wl',"What is the difference between 2.4 GHz and 5 GHz WiFi?",[
+ C("2.4 GHz has longer range and better wall penetration","range|penetrat|wall|coverage|longer"),
+ C("5 GHz has higher speed and less interference","speed|faster|less interference|higher (data )?rate|throughput"),
+ C("2.4 GHz is crowded (microwave, Bluetooth) with only three non-overlapping channels: 1, 6, 11","crowd|interfer|microwave|bluetooth|channels? (1|one)|1[\\s,]+6[\\s,]+11|non[\\s-]?overlap"),
+ C("5 GHz has many more channels (and DFS)","more channels|dfs|23|non[\\s-]?overlap"),
+ C("Dual-band APs and band steering use both","dual[\\s-]?band|band steering|both")
+],"2.4 GHz has longer range and passes through walls better, but it is slower and crowded by neighbours, microwaves and Bluetooth, and has only three non-overlapping channels (1, 6, 11). 5 GHz gives higher speeds, less interference and many more channels, but has a shorter range. Dual-band APs offer both and can steer capable clients to 5 GHz."),
+N('wl',"What is CSMA/CA, and how is it different from CSMA/CD?",[
+ C("CSMA/CD (wired half-duplex Ethernet) detects collisions and retransmits after a backoff","csma/?cd|collision detection|detect collision|detect"),
+ C("CSMA/CA (WiFi) avoids collisions because wireless devices cannot detect collisions while transmitting","csma/?ca|avoid|cannot detect|can't detect|half[\\s-]?duplex"),
+ C("The station listens first, then waits a random backoff before sending","listen|carrier sense|back[\\s-]?off|random|wait"),
+ C("RTS/CTS and ACK frames are used in wireless","rts|cts|ack"),
+ C("Modern full-duplex switched Ethernet does not need CSMA/CD","full[\\s-]?duplex|switch|no collision")
+],"Both are media-access methods where a station listens before it sends. CSMA/CD was used in half-duplex wired Ethernet: it detects a collision, sends a jam signal and retransmits after a random backoff. WiFi uses CSMA/CA because a wireless device cannot detect collisions while transmitting, so it avoids them using random backoff, acknowledgements and optional RTS/CTS. Full-duplex switched Ethernet today has no collisions."),
+N('wl',"A user says WiFi is slow or keeps disconnecting. How will you troubleshoot?",[
+ C("Check signal strength, distance, AP placement and coverage","signal|rssi|distance|coverage|placement|dead zone"),
+ C("Check interference and channel; change the channel or use 5 GHz","interfer|channel|2\\.4|5 ?ghz|microwave"),
+ C("Check the number of clients/AP load and run a speed test","load|client|congest|bandwidth|speed test|many users"),
+ C("Verify credentials/security settings and DHCP/IP assignment","password|credential|wpa|dhcp|ip address|authentic"),
+ C("Check AP/WLC logs, firmware, reboot the AP and try another device","log|firmware|reboot|restart|update|another device|wlc")
+],"First I check the signal strength and distance from the AP to find coverage problems. Then I check interference and channels (microwaves, neighbouring WiFi) and move the user to 5 GHz or a cleaner channel. I look at how many clients are on the AP and run a speed test to separate a WiFi problem from an internet problem. I verify the credentials, security mode and DHCP address, then check the AP/WLC logs and firmware, reboot the AP if needed and try another device to see if it is client-specific."),
+
+/* ================= IPv6 ================= */
+N('v6',"What is IPv6 and why do we need it?",[
+ C("IPv6 has 128-bit addresses written in hexadecimal; IPv4 has 32 bits","128|hexadecimal|hex|32[\\s-]?bit"),
+ C("IPv4 addresses are exhausted (about 4.3 billion)","exhaust|run out|shortage|4\\.3|billion|limited|scarce"),
+ C("Huge address space means NAT is not needed and end-to-end connectivity returns","huge|large|vast|undecillion|no nat|nat (is )?not|end[\\s-]to[\\s-]end"),
+ C("Simpler header, no broadcast, auto-configuration (SLAAC), built-in IPsec support","header|ipsec|no broadcast|auto|slaac|efficien"),
+ C("Written as 8 groups of 16 bits separated by colons","8 groups|eight groups|colon|16[\\s-]?bit")
+],"IPv6 uses 128-bit addresses written as eight groups of 16 bits in hexadecimal separated by colons. We need it because the 32-bit IPv4 space (about 4.3 billion addresses) is exhausted. IPv6's huge address space removes the need for NAT, it has a simpler header, no broadcast, automatic configuration with SLAAC and built-in IPsec support."),
+N('v6',"What are the IPv6 address types? What is a link-local address?",[
+ C("Unicast – global unicast 2000::/3 and unique local fc00::/7","unicast|global|2000|unique local|fc00|fd"),
+ C("Multicast ff00::/8 replaces broadcast","multicast|ff0|ff00"),
+ C("Anycast – the same address on multiple devices; the nearest responds","anycast|nearest"),
+ C("Link-local fe80::/10 – auto-generated, valid only on the local link and never routed","fe80|link[\\s-]?local"),
+ C("There is no broadcast in IPv6; loopback is ::1","no broadcast|::1|loopback")
+],"IPv6 has unicast (global unicast 2000::/3 and unique local fc00::/7), multicast (ff00::/8, which replaces broadcast) and anycast (one address on several devices, the nearest one answers). A link-local address, fe80::/10, is automatically created on every IPv6 interface, is valid only on the local link and is never routed; it is used by NDP and routing protocols. Loopback is ::1."),
+N('v6',"How do you shorten (compress) an IPv6 address?",[
+ C("Rule 1: remove the leading zeros in each group","leading zero"),
+ C("Rule 2: replace consecutive all-zero groups with ::","double colon|::|consecutive|zero groups|all[\\s-]?zero"),
+ C("Use :: only once in an address","once|only one|single|one time"),
+ C("Example: 2001:0db8:0000:0000:0000:0000:0000:0001 becomes 2001:db8::1","2001:db8|example")
+],"There are two rules. First, remove the leading zeros in each 16-bit group. Second, replace one single run of consecutive all-zero groups with a double colon (::). The :: can be used only once, otherwise the address becomes ambiguous. For example 2001:0db8:0000:0000:0000:0000:0000:0001 becomes 2001:db8::1."),
+N('v6',"What is the difference between SLAAC and DHCPv6?",[
+ C("SLAAC – the host builds its own address from the router's prefix (RA) plus an interface ID (EUI-64/random)","slaac|stateless|prefix|ra\\b|router advertisement|eui[\\s-]?64"),
+ C("Stateful DHCPv6 – a server assigns the address and tracks it","stateful|dhcpv6[\\s\\S]{0,40}(server|assign|track)"),
+ C("Stateless DHCPv6 – SLAAC address plus extra info like DNS from DHCPv6","stateless dhcp|dns|other config"),
+ C("Router Advertisement flags (M and O) tell hosts which method to use","flag|\\bm\\b|\\bo\\b|managed|other"),
+ C("Uses NDP and multicast, no broadcast","ndp|neighbor discovery|multicast")
+],"With SLAAC (Stateless Address Autoconfiguration), the router sends a Router Advertisement with the prefix and the host creates its own address by adding an interface ID, with no server. With stateful DHCPv6, a server assigns addresses and keeps track of them, like DHCPv4. With stateless DHCPv6, the host uses SLAAC for its address and DHCPv6 only for extra information like the DNS server. The M and O flags in the RA tell the host which to use."),
+N('v6',"How do IPv4 and IPv6 coexist? Explain dual stack, tunneling and translation.",[
+ C("Dual stack – devices run IPv4 and IPv6 at the same time","dual[\\s-]?stack|both ipv4 and ipv6|simultaneous"),
+ C("Tunneling – IPv6 packets are carried inside IPv4 (6to4, GRE, ISATAP)","tunnel|encapsulat|6to4|gre|isatap"),
+ C("Translation – NAT64/DNS64 lets IPv6-only hosts reach IPv4","nat64|translat|dns64"),
+ C("The transition is gradual","gradual|migrat|transition|slowly"),
+ C("Dual stack is the preferred and simplest method","prefer|recommended|simplest|easiest|most common")
+],"The transition is gradual using three methods. Dual stack runs IPv4 and IPv6 on the same device at the same time and is the preferred, simplest method. Tunneling encapsulates IPv6 packets inside IPv4 to cross IPv4-only networks (6to4, GRE). Translation, NAT64 with DNS64, lets IPv6-only hosts communicate with IPv4-only servers."),
+N('v6',"What is NDP in IPv6? How is it different from ARP?",[
+ C("NDP = Neighbor Discovery Protocol, which uses ICMPv6","ndp|neighbor discovery|icmpv6"),
+ C("It replaces ARP using Neighbor Solicitation and Neighbor Advertisement","solicitation|advertisement|\\bns\\b|\\bna\\b|resolve|replace"),
+ C("Router Solicitation/Advertisement help find routers and auto-configure addresses","router (solicitation|advertisement)|\\brs\\b|\\bra\\b"),
+ C("Uses multicast (solicited-node), not broadcast","multicast|solicited[\\s-]?node|not broadcast|no broadcast"),
+ C("Also does duplicate address detection and redirects","duplicate|dad|redirect")
+],"NDP (Neighbor Discovery Protocol) is the IPv6 replacement for ARP and works over ICMPv6. Neighbor Solicitation and Advertisement messages resolve an IPv6 address to a MAC address using solicited-node multicast instead of broadcast. Router Solicitation and Advertisement let hosts find routers and auto-configure addresses. NDP also performs duplicate address detection and sends redirects."),
+
+/* ================= TROUBLESHOOTING & CLI ================= */
+N('ts',"Which Cisco IOS show commands do you use most?",[
+ C("show running-config / show startup-config","running[\\s-]?config|startup[\\s-]?config|show run"),
+ C("show ip interface brief","ip interface brief|show ip int"),
+ C("show ip route","show ip route|routing table"),
+ C("show vlan brief / show interfaces trunk","show vlan|vlan brief|interfaces trunk"),
+ C("show version / show mac address-table / show cdp neighbors","show version|mac address[\\s-]table|cdp neighbo"),
+ C("show interfaces to check errors and duplex","show interface|errors|duplex|crc")
+],"The ones I use most are show running-config and show startup-config, show ip interface brief for interface status and IPs, show ip route for the routing table, show vlan brief and show interfaces trunk for switching, show version for IOS and uptime, show mac address-table, show cdp neighbors for topology, and show interfaces to check errors, speed and duplex."),
+N('ts',"Explain the Cisco IOS CLI modes and how you save a configuration.",[
+ C("User EXEC mode (Router>) – limited, basic monitoring","user exec|router>|switch>|limited|basic"),
+ C("Privileged EXEC (Router#) via enable – full show/debug commands","privileged|enable|router#|switch#"),
+ C("Global configuration mode (configure terminal) changes the device","global config|configure terminal|conf t|config t"),
+ C("Sub-modes: interface, line, router configuration","interface|line|router config|sub[\\s-]?mode|vty"),
+ C("Save with copy running-config startup-config (or write memory)","copy run|copy running|write memory|wr\\b|startup")
+],"There are three main modes. User EXEC (Router>) is limited. Privileged EXEC (Router#), entered with enable, gives full show and debug access. Global configuration (configure terminal) changes the device, and from there you enter sub-modes such as interface, line vty or router ospf. Changes are in RAM until saved with copy running-config startup-config (or write memory)."),
+N('ts',"What is the difference between running-config and startup-config?",[
+ C("Running-config is in RAM and is the active, current configuration","running[\\s\\S]{0,60}(ram|active|current)|ram"),
+ C("Startup-config is stored in NVRAM and loaded at boot","startup[\\s\\S]{0,60}(nvram|boot|load|saved)|nvram"),
+ C("Changes are lost on reload unless saved (copy run start)","lost|reload|reboot|restart|save|copy run"),
+ C("Back up the config to TFTP/FTP/USB","tftp|ftp|usb|backup"),
+ C("erase startup-config and reload resets to factory default","erase|factory|reset")
+],"Running-config is the active configuration stored in RAM; every command takes effect immediately but is lost if the device reloads. Startup-config is stored in NVRAM and is loaded at boot. You save with copy running-config startup-config. I also back up the config to a TFTP/FTP server. erase startup-config followed by reload resets the device to factory defaults."),
+N('ts',"An interface shows 'up/down' or 'administratively down'. What does it mean and how do you fix it?",[
+ C("Administratively down – shut down manually; fix with no shutdown","administratively|shutdown|no shut"),
+ C("Down/down – Layer 1 problem: cable, port or no device connected","down/down|layer (1|one)|cable|physical|connect"),
+ C("Up/down – Layer 2 problem: encapsulation, clocking or keepalive mismatch","up/down|line protocol|layer (2|two)|encapsulation|clock|keepalive"),
+ C("Check speed/duplex mismatch and errors with show interfaces","duplex|speed|mismatch|show interface|crc|error"),
+ C("Replace the cable, try another port, check the other end","replace|another port|other end|swap|test")
+],"Administratively down means someone shut the interface, so I use no shutdown. Down/down is a Layer 1 problem – bad cable, bad port or nothing connected at the other end. Up/down (line protocol down) is a Layer 2 problem such as an encapsulation, clocking or keepalive mismatch. I check show interfaces for errors and speed/duplex mismatch, replace the cable, try another port and verify the far end."),
+N('ts',"What is a duplex mismatch and what are its symptoms?",[
+ C("One side is half-duplex and the other full-duplex","half[\\s\\S]{0,40}full|full[\\s\\S]{0,40}half|one side"),
+ C("Causes collisions, late collisions, CRC errors and slow throughput","late collision|crc|collision|error|slow"),
+ C("Often caused by one side hard-coded and the other on auto-negotiation","auto[\\s-]?neg|manual|hard[\\s-]?code|fixed"),
+ C("Check with show interfaces and set both ends the same (or both auto)","show interface|both (sides|ends)|same|set|auto")
+],"A duplex mismatch happens when one side of a link runs half-duplex and the other full-duplex. The symptoms are late collisions, CRC errors and very slow throughput even though the link is up. It is often caused by hard-coding one end and leaving the other on auto-negotiation. I check show interfaces on both ends and set both to auto, or both to the same fixed speed and duplex."),
+N('ts',"What tools or labs have you used to learn networking?",[
+ C("Cisco Packet Tracer","packet tracer"),
+ C("GNS3 / EVE-NG / virtual labs","gns3|eve|boson|virtual lab|simulat"),
+ C("Wireshark for packet capture","wireshark|packet capture|sniff"),
+ C("Hands-on labs: VLAN, OSPF, ACL, NAT configured","lab|practic|hands[\\s-]?on|configured|project|vlan|ospf|acl|nat"),
+ C("Learning resources: Cisco NetAcad, courses, CCNA study","netacad|cbt|youtube|course|ccna|certif|udemy|study")
+],"I practise mainly in Cisco Packet Tracer (and GNS3/EVE-NG for bigger labs), where I have configured VLANs, inter-VLAN routing, OSPF, DHCP, NAT and ACLs. I use Wireshark to look at real packets such as the TCP handshake, ARP and DNS. I learned through Cisco Networking Academy and CCNA study material, and I try to do a hands-on lab for every topic."),
+N('ts',"How do you use ping and traceroute differently?",[
+ C("Ping tests reachability and round-trip time using ICMP echo","reachab|round[\\s-]?trip|rtt|echo|icmp"),
+ C("Traceroute shows every hop along the path using increasing TTL","hop|ttl|path|route"),
+ C("Use ping first, then traceroute to find where the path breaks","where|break|fail|locate|first|then"),
+ C("Windows uses tracert; Linux/Cisco use traceroute","tracert|traceroute"),
+ C("Request timed out vs destination unreachable","timed out|unreachable|time out")
+],"Ping uses ICMP echo request and reply to test whether a destination is reachable and to measure round-trip time. Traceroute (tracert on Windows) shows each router hop on the way by sending packets with increasing TTL values. I ping first, and if it fails I use traceroute to see at which hop the path stops. 'Request timed out' means no reply, while 'destination unreachable' means a router reported that it has no route."),
+
+/* ================= AUTOMATION / SDN / CLOUD ================= */
+N('auto',"What is SDN? Explain the control plane and the data plane.",[
+ C("SDN separates the control plane from the data plane","separat|decouple|control plane|data plane"),
+ C("Control plane makes the decisions; data plane forwards the packets","control plane[\\s\\S]{0,80}(decid|path|logic|brain|routing)|data plane[\\s\\S]{0,60}(forward|packet)"),
+ C("A centralised SDN controller programs the devices","controller|central"),
+ C("Northbound APIs to applications; southbound APIs (OpenFlow, NETCONF) to devices","northbound|southbound|openflow|netconf|api"),
+ C("Benefits: automation, programmability, central management","automat|program|central|agil|flexib|manage")
+],"Software-Defined Networking separates the control plane (which decides where traffic should go, like routing protocols) from the data plane (which actually forwards packets). A central SDN controller holds the control logic and programs the devices through southbound APIs such as OpenFlow or NETCONF, while northbound APIs let applications talk to the controller. The benefits are automation, programmability and central management."),
+N('auto',"What is a REST API and how is it used in network automation?",[
+ C("REST uses HTTP methods GET, POST, PUT and DELETE","get|post|put|delete|http"),
+ C("Data is exchanged in JSON or XML (or YAML)","json|xml|yaml"),
+ C("Used to read and configure network devices programmatically (DNA Center, Meraki, RESTCONF)","restconf|dna center|meraki|configure|programmat|device"),
+ C("Python scripts (requests, Netmiko, NAPALM) automate tasks","python|netmiko|napalm|requests|script"),
+ C("Stateless, uses URIs and status codes (200, 404)","stateless|uri|url|status code|200|404")
+],"A REST API lets programs talk to a device or controller over HTTP using the methods GET (read), POST (create), PUT/PATCH (update) and DELETE, with data in JSON or XML. It is stateless, uses URIs and returns status codes like 200 or 404. In network automation, a Python script can call REST APIs (DNA Center, Meraki, RESTCONF) or use libraries such as requests, Netmiko or NAPALM to read and change many devices automatically."),
+N('auto',"What is configuration management (Ansible, Puppet, Chef) and why use it in networking?",[
+ C("It automates configuring many devices consistently","automat|many devices|consistent|bulk|multiple devices|scale"),
+ C("Ansible is agentless, uses SSH and YAML playbooks","ansible|agentless|yaml|playbook|ssh"),
+ C("Puppet and Chef use agents and their own code (manifests/recipes)","puppet|chef|agent|manifest|recipe"),
+ C("Reduces human errors, saves time and supports version control/rollback","error|time|version|git|rollback|idempot"),
+ C("Uses templates and inventory; NETCONF/YANG can be used","template|inventory|netconf|yang|jinja")
+],"Configuration management tools push the same configuration to many devices automatically and consistently. Ansible is agentless, connects over SSH and uses simple YAML playbooks, so it is popular for networks. Puppet and Chef use agents and their own languages. It reduces human error, saves time, and with Git gives version control and easy rollback. Templates and an inventory file describe the devices."),
+N('auto',"What is the difference between traditional networking and controller-based networking (Cisco DNA Center)?",[
+ C("Traditional: every device is configured separately through CLI","each device|individual|cli|manual|box[\\s-]by[\\s-]box|separately"),
+ C("Controller-based: one central controller manages many devices from a dashboard","controller|central|dashboard|single|gui|one place"),
+ C("Intent-based networking – define policy once and apply it automatically","intent|polic|automatic"),
+ C("DNA Center provides assurance, analytics and automation (SD-Access)","dna|assurance|analytic|sd-access|telemetry|monitor"),
+ C("Fewer errors and faster deployment, but needs licences and learning","error|fast|speed|deploy|cost|licen|learn")
+],"In traditional networking every device is configured one by one through its CLI, which is slow and error-prone. In controller-based networking, such as Cisco DNA Center, an admin defines the intent or policy once in a central dashboard and the controller pushes it to all devices. DNA Center also provides assurance and analytics and supports SD-Access. The result is faster deployment and fewer errors."),
+N('auto',"What is cloud networking? Explain VPC and public/private/hybrid cloud.",[
+ C("Cloud gives on-demand compute and networking from AWS, Azure or GCP","aws|azure|gcp|google cloud|on[\\s-]demand|provider"),
+ C("A VPC/VNet is your own isolated virtual network in the cloud","vpc|vnet|virtual (private )?(network|cloud)|isolated"),
+ C("Inside a VPC: subnets, route tables, internet gateway, security groups/NACLs","subnet|route table|internet gateway|security group|nacl"),
+ C("Public vs private vs hybrid cloud","public|private|hybrid"),
+ C("On-premises connects via VPN or Direct Connect/ExpressRoute","vpn|direct connect|expressroute|on[\\s-]?prem|hybrid")
+],"Cloud networking means building networks on demand from providers like AWS, Azure or Google Cloud. A VPC (Virtual Private Cloud, called VNet in Azure) is your own isolated virtual network with subnets, route tables, an internet gateway and security groups or network ACLs. Public cloud is shared provider infrastructure, private cloud is dedicated to one organisation, and hybrid combines on-premises and cloud, linked by a VPN or Direct Connect/ExpressRoute."),
+
+/* ================= HR & BEHAVIOURAL ================= */
+N('hr',"Please tell me about yourself.",[
+ C("Name and education/background (degree, college, year)","degree|b\\.?e|b\\.?tech|bsc|diploma|college|university|graduat|studied|engineering|education"),
+ C("Networking skills and CCNA / certification","ccna|networking|network|certif|cisco|skills"),
+ C("Hands-on projects, labs or internship","project|lab|intern|packet tracer|practic|hands[\\s-]?on"),
+ C("Strengths – quick learner, troubleshooting, teamwork","strength|learn|team|quick|passion|interest|hard[\\s-]?work"),
+ C("Links the background to this role and career goal","role|position|opportunity|goal|career|looking|want to")
+],"Good morning. I am [your name], and I completed my [degree] from [college] in [year]. I became interested in networking and prepared for CCNA, where I practised VLANs, OSPF, NAT and ACLs in Packet Tracer and built small lab projects. I am a quick learner, good at troubleshooting and I work well in a team. I am now looking for an opportunity as a {role}, where I can apply these skills and grow. Keep it to about one minute: present, past, future.","Structure: who you are → what you studied/learned → what you built → why this role. Practise it until it sounds natural, not memorised.",[],"first"),
+N('hr',"Why do you want to join {company}?",[
+ C("Shows knowledge about the company (products, services, clients, reputation)","product|service|client|reputation|known|leader|global|industry|technolog"),
+ C("Links your skills to the role / job description","skill|role|match|fit|networking|ccna|job description|requirement"),
+ C("Mentions growth, learning, training or culture","grow|learn|opportunit|train|culture|career|develop"),
+ C("Says how you will contribute to the team/company","contribut|add value|help|team|goal")
+],"I have read about {company}: its services, clients and its work in networking and technology. The {role} position matches my CCNA skills and my hands-on practice with VLANs, routing and troubleshooting. I want to join because {company} gives good training and growth opportunities with real networks, and I believe I can contribute to the team by learning fast and supporting day-to-day operations.","Spend 10 minutes on the company website before the interview and mention one real fact (a product, a client, a recent news item). Never say only 'for salary' or 'for location'.",[],"second"),
+N('hr',"Why did you choose a career in networking?",[
+ C("Interest began from curiosity about how the internet and networks work","interest|curious|passion|how (the )?internet|fascinat|like"),
+ C("Networking is the backbone of IT/cloud/security and has strong demand","backbone|demand|scope|future|cloud|security|every (company|organi)|growth"),
+ C("Learned through CCNA, labs and practice","ccna|lab|practic|learn|course|hands"),
+ C("Future plans such as CCNP, security, cloud or automation","ccnp|security|cloud|automation|next|further|plan")
+],"I was curious about how data travels across the internet, so I started learning networking. Every company, cloud service and security solution depends on networks, so the scope and demand are strong. I prepared for CCNA and enjoyed building and troubleshooting labs. My plan is to grow into CCNP and then specialise in security or automation."),
+N('hr',"Describe a networking project or lab you have done.",[
+ C("States the objective of the project/lab","project|lab|objective|goal|built|designed|configured|implemented"),
+ C("Describes the topology and devices (routers, switches, PCs) and tool used","topology|router|switch|packet tracer|gns3|devices|pc"),
+ C("Names the technologies configured (VLAN, OSPF, NAT, DHCP, ACL)","vlan|ospf|nat|dhcp|acl|eigrp|static|stp"),
+ C("Explains a problem faced and how you solved it","problem|issue|challenge|trouble|fix|solved|resolved|error"),
+ C("Shares the result or learning","result|learn|outcome|success|work(ed|ing)|achieved|improv")
+],"I designed a small company network in Packet Tracer with three departments in separate VLANs, a router-on-a-stick for inter-VLAN routing, DHCP for each VLAN, OSPF between two branch routers, NAT for internet access and ACLs to block the guest VLAN from servers. The challenge was that hosts in one VLAN did not get IPs; I traced it to a missing ip helper-address and a trunk allowed-VLAN mismatch and fixed both. I learned a structured troubleshooting approach from it.","Use the STAR method: Situation, Task, Action, Result. Replace this example with your real project."),
+N('hr',"What is your biggest weakness?",[
+ C("Names a genuine but non-critical weakness","weakness|sometimes|tend|find it|struggle|used to"),
+ C("Shows self-awareness","aware|realiz|realis|noticed|understand"),
+ C("Explains the steps taken to improve","improv|work(ing)? on|practice|learn|course|try|trying|fix|overcome|taking steps"),
+ C("Gives progress or an example","example|now|since|result|better|progress")
+],"My weakness was that I used to spend too long on one problem before asking for help. I realised this slows the team, so now I set a time limit – if I cannot solve it in 30 minutes I check documentation or ask a senior. It has made me faster and I learn from others more.","Pick a real, small weakness (not 'I am a perfectionist') and always end with what you are doing to improve."),
+N('hr',"Where do you see yourself in five years?",[
+ C("Technical growth: CCNP, specialisation in security/cloud/automation","ccnp|specializ|specialis|security|cloud|automation|expert|senior|certif"),
+ C("Role growth: senior engineer / team lead","senior|lead|engineer|architect|manager|responsib"),
+ C("Commitment to learning and contributing to the company","learn|contribut|grow|company|team|value"),
+ C("Realistic and long-term, not job-hopping","long[\\s-]?term|stay|loyal|commit|stable")
+],"In five years I see myself as a senior network engineer at {company}, with CCNP and some specialisation in security or automation. I want to keep learning, take on more responsibility and maybe mentor new joiners. I am looking for a long-term career where I can grow with the company."),
+N('hr',"Why should we hire you?",[
+ C("Technical foundation: CCNA concepts and hands-on labs","ccna|networking|lab|practical|hands|skills|technical|packet tracer"),
+ C("Soft skills: quick learner, team player, communication","learn|team|communicat|adapt|quick|dedicat|hard[\\s-]?work|sincere"),
+ C("Willingness to work shifts, adapt and learn","shift|flexib|adapt|willing|ready|relocat"),
+ C("Will add value and contribute from day one","value|contribut|add|benefit|help|day one")
+],"I have a strong CCNA foundation and real hands-on practice with switching, routing, NAT, ACLs and troubleshooting. I learn quickly, communicate clearly, work well in a team and I am ready to work in shifts and adapt to what the team needs. I will give my best from day one and keep growing so that I add real value to {company}.","Finish strongly and confidently. Keep it to 30–45 seconds and mention 2–3 specific strengths.",[],"last")
+];
+const BASEQ = [
+N('base',"What are LAN, MAN and WAN? How are they different?",[
+ C("LAN covers a small area like a home, office or building and is usually owned by one organisation","small|building|office|campus|home|single (location|site)|limited area|local area"),
+ C("MAN covers a city or metropolitan area, linking several LANs","city|metropolitan|town|metro"),
+ C("WAN covers large geographic areas – countries or the world (the internet is the largest WAN)","large|country|countries|geograph|internet|worldwide|global|wide area"),
+ C("WANs use service-provider links such as leased lines, MPLS or the internet","isp|service provider|leased|mpls|provider|telecom"),
+ C("Differences in size, speed, cost and ownership; examples","speed|own|private|cost|manage|fast|example|branch|bank")
+],"A LAN (Local Area Network) connects devices in a small area such as a home, office or building, normally owned by one organisation, with high speed and low cost. A MAN (Metropolitan Area Network) spreads across a city and connects several LANs, for example a college with campuses in one city or a city cable network. A WAN (Wide Area Network) covers very large distances such as countries or continents and uses links rented from service providers (leased lines, MPLS, internet). The internet is the biggest WAN. As the area grows, speed usually goes down and cost goes up.","Think in terms of distance and who owns the links: your own switch = LAN, a provider's cables = WAN."),
+N('base',"What are twisted-pair cables? Explain UTP vs STP.",[
+ C("Twisted pair = pairs of copper wires twisted together to reduce crosstalk and interference","twist|crosstalk|interference|emi|pair"),
+ C("UTP is unshielded – cheap, flexible and the most common in LANs","utp[\\s\\S]{0,80}(no shield|unshield|cheap|common|flexib|cost)|unshielded"),
+ C("STP has foil/braided shielding – better protection from EMI but costlier and needs grounding","stp[\\s\\S]{0,80}(shield|foil|braid|ground|expens|costly)|shielded"),
+ C("STP suits noisy places like factories; UTP suits offices and homes","industrial|noisy|factory|office|home|electrical|machinery"),
+ C("Both use RJ45 connectors and support up to 100 metres","rj ?45|100 ?m|100 meter|hundred")
+],"Twisted-pair cable has pairs of copper wires twisted around each other; the twisting cancels electromagnetic interference and crosstalk between the pairs. UTP (Unshielded Twisted Pair) has no extra shielding, so it is cheap, thin and flexible and is used in most offices and homes. STP (Shielded Twisted Pair) adds a foil or braided shield around the pairs (and must be grounded), giving better protection from EMI in places with heavy machinery or electrical noise, but it costs more and is harder to install. Both use RJ45 connectors and work up to about 100 metres."),
+N('base',"What are the cable categories CAT 2, 3, 4, 5, 5e, 6 and 7?",[
+ C("CAT2/3/4 are old: CAT3 10 Mbps (telephone/10BASE-T), CAT4 16 Mbps (Token Ring)","cat ?3|10 ?mbps|old|obsolete|token|telephone|cat ?2|cat ?4"),
+ C("CAT5 supports 100 Mbps (Fast Ethernet)","cat ?5[\\s\\S]{0,40}100|100 ?mbps|fast ethernet"),
+ C("CAT5e supports 1 Gbps with less crosstalk","5e|cat ?5 ?e|enhanced|1 ?gbps|gigabit"),
+ C("CAT6 supports 1 Gbps and 10 Gbps over short distances (~55 m)","cat ?6|10 ?gbps|55"),
+ C("CAT6a/CAT7 support 10 Gbps with higher frequency and shielding","6a|cat ?7|600 ?mhz|shield"),
+ C("Higher category = higher speed/frequency and less crosstalk","higher|more speed|frequency|bandwidth|crosstalk")
+],"The category tells you how fast and how clean the cable is. CAT2 (about 4 Mbps) and CAT3 (10 Mbps, old phone/10BASE-T) and CAT4 (16 Mbps, Token Ring) are obsolete. CAT5 gives 100 Mbps (Fast Ethernet). CAT5e improves crosstalk performance and supports 1 Gbps. CAT6 supports 1 Gbps and up to 10 Gbps over short runs (about 55 m) with a higher frequency of 250 MHz. CAT6a does 10 Gbps for the full 100 m, and CAT7 supports 10 Gbps at 600 MHz with shielding. Higher category means higher frequency, more speed and less crosstalk.","Don't memorise a table blindly – remember the pattern: bigger number = faster and better shielded."),
+N('base',"What is the difference between a straight-through, crossover and rollover cable?",[
+ C("Straight-through connects different types of devices (PC–switch, switch–router)","straight[\\s-]?through[\\s\\S]{0,100}(different|pc|switch|router|unlike)|different (type|device)"),
+ C("Crossover connects the same type of devices (PC–PC, switch–switch, router–router)","crossover[\\s\\S]{0,100}(same|like|pc|switch|router)|same (type|device)"),
+ C("Crossover swaps the transmit and receive pairs (pins 1–3 and 2–6)","swap|transmit|receive|\\btx\\b|\\brx\\b|\\bpin|cross"),
+ C("Rollover (console) cable connects a PC to a device's console port for configuration","rollover[\\s\\S]{0,100}(console|configur)|console cable"),
+ C("Modern devices have Auto-MDIX, so any Ethernet cable works","auto[\\s-]?mdi|automatic|modern")
+],"A straight-through cable has the same pin order on both ends and connects unlike devices – PC to switch, switch to router. A crossover cable swaps the transmit pair (pins 1,2) with the receive pair (pins 3,6), so it connects like devices – PC to PC, switch to switch, router to router – because transmit must meet receive. A rollover (console) cable has the pins reversed end to end and is used only to connect a PC to the console port of a switch or router for configuration. Today most devices support Auto-MDIX, which fixes cable type automatically."),
+N('base',"What is a console port and where are different cables used in a network?",[
+ C("Console port is a management port used for CLI configuration, especially the first setup","console[\\s\\S]{0,80}(manage|configur|cli|initial|first)|out[\\s-]of[\\s-]band"),
+ C("You connect a PC with a rollover cable (RJ45-to-serial/USB) and use terminal software like PuTTY (9600 baud)","rollover|putty|serial|usb|9600|terminal|tera"),
+ C("It works without any IP address – needed for first-time setup and password recovery","no ip|without (ip|network)|first time|initial|recover|password|even when"),
+ C("Other management access: Telnet/SSH via VTY lines, or the AUX port","ssh|telnet|vty|aux"),
+ C("UTP connects desktops to switches; fiber is used for backbones and long distances","backbone|desktop|lan|long distance|between buildings|switch")
+],"The console port is a physical management port on a switch or router. A new device has no IP address, so you connect a PC to the console port using a rollover cable (or USB console cable) and open a terminal program such as PuTTY at 9600 baud to get the CLI. It is also used for password recovery or when the network is down. After the IP is set up, you manage the device remotely over SSH or Telnet using VTY lines. In a network, UTP cables connect PCs to switches and switches to routers, while fiber links are used for backbones, between buildings and long distances."),
+N('base',"What is fiber-optic cable? Explain single-mode vs multimode and where it is used.",[
+ C("Fiber sends data as pulses of light through a thin glass core","light|glass|pulse|laser|led|optic"),
+ C("Single-mode: tiny core, laser, very long distance (km); multimode: bigger core, LED, short distance inside a building/campus","single[\\s-]?mode|multi[\\s-]?mode|core|km|short distance|long distance"),
+ C("Advantages: very high speed, long distance, immune to EMI, hard to tap (secure)","immun|interference|secur|high speed|bandwidth|long distance|distance"),
+ C("Disadvantages: costly, fragile, needs special tools and skills to splice","expens|cost|fragile|delicate|skill|splic|special"),
+ C("Connectors and transceivers: SC, LC and SFP modules","\\bsc\\b|\\blc\\b|sfp|connector|transceiver|\\bst\\b"),
+ C("Used for backbones, ISPs, data centres and links between buildings","backbone|isp|data cent|between buildings|campus|submarine|internet")
+],"Fiber-optic cable transmits data as pulses of light through a very thin glass core, so it is not affected by electromagnetic interference and is hard to tap. Single-mode fiber has a very small core and uses a laser, so it carries data over tens of kilometres. Multimode fiber has a larger core and uses LEDs, so it is cheaper and used for shorter distances such as inside a building or campus. Fiber gives very high speed and long distance but is more expensive, more fragile and needs special tools to terminate. It is used for backbones, ISP links, data centres and links between buildings with SC/LC connectors and SFP transceivers."),
+N('base',"What are the main types of network connections: Ethernet, wireless and fiber?",[
+ C("Ethernet is a wired copper (UTP) connection – stable, reliable, low latency, up to 100 m","ethernet[\\s\\S]{0,100}(wired|copper|cable|reliab|stable|latency|100)|copper|wired"),
+ C("Wireless uses radio waves (WiFi) – convenient and mobile but more interference and weaker security","radio|wifi|wi-?fi|mobil|convenien|interfer|wireless"),
+ C("Fiber uses light – highest speed and longest distance","light|fiber|fibre|distance|speed"),
+ C("Compares speed, cost, security, range and reliability","compar|cost|secur|speed|range|latency|reliab"),
+ C("When to use each: Ethernet for desktops/servers, wireless for laptops/mobiles, fiber for backbones","office|home|backbone|isp|server|laptop|mobile|guest|data centre|data center")
+],"Ethernet is a wired connection over copper UTP cable, giving stable, low-latency and reliable speed up to 100 metres, so it is used for desktops, servers and printers. Wireless (WiFi) uses radio waves; it is convenient for laptops and phones and needs no cables, but speed varies with distance and interference and it needs good security. Fiber uses light and gives the highest bandwidth over the longest distance, so it is used for backbones, ISP links and data centres. In real networks all three are combined."),
+N('base',"Explain network topologies: star, bus, ring, tree and mesh.",[
+ C("Star – every device connects to a central switch/hub; easy to add and troubleshoot, but the central device is a single point of failure","star[\\s\\S]{0,120}(central|switch|hub|single point|easy)"),
+ C("Bus – all devices share one backbone cable; cheap, but one break stops everything and collisions are common","bus[\\s\\S]{0,120}(single|backbone|one cable|cheap|break|collision|terminator)"),
+ C("Ring – each device connects to two neighbours in a loop (token passing); a break can fail the ring unless it is a dual ring","ring[\\s\\S]{0,120}(two|neighbo|loop|token|circle|dual|break)"),
+ C("Tree – hierarchical mix of star and bus topologies; scalable","tree[\\s\\S]{0,120}(hierarch|star|bus|root|scal|branch)"),
+ C("Mesh – devices have multiple interconnections for redundancy (full or partial)","mesh[\\s\\S]{0,120}(redundan|every|multiple|full|partial|interconnect)")
+],"Topology is the layout of the network. Star: every device connects to one central switch – easy to manage and a failed cable affects only one device, but the switch is a single point of failure; it is the most common LAN topology. Bus: all devices share a single backbone cable – cheap, but one break takes the network down and performance falls as devices increase. Ring: each device connects to exactly two neighbours forming a loop, data travels in one direction (token passing); a break can stop the ring unless it is a dual ring. Tree: a hierarchy of star networks joined by a bus/backbone, scalable but depends on the root. Mesh: devices have many interconnections, giving high redundancy at higher cost.","For each topology remember three things: how it is connected, one advantage, one disadvantage."),
+N('base',"What is the difference between full mesh and partial mesh? Give advantages and disadvantages.",[
+ C("Full mesh – every device is directly connected to every other device","full[\\s\\S]{0,60}(every|each|all)|every (device|node)"),
+ C("Number of links in full mesh is n(n−1)/2","n ?\\(n ?- ?1\\)|formula|n minus 1|links"),
+ C("Partial mesh – only some (critical) devices have multiple links","partial[\\s\\S]{0,60}(some|few|selected|critical|not all)|some devices"),
+ C("Advantages: redundancy, reliability, fault tolerance, no single point of failure","redundan|reliab|fault|no single|backup|fail"),
+ C("Disadvantages: costly, complex cabling and difficult to manage","cost|expens|complex|difficult|many cables|hard to"),
+ C("Used in WAN/core/data-centre networks","wan|internet|backbone|data cent|core|isp")
+],"In a full mesh every device has a direct link to every other device, so with n devices you need n(n−1)/2 links – for 5 devices that is 10 links. It gives the best redundancy and no single point of failure, but is very costly and complex. A partial mesh connects only some devices (for example the critical routers) with multiple links and the rest with fewer, so it gives good redundancy at a lower cost. Mesh designs are common in WAN, core and data-centre networks."),
+N('base',"What are the types of network devices: hub, bridge, switch, router, access point, modem and transceiver?",[
+ C("Hub – Layer 1, repeats the signal to all ports","hub"),
+ C("Bridge – connects two LAN segments and filters traffic by MAC address (Layer 2); the predecessor of the switch","bridge[\\s\\S]{0,100}(segment|two|mac|filter|lan)"),
+ C("Switch – multiport bridge that forwards frames using the MAC table","switch"),
+ C("Router – connects different networks using IP addresses","router"),
+ C("Access point – lets wireless clients join the wired network","access point|\\bap\\b|wireless"),
+ C("Modem – modulates/demodulates signals to connect to the ISP (DSL, cable)","modem[\\s\\S]{0,100}(modulat|isp|analog|dsl|cable|internet)|modulat"),
+ C("Transceiver (SFP) – transmitter + receiver module, converts electrical to optical signals and plugs into a switch/router port","transceiver|sfp|transmit(ter)? and receiv|electrical|optical|media")
+],"A hub is a Layer 1 repeater that sends signals to every port. A bridge joins two LAN segments and filters frames using MAC addresses. A switch is a multiport bridge that learns MAC addresses and forwards frames only to the right port. A router connects different networks and forwards packets using IP addresses. An access point connects wireless devices to the wired LAN. A modem modulates and demodulates signals so your network can use the ISP's line (DSL, cable). A transceiver, such as an SFP, is a small plug-in module with a transmitter and receiver that converts electrical signals to optical (or the other way) so a switch port can use fiber."),
+N('base',"What are protocols in networking? What types of protocols belong to each OSI layer?",[
+ C("A protocol is an agreed set of rules for how devices communicate","rules|rule|standard|agreed|set of"),
+ C("Protocols let different vendors and devices understand each other like a common language","different|vendor|understand|common language|interoperab|communicat"),
+ C("Application layer: HTTP, FTP, DNS, DHCP, SMTP, SSH","http|ftp|\\bdns\\b|dhcp|smtp|telnet|ssh"),
+ C("Transport layer: TCP and UDP","\\btcp\\b|\\budp\\b"),
+ C("Network layer: IP, ICMP, routing protocols (OSPF, EIGRP), IPsec","\\bip\\b|icmp|ospf|eigrp|ipsec|routing protocol"),
+ C("Data link layer: Ethernet, PPP, HDLC, STP, ARP/802.11","ethernet|ppp|hdlc|\\bstp\\b|\\barp\\b|vlan|802"),
+ C("Presentation/session: SSL/TLS, JPEG, MPEG, NetBIOS, RPC","ssl|tls|jpeg|mpeg|netbios|rpc|ascii|encrypt|sockets"),
+ C("Physical layer: signalling standards like 802.3, RJ45, DSL","physical|bits|signal|802\\.?3|rj ?45|cable|dsl")
+],"A protocol is a set of rules that two devices agree on to communicate, such as how data is formatted, addressed, sent and acknowledged. Without common protocols, devices from different vendors could not understand each other. In the OSI model: Application layer – HTTP, FTP, DNS, DHCP, SMTP, SSH; Presentation – SSL/TLS, JPEG, MPEG; Session – NetBIOS, RPC; Transport – TCP and UDP; Network – IP, ICMP, OSPF, EIGRP, IPsec; Data Link – Ethernet, PPP, HDLC, STP (ARP sits between 2 and 3); Physical – signalling standards such as 802.3 and DSL.","Your senior only asked for the types and where they fit – so remember which layer each family of protocols lives in."),
+N('base',"What is IP (Internet Protocol) and how does it deliver data?",[
+ C("IP is a Layer 3 protocol responsible for addressing and routing packets","layer (3|three)|addressing|rout|network layer"),
+ C("It is connectionless – each packet is handled independently","connectionless|independent|each packet"),
+ C("Each packet header carries a source and destination IP address","source|destination|header"),
+ C("It is best-effort: no guarantee of delivery – reliability is added by TCP","best[\\s-]?effort|unreliable|no guarantee|\\btcp\\b|not guarant"),
+ C("Has TTL to stop loops and can fragment packets (MTU)","fragment|ttl|time to live|loop|mtu"),
+ C("Two versions: IPv4 (32-bit) and IPv6 (128-bit)","ipv4|ipv6|version")
+],"The Internet Protocol is the Layer 3 protocol that gives every device a logical address and moves packets from source to destination across many networks. Each packet carries a header with the source and destination IP address. Routers read the destination address and forward the packet hop by hop. IP is connectionless and best-effort: it does not guarantee delivery or order, so reliability is added by TCP at the Transport layer. The TTL field stops packets from looping forever, and large packets can be fragmented. There are two versions, IPv4 (32-bit) and IPv6 (128-bit)."),
+N('base',"What is an IP address and how does it work?",[
+ C("A logical address that uniquely identifies a device on a network","logical|unique|identif|address of"),
+ C("IPv4 is 32 bits, written as four octets in dotted decimal (e.g. 192.168.1.10)","32|octet|dotted|four (numbers|parts)|decimal"),
+ C("It has a network portion and a host portion, separated by the subnet mask","network (portion|part|id)|host (portion|part|id)|subnet mask"),
+ C("Assigned statically by an admin or dynamically by DHCP","static|dhcp|dynamic|manual"),
+ C("Routers use the network portion to deliver packets between networks","router|deliver|rout|packet|between networks|source and destination"),
+ C("Public vs private addresses","public|private")
+],"An IP address is a logical address that identifies a device on a network, like a postal address for data. IPv4 addresses are 32 bits, written as four octets in dotted decimal such as 192.168.1.10. The address has two parts – the network portion, which identifies the subnet, and the host portion, which identifies the device – and the subnet mask shows where the split is. Addresses are given manually (static) or automatically by DHCP. Routers look at the network portion of the destination address to decide where to send a packet. Addresses are either public (internet) or private (inside a LAN)."),
+N('base',"What is a MAC address and how does it work?",[
+ C("A 48-bit physical/hardware address burned into the network card (NIC)","48|physical|hardware|burn|nic|network (card|interface)"),
+ C("Written as 12 hexadecimal digits, e.g. AA:BB:CC:11:22:33","hex|12|colon|hyphen|aa:|:"),
+ C("First 24 bits are the OUI (vendor), last 24 bits are the device-specific part","oui|vendor|manufactur|first (half|24|three)|last (half|24)"),
+ C("Layer 2 address used by switches to deliver frames inside the same LAN","layer (2|two)|switch|frame|same lan|local|data link"),
+ C("It changes at every hop while the IP stays the same; ARP maps IP to MAC","\\barp\\b|each hop|every hop|changes")
+],"A MAC address is a 48-bit hardware address burned into a network interface card, written as 12 hexadecimal digits like AA:BB:CC:11:22:33. The first 24 bits are the OUI that identifies the manufacturer, and the last 24 bits identify the card. It works at Layer 2: a switch reads the destination MAC in the frame to deliver it inside the local network. When a packet crosses routers, the source and destination MAC change at every hop but the IP addresses stay the same, and ARP is used to find the MAC for an IP."),
+N('base',"What is route summarization and why is it used?",[
+ C("Combining several contiguous networks into one single route","combin|single|one route|aggregat|supernet|summar"),
+ C("Example: 192.168.0.0/24 – 192.168.3.0/24 summarised to 192.168.0.0/22","/22|192\\.168\\.0|example|\\b22\\b"),
+ C("Benefits: smaller routing tables, less CPU/memory, faster convergence, hides link flaps","smaller|routing table|memory|cpu|converge|stab|flap|bandwidth"),
+ C("How: find the common leading bits of the networks and use a shorter prefix","common|bits|prefix|binary|match|shorter"),
+ C("Works best with contiguous addressing and hierarchical design (done at area/AS borders)","contiguous|abr|area|border|manual|ip summary|aggregate|design|hierarch")
+],"Route summarization (aggregation or supernetting) replaces many specific routes with one route that covers all of them. For example 192.168.0.0/24, 192.168.1.0/24, 192.168.2.0/24 and 192.168.3.0/24 share the first 22 bits, so they can be advertised as 192.168.0.0/22. To find it, convert the networks to binary, find the common leading bits and use that prefix length. The benefit is smaller routing tables, less CPU and memory use, faster convergence, and instability inside one area is hidden from the rest. It needs contiguous addressing and a hierarchical design, and is usually configured at area or network borders.","To understand it: look for how many starting bits are the same in all networks – that count is the new prefix length.")
+];
+
+/* ================= TOPICS ================= */
+const TOPICS = [
+  {id:'base', name:'Network Basics',            ico:'🧩', blurb:'LAN/WAN, cables, topologies, devices, protocols, IP, MAC'},
+  {id:'fund', name:'Networking Fundamentals',   ico:'🧱', blurb:'OSI, TCP/UDP, encapsulation, ARP'},
+  {id:'ip',   name:'IP Addressing & Subnetting',ico:'🔢', blurb:'Subnets, CIDR, VLSM, public/private, ICMP'},
+  {id:'sw',   name:'Switching',                 ico:'🔀', blurb:'VLAN, STP, trunking, EtherChannel, port security'},
+  {id:'rt',   name:'Routing',                   ico:'🧭', blurb:'Static, OSPF, EIGRP, BGP, AD & metric'},
+  {id:'svc',  name:'IP Services',               ico:'🛠️', blurb:'DHCP, NAT, DNS, NTP, SNMP, HSRP, QoS'},
+  {id:'sec',  name:'Network Security',          ico:'🛡️', blurb:'ACL, firewall, VPN, AAA, attacks'},
+  {id:'wl',   name:'Wireless',                  ico:'📶', blurb:'WiFi standards, WLC, WPA, bands'},
+  {id:'v6',   name:'IPv6',                      ico:'🌐', blurb:'Address types, SLAAC, NDP, transition'},
+  {id:'ts',   name:'Troubleshooting & CLI',     ico:'🔧', blurb:'show commands, interface issues, ping/traceroute'},
+  {id:'auto', name:'Automation, SDN & Cloud',   ico:'🤖', blurb:'SDN, REST API, Ansible, cloud basics'},
+  {id:'hr',   name:'HR & Behavioural',          ico:'🤝', blurb:'Intro, why company, projects, strengths'}
+];
+const ORDER = ['base','fund','ip','sw','rt','svc','sec','wl','v6','auto','ts','hr'];
+const TNAME = Object.fromEntries(TOPICS.map(t=>[t.id,t.name]));
+const TICO  = Object.fromEntries(TOPICS.map(t=>[t.id,t.ico]));
+const OLDMAP = ['fund','fund','fund','sw','ip','svc','sw','rt','svc','ts'];   // old 10 questions
+const BANK = [
+  ...OLDQ.map((q,i)=>({...q,t:OLDMAP[i],pos:""})),
+  ...NEWQ, ...BASEQ
+];
+const TOTAL = 25;
+const ROLES = {ne:"Network Engineer",noc:"NOC Engineer",sec:"Network Security Engineer",wl:"Wireless Network Engineer",cloud:"Network Automation Engineer",sys:"System Support Engineer"};
+
+/* ================= HELPERS ================= */
 const $ = id => document.getElementById(id);
-const show = id => { ["intro","qView","fbView","resView"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); };
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
-const FILLERS = /\b(um+|uh+|erm|hmm+|you know|basically|actually|like like)\b/g;
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const store = {get(k){try{return localStorage.getItem(k)}catch(_){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+const byTopic = t => BANK.map((q,i)=>i).filter(i=>BANK[i].t===t);
+const capOf = t => t==='hr' ? Math.min(5, byTopic(t).length) : byTopic(t).length;
+const S = {sel:new Set(['base','fund','ip','sw','rt','svc','ts','hr']), W:{}, company:'', role:'ne', items:[], results:[], cur:0, tab:'jd', style:''};
+const tx = s => s.replace(/\{company\}/g, S.company || 'this company').replace(/\{role\}/g, ROLES[S.role]||'Network Engineer');
+function show(id){ ["home","iv","res"].forEach(s=>$(s).classList.toggle("hidden", s!==id)); window.scrollTo({top:0}); }
 
-/* ============ ANALYSER ============ */
+/* ================= ANALYSER ================= */
+const FILLERS = /\b(um+|uh+|erm|hmm+|you know|basically|actually)\b/g;
 function normalize(t){
-  return " " + t.toLowerCase()
-    .replace(/[,;:!?]/g," ")
-    .replace(/\bv ?lan\b/g,"vlan")
-    .replace(/\bt ?c ?p\b/g,"tcp").replace(/\bu ?d ?p\b/g,"udp")
-    .replace(/\bd ?h ?c ?p\b/g,"dhcp").replace(/\bd ?n ?s\b/g,"dns")
-    .replace(/\bs ?t ?p\b/g,"stp").replace(/\bn ?a ?t\b/g,"nat")
-    .replace(/\bo ?s ?p ?f\b/g,"ospf").replace(/\be ?i ?g ?r ?p\b/g,"eigrp")
-    .replace(/\bone twenty seven\b/g,"127")
-    .replace(/\s+/g," ") + " ";
+  return " " + t.toLowerCase().replace(/[,;:!?]/g," ")
+    .replace(/\bv ?lan\b/g,"vlan").replace(/\bt ?c ?p\b/g,"tcp").replace(/\bu ?d ?p\b/g,"udp")
+    .replace(/\bd ?h ?c ?p\b/g,"dhcp").replace(/\bd ?n ?s\b/g,"dns").replace(/\bs ?t ?p\b/g,"stp")
+    .replace(/\bn ?a ?t\b/g,"nat").replace(/\bo ?s ?p ?f\b/g,"ospf").replace(/\be ?i ?g ?r ?p\b/g,"eigrp")
+    .replace(/\bb ?g ?p\b/g,"bgp").replace(/\ba ?c ?l\b/g,"acl").replace(/\bv ?p ?n\b/g,"vpn")
+    .replace(/\bip ?v ?(4|6)\b/g,"ipv$1").replace(/\bs ?n ?m ?p\b/g,"snmp").replace(/\bi ?c ?m ?p\b/g,"icmp")
+    .replace(/\bone twenty seven\b/g,"127").replace(/\s+/g," ") + " ";
 }
-function analyse(qi, rawText, seconds){
-  const item = Q[qi];
+function analyse(item, rawText, seconds){
   const text = normalize(rawText);
   const words = rawText.trim() ? rawText.trim().split(/\s+/).length : 0;
   let total=0, got=0; const hit=[], miss=[];
   item.concepts.forEach(c=>{
-    const w = c.w || 1; total += w;
-    const ok = c.kw.some(k => new RegExp(k).test(text));
-    if(ok){ got += w; hit.push(c);} else miss.push(c);
+    const w=c.w||1; total+=w;
+    if(c.kw.some(k=>new RegExp(k).test(text))){ got+=w; hit.push(c);} else miss.push(c);
   });
   let score = total ? (got/total)*10 : 0;
-  const pits = item.pit.filter(p => new RegExp(p.re).test(text));
-  score -= pits.length * 1;
-  // very short answers cannot score full marks
-  if(words < 12) score = Math.min(score, 2);
-  else if(words < 25) score = Math.min(score, 5);
+  const pits = item.pit.filter(p=>new RegExp(p.re).test(text));
+  score -= pits.length;
+  if(words<12) score=Math.min(score,2); else if(words<25) score=Math.min(score,5);
   score = Math.max(0, Math.min(10, Math.round(score*10)/10));
-  const fillers = (rawText.toLowerCase().match(FILLERS)||[]).length;
+  const fillers=(rawText.toLowerCase().match(FILLERS)||[]).length;
   const wpm = seconds>5 ? Math.round(words/(seconds/60)) : null;
-  return {score, hit, miss, pits, words, fillers, wpm, seconds, text:rawText};
+  return {score,hit,miss,pits,words,fillers,wpm,seconds,text:rawText};
 }
 
-/* ============ SPEECH ============ */
+/* ================= DOLL ================= */
+const DOLL_HTML = `
+<div class="bubble"><div class="btag"></div><div class="btext"></div></div>
+<svg class="doll" viewBox="0 0 220 262" role="img" aria-label="Interviewer doll Priya">
+  <circle class="halo" cx="110" cy="132" r="104"/>
+  <circle class="ring" cx="110" cy="132" r="104"/>
+  <g class="float">
+    <path class="hair" d="M50 128 C38 62 78 20 110 20 C142 20 182 62 170 128 C176 176 164 206 152 212 L68 212 C56 206 44 176 50 128Z"/>
+    <path class="blazer" d="M24 262 C24 220 58 204 110 202 C162 204 196 220 196 262Z"/>
+    <path class="shirt" d="M88 204 L110 238 L132 204Z"/>
+    <path class="lap" d="M88 204 L104 240 L74 226Z M132 204 L116 240 L146 226Z"/>
+    <rect class="skin" x="97" y="166" width="26" height="40" rx="10"/>
+    <path class="lan" d="M95 206 L104 244 M125 206 L116 244"/>
+    <rect class="badge" x="94" y="240" width="32" height="20" rx="3"/>
+    <text class="badge-t" x="110" y="253" text-anchor="middle">NET</text>
+    <ellipse class="skin" cx="110" cy="112" rx="48" ry="54"/>
+    <ellipse class="skin" cx="62" cy="116" rx="6" ry="10"/><ellipse class="skin" cx="158" cy="116" rx="6" ry="10"/>
+    <path class="hair" d="M60 104 C56 52 90 38 112 38 C142 38 166 56 160 104 C150 80 130 68 108 68 C84 68 68 82 60 104Z"/>
+    <path class="brow brow-l" d="M80 94 Q91 88 102 94"/><path class="brow brow-r" d="M118 94 Q129 88 140 94"/>
+    <g class="eyes">
+      <ellipse class="eye-w" cx="91" cy="113" rx="9" ry="10"/><ellipse class="eye-w" cx="129" cy="113" rx="9" ry="10"/>
+      <circle class="pupil" cx="92" cy="114" r="5.4"/><circle class="pupil" cx="130" cy="114" r="5.4"/>
+      <circle class="shine" cx="94" cy="111" r="1.9"/><circle class="shine" cx="132" cy="111" r="1.9"/>
+    </g>
+    <circle class="cheek" cx="73" cy="134" r="8"/><circle class="cheek" cx="147" cy="134" r="8"/>
+    <path class="nose" d="M110 120 Q107 129 111 131"/>
+    <path class="mouth" d="M96 142 Q110 154 124 142"/>
+    <path class="headset" d="M60 112 C54 44 166 44 160 112"/>
+    <rect class="cup" x="52" y="104" width="14" height="30" rx="6"/><rect class="cup" x="154" y="104" width="14" height="30" rx="6"/>
+    <path class="mic" d="M58 132 C58 152 78 162 96 156"/><circle class="mictip" cx="98" cy="156" r="4.5"/>
+  </g>
+</svg>
+<div class="nameplate">Priya<small>Your interviewer</small></div>`;
+const SHAPES = {neutral:['M96 142 Q110 154 124 142',''], happy:['M91 139 Q110 164 129 139 Q110 148 91 139Z','smile'], sad:['M98 151 Q110 141 122 151',''], think:['M100 147 L120 147','']};
+const BROWS  = {neutral:['M80 94 Q91 88 102 94','M118 94 Q129 88 140 94'], happy:['M80 90 Q91 82 102 90','M118 90 Q129 82 140 90'], sad:['M80 98 Q92 93 102 86','M118 86 Q128 93 140 98'], think:['M80 92 Q91 86 102 90','M118 88 Q129 80 140 90']};
+const OPENS  = ['M100 144 Q110 150 120 144 Q110 146 100 144Z','M97 142 Q110 160 123 142 Q110 148 97 142Z','M101 143 Q110 156 119 143 Q110 147 101 143Z'];
+function makeDoll(root){
+  root.innerHTML = DOLL_HTML;
+  const q = s => root.querySelector(s);
+  const mouth=q('.mouth'), bT=q('.btext'), bG=q('.btag'), bl=q('.brow-l'), br=q('.brow-r'), badge=q('.badge-t');
+  let mood='neutral', typing=false, speaking=false, mt=null, tw=null;
+  function setBase(){ const [d,c]=SHAPES[mood]; mouth.setAttribute('d',d); mouth.setAttribute('class','mouth '+c); }
+  function upd(){
+    const on = typing||speaking;
+    if(on && !mt){ mt=setInterval(()=>{ mouth.setAttribute('d',OPENS[Math.floor(Math.random()*OPENS.length)]); mouth.setAttribute('class','mouth open'); setTimeout(()=>{ if(mt) { mouth.setAttribute('d',SHAPES.neutral[0]); mouth.setAttribute('class','mouth'); } },90); },190); }
+    if(!on && mt){ clearInterval(mt); mt=null; setBase(); }
+  }
+  const api = {
+    say(text, tag){
+      clearInterval(tw); bG.textContent = tag||''; bT.textContent=''; let i=0; typing=true; upd();
+      tw=setInterval(()=>{ i+=2; bT.textContent=text.slice(0,i); if(i>=text.length){ clearInterval(tw); typing=false; upd(); } },22);
+    },
+    setMood(m){ mood=m; const b=BROWS[m]; bl.setAttribute('d',b[0]); br.setAttribute('d',b[1]); if(!mt) setBase(); },
+    setSpeaking(b){ speaking=b; upd(); },
+    listen(on){ root.classList.toggle('listening',on); },
+    badge(name){ badge.textContent=(name||'NET').replace(/[^A-Za-z0-9 &]/g,'').slice(0,7).toUpperCase()||'NET'; },
+    quiet(){ clearInterval(tw); typing=false; speaking=false; upd(); }
+  };
+  return api;
+}
+let homeDoll, ivDoll, resDoll;
+
+/* ================= PLAN: COMPANY + JD + TOPICS ================= */
+const PROFILES = [
+ {re:/tcs|tata consultancy|infosys|wipro|hcl|cognizant|tech ?mahindra|accenture|capgemini|ibm|dxc|ltimindtree|mindtree|mphasis|hexaware|zensar|kyndryl|ntt|concentrix|wns|persistent|cyient|birlasoft/, label:'IT services / managed services (practical basics + troubleshooting + HR)',
+  w:{base:2.5,fund:2.5,ip:2,sw:2.2,rt:2.2,svc:2,ts:3,sec:1,wl:.5,v6:.5,auto:.5,hr:3}},
+ {re:/cisco|juniper|arista|extreme|aruba|hpe|ruckus|huawei|nokia|ericsson|ciena|netgear|d-?link|tp-?link/, label:'Networking vendor (deep switching, routing, IPv6 and automation)',
+  w:{base:1,fund:2,ip:2,sw:2.8,rt:3.2,svc:1.5,sec:1.5,wl:1,v6:1.8,auto:2,ts:1.5,hr:2}},
+ {re:/palo alto|fortinet|check ?point|zscaler|crowdstrike|sophos|trend micro|mcafee|sonicwall|f5|barracuda|forcepoint|cyber/, label:'Security vendor (security-heavy with strong fundamentals)',
+  w:{base:1.5,fund:2.2,ip:1.8,sw:1.2,rt:1.5,svc:2,sec:4.2,wl:.5,v6:.8,auto:1,ts:1.5,hr:2}},
+ {re:/airtel|jio|vodafone|\bvi\b|bsnl|tata comm|act fibernet|hathway|sify|railtel|lumen|verizon|at&t|telecom|isp/, label:'Telecom / ISP (routing, addressing, IPv6, NOC style)',
+  w:{base:1.5,fund:2,ip:2.6,sw:1.5,rt:3.6,svc:1.5,sec:1,wl:1,v6:2.2,auto:1,ts:2.6,hr:2}},
+ {re:/amazon|aws|microsoft|google|azure|oracle|salesforce|vmware|adobe|dell|zoho|freshworks|paypal|flipkart|swiggy|uber/, label:'Cloud / product company (fundamentals, automation, cloud)',
+  w:{base:1,fund:2.8,ip:2.2,sw:1,rt:1.8,svc:2,sec:2.2,wl:.5,v6:1,auto:3.6,ts:2,hr:2.5}},
+ {re:/hdfc|icici|\bsbi\b|axis|kotak|barclays|jpmorgan|goldman|citi|hsbc|standard chartered|deutsche|wells fargo|bank/, label:'Bank / finance (security, uptime and troubleshooting)',
+  w:{base:1.5,fund:2,ip:1.8,sw:2,rt:2,svc:2,sec:3.2,wl:.5,v6:.6,auto:1,ts:2.6,hr:2.5}}
+];
+const DEFAULT_PROFILE = {label:'General CCNA fresher interview', w:{base:2.5,fund:2.5,ip:2,sw:2.5,rt:2.5,svc:2,sec:1.5,wl:1,v6:1,auto:1,ts:2.5,hr:2.5}};
+const JDK = {
+  base:/\b(lan|wan|man|topolog\w*|cabling|cables?|utp|fiber|fibre|ethernet|network devices?)\b/g,
+  fund:/\b(osi|tcp|udp|tcp\/ip|protocols?|arp|ccna|networking fundamentals?|network fundamentals?)\b/g,
+  ip:  /\b(subnet\w*|ip address\w*|vlsm|cidr|ipam|addressing|icmp)\b/g,
+  sw:  /\b(vlans?|switch\w*|stp|spanning[- ]tree|etherchannel|trunk\w*|layer ?2|catalyst|lacp|port[- ]security)\b/g,
+  rt:  /\b(routing|ospf|eigrp|bgp|rip|routers?|layer ?3|mpls|static routes?|sd-?wan)\b/g,
+  svc: /\b(dhcp|dns|nat|ntp|snmp|syslog|hsrp|vrrp|qos)\b/g,
+  sec: /\b(firewalls?|security|acl|vpn|ipsec|ids|ips|palo alto|fortinet|asa|checkpoint|aaa|siem|soc|threat|radius|tacacs)\b/g,
+  wl:  /\b(wireless|wi-?fi|wlan|access points?|wlc|802\.11|aruba|meraki)\b/g,
+  v6:  /\b(ipv6)\b/g,
+  ts:  /\b(troubleshoot\w*|noc|monitor\w*|incidents?|tickets?|support|l1|l2|sla|escalat\w*|diagnos\w*|wireshark|solarwinds|nagios|helpdesk|help desk|operations|rca)\b/g,
+  auto:/\b(automation|python|ansible|sdn|api|apis|devops|cloud|aws|azure|gcp|terraform|scripting|dna center|rest)\b/g,
+  hr:  /\b(communication|team\w*|customer|shifts?|stakeholders?|collaborat\w*|self[- ]motivated|on[- ]call|24x7|learn\w*)\b/g
+};
+const ROLE_ADJ = {ne:{}, noc:{ts:2,svc:1,hr:1}, sec:{sec:3}, wl:{wl:3.5}, cloud:{auto:3.5}, sys:{ts:2,fund:1,hr:1}};
+function profileFor(name){ const n=name.toLowerCase(); return PROFILES.find(p=>p.re.test(n)) || DEFAULT_PROFILE; }
+
+function buildFromJD(){
+  S.company = $('company').value.trim(); S.role = $('role').value;
+  const jd = $('jd').value.toLowerCase();
+  const prof = profileFor(S.company);
+  const W = {...prof.w};
+  const found = new Set();
+  Object.keys(JDK).forEach(t=>{
+    const m = jd.match(JDK[t]) || [];
+    m.forEach(x=>found.add(x.trim()));
+    W[t] = (W[t]||0) + 1.2*Math.min(m.length,4);
+  });
+  Object.entries(ROLE_ADJ[S.role]||{}).forEach(([t,v])=>W[t]=(W[t]||0)+v);
+  const ranked = ORDER.slice().sort((a,b)=>W[b]-W[a]);
+  let sel = ranked.filter(t=>W[t]>=2.4);
+  if(sel.length<6) sel = ranked.slice(0,6);
+  if(!sel.includes('hr') && W.hr>=1.5) sel.push('hr');
+  S.sel = new Set(sel); S.W = W; S.style = prof.label;
+  const kw = [...found].slice(0,12);
+  const box = $('whyBox'); box.classList.remove('hidden');
+  box.innerHTML = `🏢 <b>${esc(S.company||'Company not given')}</b> → ${esc(prof.label)}.<br>`+
+    (kw.length ? `📄 JD-la kandupidicha keywords: <b>${esc(kw.join(', '))}</b>.<br>` : `📄 JD paste pannala – company/role based plan dhaan.<br>`)+
+    `🎭 Role: <b>${esc(ROLES[S.role])}</b>. Neengale venumna "Choose topics" tab-la mix-ah maathikalam.`;
+  renderTopics(); renderMix();
+}
+
+function plan(){
+  const ids=[...S.sel].filter(t=>capOf(t)>0);
+  const cnt={}; let used=0; const extra=[];
+  if(ids.length){
+    const w=t=>S.W[t]||1; const sumW=ids.reduce((a,t)=>a+w(t),0);
+    ids.forEach(t=>{ cnt[t]=Math.min(capOf(t),Math.floor(w(t)/sumW*TOTAL)); used+=cnt[t]; });
+    let g=0;
+    while(used<TOTAL && g++<500){
+      let best=null,bs=-1e9;
+      ids.forEach(t=>{ if(cnt[t]<capOf(t)){ const s=w(t)/sumW*TOTAL-cnt[t]; if(s>bs){bs=s;best=t;} } });
+      if(!best) break; cnt[best]++; used++;
+    }
+  }
+  if(used<TOTAL){
+    const others=['fund','sw','rt','ip','svc','ts','base','sec','wl','v6','auto','hr'].filter(t=>!S.sel.has(t));
+    let g=0;
+    while(used<TOTAL && g++<300){
+      let added=false;
+      for(const t of others){ if(used>=TOTAL) break; if((cnt[t]||0)<capOf(t)){ cnt[t]=(cnt[t]||0)+1; used++; added=true; if(!extra.includes(t)) extra.push(t);} }
+      if(!added) break;
+    }
+  }
+  return {cnt,used,extra};
+}
+function buildSession(){
+  const p=plan(); const items=[]; const hr=[];
+  const tech=ORDER.filter(t=>t!=='hr' && p.cnt[t]);
+  if(p.cnt.hr){
+    const pool=byTopic('hr'); const find=pos=>pool.find(i=>BANK[i].pos===pos);
+    const chosen=[]; const f=find('first'), s=find('second'), l=find('last');
+    if(f!=null) chosen.push(f); if(p.cnt.hr>=2 && s!=null) chosen.push(s); if(p.cnt.hr>=3 && l!=null) chosen.push(l);
+    const rest=shuffle(pool.filter(i=>!chosen.includes(i)));
+    while(chosen.length<p.cnt.hr && rest.length) chosen.push(rest.shift());
+    hr.push(...chosen);
+  }
+  const head=hr.filter(i=>['first','second'].includes(BANK[i].pos));
+  const tail=hr.filter(i=>BANK[i].pos==='last');
+  const mid =hr.filter(i=>!head.includes(i)&&!tail.includes(i));
+  items.push(...head);
+  tech.forEach(t=>items.push(...shuffle(byTopic(t)).slice(0,p.cnt[t])));
+  items.push(...mid, ...tail);
+  return items;
+}
+
+/* ================= HOME UI ================= */
+function renderTopics(){
+  $('topicGrid').innerHTML = TOPICS.map(t=>`<button class="tcard ${S.sel.has(t.id)?'on':''}" data-t="${t.id}">
+    <span class="ico">${t.ico}</span><b>${esc(t.name)}</b><small>${esc(t.blurb)}</small><em>${byTopic(t.id).length} questions</em></button>`).join('');
+}
+function renderMix(){
+  const p=plan();
+  const rows=Object.entries(p.cnt).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);
+  $('mixChips').innerHTML = rows.length ? rows.map(([t,n])=>`<span class="chip mix">${TICO[t]} ${esc(TNAME[t])} × ${n}</span>`).join('') : '<span class="muted">Oru topic-aavadhu select pannunga.</span>';
+  $('mixNote').textContent = p.extra.length ? `Select pannina topics-la ${TOTAL} question illa, so ${p.extra.map(t=>TNAME[t]).join(', ')} topics-la irundhum add pannirukken.` : '';
+  $('startBtn').disabled = p.used===0;
+  $('startBtn').textContent = `Start ${p.used}-question interview →`;
+}
+function setTab(t){
+  S.tab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  $('tabJd').classList.toggle('hidden',t!=='jd'); $('tabTopics').classList.toggle('hidden',t!=='topics');
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('topicGrid').onclick=e=>{
+  const b=e.target.closest('.tcard'); if(!b) return;
+  const t=b.dataset.t; if(S.sel.has(t)) S.sel.delete(t); else { S.sel.add(t); if(!S.W[t]) S.W[t]=2; }
+  renderTopics(); renderMix();
+};
+$('allBtn').onclick=()=>{ S.sel=new Set(ORDER); S.W={}; renderTopics(); renderMix(); };
+$('clearBtn').onclick=()=>{ S.sel=new Set(); renderTopics(); renderMix(); };
+$('basicBtn').onclick=()=>{ S.sel=new Set(['base','fund','ip','sw','hr']); S.W={}; renderTopics(); renderMix(); };
+$('buildBtn').onclick=buildFromJD;
+$('company').addEventListener('input',()=>{ S.company=$('company').value.trim(); });
+$('role').addEventListener('change',()=>{ S.role=$('role').value; });
+
+/* ================= SPEECH ================= */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec=null, recording=false, finalText="", startTs=0, tick=null, elapsed=0;
-let dict=null, tts=null, dictOn=false;
-function refreshWarn(){ $("srWarn").textContent = (SR||dict) ? "" : "⚠️ Unga browser-la voice-to-text support illa. Chrome / Edge use pannunga (illa type pannitu answer pannalam)."; }
+let dict=null, tts=null, dictOn=false, rec=null, recording=false, finalText="", startTs=0, tick=null, elapsed=0, speakToken=0;
+function refreshWarn(){ const w=$('srWarn'); if(SR||dict){ w.classList.add('hidden'); } else { w.classList.remove('hidden'); w.textContent="⚠️ Unga browser-la voice-to-text illa. Chrome / Edge use pannunga – illa type pannitu answer pannalam."; } }
 refreshWarn();
 (async()=>{
   try{
@@ -391,140 +1395,181 @@ refreshWarn();
   }catch(_){}
   refreshWarn();
 })();
-
-function speak(t){
-  if(!$("ttsToggle").checked) return;
-  if(tts){ tts.speak(t).catch(()=>{}); return; }
-  if(!window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t); u.lang="en-IN"; u.rate=.95;
-  speechSynthesis.speak(u);
+function stopSpeech(){ speakToken++; try{ tts&&tts.stop(); }catch(_){} try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(_){} if(ivDoll) ivDoll.setSpeaking(false); }
+function speakText(t, force){
+  const token=++speakToken;
+  if(!force && !$('ttsToggle').checked) return;
+  ivDoll.setSpeaking(true);
+  const done=()=>{ if(token===speakToken) ivDoll.setSpeaking(false); };
+  if(tts){ tts.speak(t).then(done,done); return; }
+  if(window.speechSynthesis){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t); u.lang='en-IN'; u.rate=.95; u.onend=done; u.onerror=done;
+    speechSynthesis.speak(u); setTimeout(done, 1500+t.length*95);
+  } else done();
 }
 function startRec(){
+  stopSpeech();
   if(dict){
-    if(tts) tts.stop();
     finalText = $("answerBox").value ? $("answerBox").value.trim()+" " : "";
     dictOn=true; recording=true; startTs=Date.now();
-    $("recBtn").textContent="⏹ Stop"; $("recBtn").classList.add("rec");
-    $("recStatus").innerHTML='<span class="dot"></span>Listening… pesunga';
-    tick=setInterval(()=>$("timer").textContent=fmt(elapsed+(Date.now()-startTs)/1000),250);
+    uiRec(true);
     dict.start().catch(e=>{ stopRec(true); $("recStatus").textContent = (e&&e.code==="not_granted") ? "❌ Mic permission illa. Type pannunga." : "Mic start aagala ("+((e&&e.code)||"error")+"). Type pannunga."; });
     return;
   }
   if(!SR){ $("answerBox").focus(); $("recStatus").textContent="Voice illa – type pannunga."; return; }
-  speechSynthesis && speechSynthesis.cancel();
   finalText = $("answerBox").value ? $("answerBox").value.trim()+" " : "";
-  rec = new SR(); rec.lang="en-IN"; rec.continuous=true; rec.interimResults=true;
-  rec.onresult = e=>{
-    let interim="";
-    for(let i=e.resultIndex;i<e.results.length;i++){
-      const r=e.results[i];
-      if(r.isFinal) finalText += r[0].transcript.trim()+" "; else interim += r[0].transcript;
-    }
-    $("answerBox").value = finalText + interim;
-  };
-  rec.onerror = e=>{
-    if(e.error==="not-allowed"||e.error==="service-not-allowed"){ $("recStatus").textContent="❌ Mic permission block aagirukku. Browser-la allow pannunga."; stopRec(true); }
-    else if(e.error!=="no-speech" && e.error!=="aborted"){ $("recStatus").textContent="Mic error: "+e.error; }
-  };
-  rec.onend = ()=>{ if(recording){ try{rec.start();}catch(_){} } };   // auto-restart (Chrome stops after silence)
+  rec=new SR(); rec.lang="en-IN"; rec.continuous=true; rec.interimResults=true;
+  rec.onresult=e=>{ let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) finalText+=r[0].transcript.trim()+" "; else interim+=r[0].transcript; } $("answerBox").value=finalText+interim; };
+  rec.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed"){ $("recStatus").textContent="❌ Mic permission block. Browser-la allow pannunga."; stopRec(true);} else if(e.error!=="no-speech"&&e.error!=="aborted"){ $("recStatus").textContent="Mic error: "+e.error; } };
+  rec.onend=()=>{ if(recording){ try{rec.start();}catch(_){} } };
   try{ rec.start(); }catch(_){}
-  recording=true; startTs=Date.now();
-  $("recBtn").textContent="⏹ Stop"; $("recBtn").classList.add("rec");
-  $("recStatus").innerHTML='<span class="dot"></span>Listening… pesunga';
-  tick=setInterval(()=>$("timer").textContent=fmt(elapsed+(Date.now()-startTs)/1000),250);
+  recording=true; startTs=Date.now(); uiRec(true);
+}
+function uiRec(on){
+  $("recBtn").classList.toggle("rec",on); $("recBtn").textContent = on ? "⏹" : "🎙️";
+  ivDoll.listen(on); ivDoll.setMood(on?'think':'neutral');
+  if(on){ $("recStatus").innerHTML='<span class="dot"></span>Listening… pesunga'; tick=setInterval(()=>$("timer").textContent=fmt(elapsed+(Date.now()-startTs)/1000),250); }
 }
 async function stopRec(silent){
   if(!recording) return;
-  recording=false; elapsed += (Date.now()-startTs)/1000;
-  clearInterval(tick);
+  recording=false; elapsed += (Date.now()-startTs)/1000; clearInterval(tick);
   if(dictOn){ try{ await dict.stop(); }catch(_){} dictOn=false; } else { try{rec.stop();}catch(_){} }
-  $("answerBox").value = $("answerBox").value.trim();
-  $("recBtn").textContent="🎙️ Continue Answering"; $("recBtn").classList.remove("rec");
+  $("answerBox").value=$("answerBox").value.trim();
+  uiRec(false);
   if(!silent) $("recStatus").textContent="Stopped. Transcript check pannitu Submit pannunga.";
 }
 
-/* ============ FLOW ============ */
-let cur=0, results=[];
-function loadQ(i){
-  cur=i; elapsed=0; finalText="";
-  $("qCount").textContent=`Question ${i+1} / ${Q.length}`;
-  $("qTopic").textContent=Q[i].topic;
-  $("qText").textContent=Q[i].q;
-  $("progBar").style.width=(i/Q.length*100)+"%";
-  $("answerBox").value=""; $("timer").textContent="0:00";
-  $("recBtn").textContent="🎙️ Start Answering"; $("recBtn").classList.remove("rec");
-  $("recStatus").textContent="";
-  show("qView"); speak(Q[i].q);
+/* ================= INTERVIEW FLOW ================= */
+function startInterview(){
+  S.company = $('company').value.trim(); S.role=$('role').value;
+  store.set('netprepCompany',S.company); store.set('netprepRole',S.role);
+  S.items = buildSession(); S.results=[]; S.cur=0;
+  ivDoll.badge(S.company||'NET');
+  show('iv'); loadQ(0, true);
 }
-async function submit(skip){
+function renderProg(){
+  $('prog').innerHTML = S.items.map((_,i)=>`<i class="${i<S.results.length?'done':i===S.cur?'now':''}"></i>`).join('');
+}
+function loadQ(i, first){
+  S.cur=i; elapsed=0; finalText="";
+  const q=BANK[S.items[i]]; const prev = i>0 ? BANK[S.items[i-1]].t : null;
+  $('askPanel').classList.remove('hidden'); $('fbPanel').classList.add('hidden');
+  $('qCount').textContent=`Question ${i+1} / ${S.items.length}`;
+  $('qTopic').textContent=`${TICO[q.t]} ${TNAME[q.t]}`;
+  $('qText').textContent=tx(q.q);
+  $('answerBox').value=""; $('timer').textContent="0:00"; $('recStatus').textContent="Mic press pannitu pesunga";
+  $('endBtn').textContent="End interview";
+  renderProg();
+  ivDoll.setMood('neutral'); ivDoll.listen(false);
+  const tag = first ? `Hi, naan Priya${S.company?' from '+S.company:''} 👋` : (prev!==q.t ? `Next topic · ${TNAME[q.t]}` : `Question ${i+1}`);
+  const line = (first ? `Welcome${S.company?' to '+S.company:''}! Let's begin. `:'') + tx(q.q);
+  ivDoll.say(line, tag);
+  speakText(line);
+}
+async function submitAnswer(skip){
   await stopRec(true);
-  const text = skip ? "" : $("answerBox").value.trim();
-  if(!skip && !text){ $("recStatus").textContent="Answer empty – first pesunga illa type pannunga (illa Skip)."; return; }
-  const res = skip ? {score:0,hit:[],miss:Q[cur].concepts,pits:[],words:0,fillers:0,wpm:null,seconds:0,text:"(skipped)",skipped:true} : analyse(cur,text,elapsed);
-  results[cur]=res; showFeedback(cur,res);
+  const q=BANK[S.items[S.cur]];
+  const text = skip ? "" : $('answerBox').value.trim();
+  if(!skip && !text){ $('recStatus').textContent="Answer empty – pesunga, type pannunga illa Skip pannunga."; return; }
+  const r = skip ? {score:0,hit:[],miss:q.concepts,pits:[],words:0,fillers:0,wpm:null,seconds:0,text:"(skipped)",skipped:true} : analyse(q,text,elapsed);
+  r.t=q.t; r.qi=S.items[S.cur];
+  S.results[S.cur]=r; showFeedback(S.cur,r);
 }
+function ringSVG(score,max,size,stroke,col){
+  const R=(size-stroke)/2, C=2*Math.PI*R, off=C*(1-score/max);
+  return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="#ece5d4" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg>`;
+}
+const colFor = v => v>=7?'#12a37f':v>=4?'#e8a200':'#e5484d';
 function showFeedback(i,r){
-  const it=Q[i];
-  $("fbCount").textContent=`Question ${i+1} / ${Q.length} · ${it.topic}`;
-  $("fbQ").textContent=it.q;
-  const col = r.score>=7?"var(--good)":r.score>=4?"var(--warn)":"var(--bad)";
-  $("fbScore").innerHTML=`<span style="color:${col}">${r.score}</span><small> / 10</small>`;
-  $("fbTranscript").textContent = r.text;
-  const bits=[`${r.words} words`];
-  if(r.wpm) bits.push(`${r.wpm} words/min`+(r.wpm<90?" (konjam slow)":r.wpm>180?" (romba fast)":" (nalla pace)"));
-  if(r.fillers) bits.push(`${r.fillers} filler words (um/uh/basically)`);
-  $("fbStats").textContent=bits.join(" · ");
-  $("fbChips").innerHTML = r.hit.map(c=>`<span class="chip ok">✓ ${esc(c.n)}</span>`).join("") + r.miss.map(c=>`<span class="chip no">✗ ${esc(c.n)}</span>`).join("");
-  $("fbGood").innerHTML = r.hit.length ? r.hit.map(c=>`<li>${esc(c.n)}</li>`).join("") : "<li>Indha answer-la correct concept onnum detect aagala.</li>";
-  const bad=[];
-  r.miss.forEach(c=>bad.push(`<li><b>Missed:</b> ${esc(c.tip)}</li>`));
-  r.pits.forEach(p=>bad.push(`<li><b>Wrong statement:</b> ${esc(p.msg)} (-1)</li>`));
-  if(r.words>0 && r.words<25) bad.push("<li><b>Answer romba short.</b> Interview-la kuranjathu 3–4 sentences-la explain pannunga.</li>");
-  if(r.fillers>=3) bad.push("<li><b>Filler words</b> (um, uh, basically) kammi pannunga – pause pannitu sollunga.</li>");
-  $("fbBad").innerHTML = bad.length ? bad.join("") : "<li>Mistakes illa – super! 🎉</li>";
-  $("fbModel").textContent=it.model; $("fbTip").textContent=it.tip;
-  $("nextBtn").textContent = i===Q.length-1 ? "See Overall Result →" : "Next →";
-  show("fbView");
+  const q=BANK[S.items[i]];
+  $('askPanel').classList.add('hidden'); $('fbPanel').classList.remove('hidden');
+  $('fbCount').textContent=`Question ${i+1} / ${S.items.length} · ${TNAME[q.t]}`;
+  $('fbQ').textContent=tx(q.q);
+  $('fbRing').innerHTML=ringSVG(r.score,10,96,10,colFor(r.score))+`<b>${r.score}<small>/10</small></b>`;
+  $('fbSay').textContent=r.text;
+  const bits=[`${r.words} words`]; if(r.wpm) bits.push(`${r.wpm} words/min`+(r.wpm<90?' (konjam slow)':r.wpm>180?' (romba fast)':' (nalla pace)')); if(r.fillers) bits.push(`${r.fillers} filler words`);
+  $('fbStats').textContent=bits.join(' · ');
+  $('fbChips').innerHTML = r.hit.map(c=>`<span class="chip ok">✓ ${esc(c.n)}</span>`).join('')+r.miss.map(c=>`<span class="chip no">✗ ${esc(c.n)}</span>`).join('');
+  $('fbGood').innerHTML = r.hit.length ? r.hit.map(c=>`<li>${esc(c.n)}</li>`).join('') : '<li>Indha answer-la correct concept onnum detect aagala.</li>';
+  const bad=[]; r.miss.forEach(c=>bad.push(`<li><b>Missed:</b> ${esc(c.n)}</li>`));
+  r.pits.forEach(p=>bad.push(`<li><b>Wrong statement:</b> ${esc(p.msg)} (−1)</li>`));
+  if(r.words>0&&r.words<25) bad.push('<li><b>Answer romba short.</b> Interview-la kuranjathu 3–4 sentences-la explain pannunga.</li>');
+  if(r.fillers>=3) bad.push('<li><b>Filler words</b> (um, uh, basically) kammi pannunga.</li>');
+  $('fbBad').innerHTML = bad.length?bad.join(''):'<li>Mistakes illa – super! 🎉</li>';
+  $('fbModel').textContent = tx(q.model);
+  $('fbTipBox').classList.toggle('hidden',!q.tip); $('fbTip').textContent=q.tip||'';
+  $('nextBtn').textContent = i===S.items.length-1 ? 'See overall result →' : 'Next →';
+  renderProg();
+  stopSpeech();
+  let mood,line;
+  if(r.skipped){ mood='think'; line="Skip pannitingala? Okay – correct answer paaru, apram next try pannalaam."; }
+  else if(r.score>=8){ mood='happy'; line=["Super! Excellent answer 👏","Semma! Interview-la idhe maadhiri sollunga 🔥","Perfect! Neenga ready 💪"][Math.floor(Math.random()*3)]; }
+  else if(r.score>=5){ mood='neutral'; line="Nalla try! Konjam points miss aachu – keezha paaru, next time add pannunga."; }
+  else { mood='sad'; line="Hmm… idhu konjam weak. Correct answer paaru; parava illa, ellarum ippadi dhaan start pannuvom 🙂"; }
+  ivDoll.setMood(mood); ivDoll.say(line,`Marks: ${r.score} / 10`);
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function showResult(){
-  const sum = results.reduce((a,r)=>a+(r?r.score:0),0);
-  const pct = Math.round(sum/(Q.length*10)*100);
-  $("resScore").innerHTML=`${Math.round(sum*10)/10}<small> / ${Q.length*10}</small>`;
-  let g,c,m;
-  if(pct>=80){g="🏆 Interview Ready";c="var(--good)";m="Excellent! Unga basics strong. Real interview-ku confident-ah poganum."}
-  else if(pct>=60){g="👍 Almost There";c="var(--accent)";m="Nalla try. Konjam weak topics revise pannunga – selection chance irukku."}
-  else if(pct>=40){g="📚 Needs Practice";c="var(--warn)";m="Concepts puriyudhu, aana details miss aagudhu. Correct answers padichitu retry pannunga."}
-  else {g="🌱 Start with Basics";c="var(--bad)";m="Worry venaam. Basics-ah step-by-step padinga – OSI, IP, Switching – apram retry."}
-  $("resGrade").textContent=`${g} · ${pct}%`; $("resGrade").style.background=c; $("resGrade").style.color="#04202e";
-  $("resMsg").textContent=m;
-  $("resTable").innerHTML=Q.map((q,i)=>{const s=results[i]?results[i].score:0;const col=s>=7?"var(--good)":s>=4?"var(--warn)":"var(--bad)";
-    return `<tr><td>${i+1}</td><td>${esc(q.topic)}</td><td><b>${s}</b> / 10</td><td><div class="bar"><i style="width:${s*10}%;background:${col}"></i></div></td></tr>`}).join("");
-  $("resStrong").innerHTML=Q.filter((q,i)=>(results[i]?.score||0)>=7).map(q=>`<span class="chip ok">${esc(q.topic)}</span>`).join("")||'<span class="muted">Innum illa – practice pannunga!</span>';
-  $("resWeak").innerHTML=Q.filter((q,i)=>(results[i]?.score||0)<5).map(q=>`<span class="chip no">${esc(q.topic)}</span>`).join("")||'<span class="muted">Weak topic illa 👏</span>';
-  const done=results.filter(r=>r&&!r.skipped);
-  const fill=done.reduce((a,r)=>a+r.fillers,0), wp=done.filter(r=>r.wpm).map(r=>r.wpm);
-  const avg=wp.length?Math.round(wp.reduce((a,b)=>a+b,0)/wp.length):null;
-  $("resDelivery").textContent=`Average speaking pace: ${avg?avg+" words/min":"n/a"} (ideal 110–160). Filler words total: ${fill}. Skipped: ${results.filter(r=>r&&r.skipped).length}.`;
-  $("resReview").innerHTML=Q.map((q,i)=>{const r=results[i];if(!r)return"";
-    return `<div class="box"><b>Q${i+1}. ${esc(q.q)}</b> — ${r.score}/10
-      <ul>${r.miss.map(c=>`<li>${esc(c.tip)}</li>`).join("")||"<li>All concepts covered ✅</li>"}</ul>
-      <p class="muted"><b>Model answer:</b> ${esc(q.model)}</p></div>`}).join("");
-  const best=Math.max(pct, +(localStorage.getItem("ccnaBest")||0)); localStorage.setItem("ccnaBest",best); updateBest();
-  show("resView");
-}
-function updateBest(){ const b=localStorage.getItem("ccnaBest"); $("bestPill").textContent = b? `Best: ${b}%` : "Best: –"; }
+function next(){ if(S.cur>=S.items.length-1) showResult(); else loadQ(S.cur+1); }
 
-/* ============ EVENTS ============ */
-$("startBtn").onclick=()=>{ results=[]; loadQ(0); };
-$("recBtn").onclick=()=> recording ? stopRec() : startRec();
-$("speakBtn").onclick=()=>{ const was=$("ttsToggle").checked; $("ttsToggle").checked=true; speak(Q[cur].q); $("ttsToggle").checked=was; };
-$("submitBtn").onclick=()=>submit(false);
-$("skipBtn").onclick=()=>submit(true);
-$("nextBtn").onclick=()=> cur===Q.length-1 ? showResult() : loadQ(cur+1);
-$("retryBtn").onclick=()=>loadQ(cur);
-$("againBtn").onclick=()=>{ results=[]; show("intro"); };
-updateBest();
+/* ================= RESULT ================= */
+function showResult(){
+  stopSpeech(); stopRec(true);
+  const R=S.results.filter(Boolean); const n=R.length;
+  const sum=R.reduce((a,r)=>a+r.score,0); const pct=n?Math.round(sum/(n*10)*100):0;
+  show('res'); resDoll.badge(S.company||'NET');
+  $('resRing').innerHTML = ringSVG(pct,100,200,16,colFor(pct/10))+`<b>${Math.round(sum*10)/10}<small>out of ${n*10}</small></b>`;
+  let g,c,m,mood;
+  if(pct>=80){g='🏆 Interview Ready';c='#12a37f';m="Excellent! Basics strong. Real interview-ku confident-ah poganum.";mood='happy';}
+  else if(pct>=60){g='👍 Almost There';c='#3b2fcf';m="Nalla performance. Weak topics revise pannunga – selection chance irukku.";mood='happy';}
+  else if(pct>=40){g='📚 Needs Practice';c='#e8a200';m="Concepts puriyudhu, aana details miss aagudhu. Correct answers padichitu retry pannunga.";mood='neutral';}
+  else {g='🌱 Start with Basics';c='#e5484d';m="Worry venaam. Network Basics-la irundhu step-by-step padinga, apram retry.";mood='sad';}
+  $('resGrade').textContent=`${g} · ${pct}%`; $('resGrade').style.background=c;
+  $('resMsg').textContent = (n<S.items.length?`Neenga ${n}/${S.items.length} questions attempt pannirukeenga. `:'')+m;
+  resDoll.setMood(mood); resDoll.say(pct>=60?"Well done! Keep practising 👏":"Don't worry – practice pannina improve aagum!", `Overall ${pct}%`);
+  const agg={}; R.forEach(r=>{ (agg[r.t]=agg[r.t]||{n:0,s:0}); agg[r.t].n++; agg[r.t].s+=r.score; });
+  const rows=Object.entries(agg).map(([t,a])=>({t,n:a.n,avg:Math.round(a.s/a.n*10)/10})).sort((a,b)=>a.avg-b.avg);
+  $('resTopics').innerHTML = rows.map(x=>`<tr><td>${TICO[x.t]} ${esc(TNAME[x.t])}</td><td>${x.n}</td><td><b>${x.avg}</b></td><td><div class="bar"><i style="width:${x.avg*10}%;background:${colFor(x.avg)}"></i></div></td></tr>`).join('');
+  const strong=rows.filter(x=>x.avg>=7), weak=rows.filter(x=>x.avg<5); S.weak=weak.map(x=>x.t);
+  $('resStrong').innerHTML = strong.map(x=>`<span class="chip ok">${esc(TNAME[x.t])}</span>`).join('')||'<span class="muted">Innum illa – practice pannunga!</span>';
+  $('resWeak').innerHTML = weak.map(x=>`<span class="chip no">${esc(TNAME[x.t])}</span>`).join('')||'<span class="muted">Weak topic illa 👏</span>';
+  $('weakBtn').classList.toggle('hidden',!weak.length);
+  const done=R.filter(r=>!r.skipped), fill=done.reduce((a,r)=>a+r.fillers,0), wp=done.filter(r=>r.wpm).map(r=>r.wpm);
+  const avg=wp.length?Math.round(wp.reduce((a,b)=>a+b,0)/wp.length):null;
+  $('resDelivery').textContent=`Average pace: ${avg?avg+' words/min':'n/a'} (ideal 110–160). Filler words: ${fill}. Skipped: ${R.filter(r=>r.skipped).length}.`;
+  $('resReview').innerHTML = S.results.map((r,i)=>{ if(!r) return ''; const q=BANK[r.qi];
+    return `<details><summary>Q${i+1}. ${esc(tx(q.q))} — <span style="color:${colFor(r.score)}">${r.score}/10</span></summary>
+      <ul>${r.miss.map(c=>`<li><b>Missed:</b> ${esc(c.n)}</li>`).join('')||'<li>All concepts covered ✅</li>'}</ul>
+      <p class="muted"><b>Model answer:</b> ${esc(tx(q.model))}</p></details>`; }).join('');
+  const best=Math.max(pct, +(store.get('netprepBest')||0)); store.set('netprepBest',best); updateBest();
+}
+function updateBest(){ const b=store.get('netprepBest'); $('bestPill').textContent = b ? `Best: ${b}%` : 'Best: –'; }
+
+/* ================= EVENTS ================= */
+$('startBtn').onclick=startInterview;
+$('recBtn').onclick=()=> recording ? stopRec() : startRec();
+$('speakBtn').onclick=()=>{ const q=BANK[S.items[S.cur]]; ivDoll.say(tx(q.q),`Question ${S.cur+1}`); speakText(tx(q.q), true); };
+$('submitBtn').onclick=()=>submitAnswer(false);
+$('skipBtn').onclick=()=>submitAnswer(true);
+$('nextBtn').onclick=next;
+$('retryBtn').onclick=()=>loadQ(S.cur);
+let endArm=null;
+$('endBtn').onclick=()=>{
+  if(!endArm){ $('endBtn').textContent="Sure? Click again"; endArm=setTimeout(()=>{ endArm=null; $('endBtn').textContent="End interview"; },3000); return; }
+  clearTimeout(endArm); endArm=null;
+  if(!S.results.filter(Boolean).length){ stopSpeech(); stopRec(true); show('home'); return; }
+  showResult();
+};
+$('againBtn').onclick=()=>{ show('home'); homeDoll.say("Ready for another round? Topics choose pannunga!", "Priya"); };
+$('weakBtn').onclick=()=>{ S.sel=new Set(S.weak); S.W={}; renderTopics(); renderMix(); startInterview(); };
+
+/* ================= INIT ================= */
+$('statQ').textContent=BANK.length;
+homeDoll=makeDoll($('dollHome')); ivDoll=makeDoll($('dollIv')); resDoll=makeDoll($('dollRes'));
+$('company').value=store.get('netprepCompany')||''; $('role').value=store.get('netprepRole')||'ne';
+homeDoll.setMood('happy');
+homeDoll.say("Hi, naan Priya! Unga CCNA interview-ku naan dhaan kelvi kekkuren. Topic choose pannunga, illa JD paste pannunga 😊","Welcome");
+renderTopics(); renderMix(); updateBest();
 </script>
 </body>
 </html>
