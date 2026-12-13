@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCNA Fresher Mock Interview – Voice Practice</title>
+<meta name="claude:search" content="A mock interview practice tool for CCNA freshers. It asks 10 networking questions (OSI, VLAN, subnetting, DHCP, STP, NAT and more), takes spoken or typed answers, then scores each answer out of 10, lists mistakes, shows the correct model answer and gives an overall score at the end. Dark themed quiz-style page; also called a networking interview trainer.">
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#273449; --text:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --good:#34d399; --bad:#f87171; --warn:#fbbf24; --line:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  header h1{font-size:1.15rem;margin:0;letter-spacing:.2px}
+  header h1 span{color:var(--accent)}
+  .pill{font-size:.8rem;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+  h2{margin:0 0 8px;font-size:1.5rem}
+  h3{margin:0 0 8px;font-size:1rem;color:var(--accent)}
+  p{margin:8px 0}
+  .muted{color:var(--muted)}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-weight:600;transition:.15s}
+  .btn{background:var(--accent);color:#04202e}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--card2)}
+  .btn.rec{background:var(--bad);color:#2a0606}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .progress div{height:100%;background:var(--accent);transition:width .3s}
+  .qtext{font-size:1.3rem;font-weight:600;margin:6px 0 16px}
+  textarea{width:100%;min-height:130px;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+  textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  .timer{font-variant-numeric:tabular-nums;font-size:1.1rem;color:var(--muted);min-width:56px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px;animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .hidden{display:none!important}
+  .score-big{font-size:3rem;font-weight:800;line-height:1}
+  .score-big small{font-size:1.2rem;color:var(--muted);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chip{font-size:.85rem;padding:5px 10px;border-radius:8px;border:1px solid}
+  .chip.ok{color:var(--good);border-color:#14614a;background:#0f2a24}
+  .chip.no{color:var(--bad);border-color:#7a2b2b;background:#2c1517}
+  .box{background:var(--card2);border-radius:10px;padding:14px;margin:10px 0}
+  .box.good{border-left:4px solid var(--good)}
+  .box.bad{border-left:4px solid var(--bad)}
+  .box.model{border-left:4px solid var(--accent)}
+  ul{margin:6px 0 6px 18px;padding:0}
+  li{margin:4px 0}
+  .transcript{white-space:pre-wrap;color:var(--muted);font-style:italic}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:.92rem}
+  th{color:var(--muted);font-weight:600}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:80px}
+  .bar i{display:block;height:100%}
+  .grade{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;margin-top:10px}
+  .note{font-size:.85rem;color:var(--warn);margin-top:8px}
+  details summary{cursor:pointer;color:var(--accent);margin-top:8px}
+  @media(max-width:520px){h2{font-size:1.25rem}.qtext{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎤 <span>CCNA</span> Fresher Mock Interview</h1>
+    <div class="pill" id="bestPill">Best: –</div>
+  </header>
+
+  <!-- INTRO -->
+  <section id="intro" class="card">
+    <h2>Interview ku ready ah?</h2>
+    <p class="muted">10 CCNA fresher questions. Question-ah kelunga, mic-la answer pannunga (English / Tanglish technical words-oda). Every answer-ku marks, mistakes, correct answer kidaikum. Kadaisila overall score.</p>
+    <div class="box">
+      <h3>How it works</h3>
+      <ul>
+        <li>🔊 <b>Listen</b> – interviewer question-ah voice-la padikum (optional).</li>
+        <li>🎙️ <b>Record</b> – Start press pannitu answer sollunga. Stop pannunga.</li>
+        <li>✏️ Transcript-la speech mistakes irundha neengale edit pannikalam.</li>
+        <li>📊 <b>Analyse</b> – marks /10, enna miss pannunga, correct answer.</li>
+      </ul>
+    </div>
+    <p class="note" id="srWarn"></p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="startBtn">Start Interview</button>
+      <label class="muted"><input type="checkbox" id="ttsToggle" checked> Question-ah voice-la read pannu</label>
+    </div>
+  </section>
+
+  <!-- QUESTION -->
+  <section id="qView" class="hidden">
+    <div class="progress"><div id="progBar" style="width:0"></div></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <span class="pill" id="qCount">Question 1 / 10</span>
+        <span class="pill" id="qTopic"></span>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn ghost" id="speakBtn">🔊 Repeat question</button>
+        <button class="btn" id="recBtn">🎙️ Start Answering</button>
+        <span class="timer" id="timer">0:00</span>
+        <span id="recStatus" class="muted"></span>
+      </div>
+      <textarea id="answerBox" placeholder="Mic press pannitu pesunga — ingae transcript varum. Type pannavum mudiyum."></textarea>
+      <div class="row" style="margin-top:12px;justify-content:space-between">
+        <button class="btn ghost" id="skipBtn">Skip (0 marks)</button>
+        <button class="btn" id="submitBtn">Submit &amp; Analyse →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="fbView" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <span class="pill" id="fbCount"></span>
+          <div class="qtext" id="fbQ" style="margin-top:10px;font-size:1.1rem"></div>
+        </div>
+        <div class="score-big" id="fbScore"></div>
+      </div>
+
+      <h3>Un answer</h3>
+      <div class="box transcript" id="fbTranscript"></div>
+      <div class="muted" id="fbStats"></div>
+
+      <h3 style="margin-top:16px">Concepts check</h3>
+      <div class="chips" id="fbChips"></div>
+
+      <div class="box good" id="fbGoodBox"><b>✅ Nalla sonna points</b><ul id="fbGood"></ul></div>
+      <div class="box bad" id="fbBadBox"><b>❌ Mistakes / Miss pannunga</b><ul id="fbBad"></ul></div>
+      <div class="box model"><b>📘 Correct / Model answer</b><p id="fbModel"></p></div>
+      <div class="box"><b>💡 Interview tip</b><p id="fbTip"></p></div>
+
+      <div class="row" style="justify-content:flex-end;margin-top:14px">
+        <button class="btn ghost" id="retryBtn">Retry this question</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resView" class="hidden">
+    <div class="card" style="text-align:center">
+      <p class="muted">Overall Score</p>
+      <div class="score-big" id="resScore"></div>
+      <div class="grade" id="resGrade"></div>
+      <p id="resMsg" class="muted"></p>
+    </div>
+    <div class="card">
+      <h3>Question-wise marks</h3>
+      <table>
+        <thead><tr><th>#</th><th>Topic</th><th>Marks</th><th style="width:30%"></th></tr></thead>
+        <tbody id="resTable"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Strong topics</h3><div class="chips" id="resStrong"></div>
+      <h3 style="margin-top:14px">Revise pannanum</h3><div class="chips" id="resWeak"></div>
+      <h3 style="margin-top:14px">Delivery</h3><p class="muted" id="resDelivery"></p>
+      <details><summary>Ella question-oda mistakes &amp; correct answers paaru</summary><div id="resReview"></div></details>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="againBtn">Try Again</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ============ QUESTION BANK ============ */
+// Each concept: kw = regexes (matched against lowercase transcript). w = weight. tip = what to say if missed.
+const Q = [
+{
+  topic:"Networking Devices",
+  q:"What is the difference between a hub, a switch and a router?",
+  concepts:[
+    {n:"Hub works at Layer 1 and repeats data to all ports", kw:["hub[\\s\\S]{0,100}(layer (1|one)|physical|all ports|every port|broadcast|repeat)"], tip:"Hub is a Layer 1 device – it just repeats the signal out of all ports."},
+    {n:"Switch works at Layer 2 using MAC addresses", kw:["switch[\\s\\S]{0,100}(layer (2|two)|\\bmac\\b|data ?link)"], tip:"Switch is Layer 2 and forwards frames using MAC addresses."},
+    {n:"Router works at Layer 3 using IP addresses", kw:["router[\\s\\S]{0,100}(layer (3|three)|\\bip\\b|network layer|different networks|between networks)"], tip:"Router is Layer 3, uses IP addresses and connects different networks."},
+    {n:"MAC address table (switch forwards only to destination port)", kw:["mac (address )?table","cam table","only to (the )?(destination|correct|specific|particular)","unicast"], tip:"Switch learns MACs in a MAC address table and sends the frame only to the correct port."},
+    {n:"Collision / broadcast domains", kw:["collision domain","broadcast domain"], tip:"Mention domains: hub = one big collision domain; each switch port = its own collision domain; router separates broadcast domains."}
+  ],
+  pit:[{re:"hub[\\s\\S]{0,40}(layer (2|two|3|three)|\\bmac\\b|intelligent|smart)", msg:"Hub is NOT intelligent and not Layer 2/3 – it is a Layer 1 device."}],
+  model:"A hub is a Layer 1 device that simply repeats incoming signals out of every port, so all devices share one collision domain. A switch is a Layer 2 device; it learns MAC addresses in a MAC address table and forwards frames only to the destination port, giving each port its own collision domain. A router is a Layer 3 device that uses IP addresses to forward packets between different networks and separates broadcast domains.",
+  tip:"Structure it as Hub → Switch → Router with the layer number and address type for each. Interviewers love that clean 3-line answer."
+},
+{
+  topic:"OSI Model",
+  q:"Explain the seven layers of the OSI model.",
+  concepts:[
+    {n:"Physical", kw:["physical"], tip:"Layer 1 – Physical: bits, cables, signals."},
+    {n:"Data Link", kw:["data ?link"], tip:"Layer 2 – Data Link: frames, MAC address, switches."},
+    {n:"Network", kw:["network"], tip:"Layer 3 – Network: packets, IP address, routers."},
+    {n:"Transport", kw:["transport"], tip:"Layer 4 – Transport: segments, TCP/UDP, ports."},
+    {n:"Session", kw:["session"], tip:"Layer 5 – Session: starts, manages and ends sessions."},
+    {n:"Presentation", kw:["presentation"], tip:"Layer 6 – Presentation: encryption, compression, data format."},
+    {n:"Application", kw:["application"], tip:"Layer 7 – Application: HTTP, DNS, FTP – user-facing services."},
+    {n:"Examples (PDU / protocol / device per layer)", kw:["segment","packet","\\bframe","\\bbits\\b","\\bpdu\\b","ip address","mac address","\\btcp\\b","http","cable"], tip:"Add one example per layer – PDU (bits, frame, packet, segment) or protocol – to show depth."}
+  ],
+  pit:[],
+  model:"The OSI model has 7 layers (top to bottom): 7 Application (HTTP, DNS), 6 Presentation (encryption, formatting), 5 Session (session setup/teardown), 4 Transport (TCP/UDP, segments, ports), 3 Network (IP, packets, routers), 2 Data Link (MAC, frames, switches) and 1 Physical (bits, cables). Mnemonic: 'All People Seem To Need Data Processing'.",
+  tip:"Say the layers in order and attach one example to each. Using a mnemonic shows you really prepared."
+},
+{
+  topic:"TCP vs UDP",
+  q:"What is the difference between TCP and UDP?",
+  concepts:[
+    {n:"TCP is connection-oriented (three-way handshake)", kw:["connection[\\s-]?oriented","handshake","\\bsyn\\b"], tip:"TCP is connection-oriented – it uses a three-way handshake (SYN, SYN-ACK, ACK)."},
+    {n:"TCP is reliable (ACK, sequencing, retransmission)", kw:["reliable","acknowledg","\\back\\b","retransmi","sequenc","error recover"], tip:"TCP is reliable – acknowledgements, sequence numbers and retransmission."},
+    {n:"UDP is connectionless", kw:["connection[\\s-]?less","no handshake","without (a )?connection","no connection"], tip:"UDP is connectionless – no handshake is set up first."},
+    {n:"UDP is fast but unreliable / low overhead", kw:["unreliable","no acknowledg","\\bfast","low overhead","best effort","lightweight","no guarantee","less overhead"], tip:"UDP is faster with low overhead but gives no guarantee of delivery."},
+    {n:"TCP examples (HTTP, FTP, SSH, SMTP)", kw:["http","\\bftp\\b","\\bssh\\b","telnet","smtp","e-?mail","web"], tip:"TCP examples: HTTP/HTTPS, FTP, SSH, SMTP."},
+    {n:"UDP examples (DNS, DHCP, VoIP, streaming)", kw:["\\bdns\\b","\\bdhcp\\b","voip","voice over","video","streaming","tftp","snmp","gaming"], tip:"UDP examples: DNS, DHCP, TFTP, VoIP, video streaming."}
+  ],
+  pit:[{re:"udp[\\s\\S]{0,40}(is|are) reliable", msg:"UDP is NOT reliable – TCP is the reliable one."}],
+  model:"TCP is connection-oriented: it establishes a connection with a three-way handshake and gives reliable delivery using acknowledgements, sequence numbers and retransmission. It is used for HTTP, FTP, SSH and SMTP. UDP is connectionless and unreliable – no handshake or acknowledgement – so it has low overhead and is faster. It is used for DNS, DHCP, VoIP and video streaming where speed matters more than perfect delivery.",
+  tip:"Always finish with real-world examples. 'TCP for web, UDP for video call' is a very safe closing line."
+},
+{
+  topic:"VLAN",
+  q:"What is a VLAN and why do we use it?",
+  concepts:[
+    {n:"VLAN = logical / virtual segmentation of a network", kw:["logical","virtual","segment","divid","separate","split"], tip:"Define it: a VLAN logically divides one physical switch/network into separate virtual networks."},
+    {n:"Each VLAN is a separate broadcast domain", kw:["broadcast domain","reduce broadcast","broadcast traffic","limit broadcast","broadcast"], tip:"Each VLAN is its own broadcast domain, so broadcast traffic is reduced."},
+    {n:"Benefits – security, performance, easy management", kw:["secur","performance","manag","department","isolat","flexib"], tip:"Mention the benefits: security, performance, department-wise grouping, easier management."},
+    {n:"Trunk port / 802.1Q tagging", kw:["trunk","802\\.?1q","dot ?1q","\\btag"], tip:"Trunk links carry multiple VLANs between switches using 802.1Q tagging."},
+    {n:"Inter-VLAN routing needs a Layer 3 device", kw:["inter[\\s-]?vlan","router on a stick","layer (3|three) switch","\\bsvi\\b","\\brouter\\b"], tip:"Different VLANs can talk only through a router / Layer 3 switch (inter-VLAN routing)."},
+    {n:"Access ports / VLAN ID", kw:["access port","vlan (id|number)","vlan \\d+","port assign"], tip:"End devices connect to access ports assigned to one VLAN ID."}
+  ],
+  pit:[],
+  model:"A VLAN (Virtual LAN) logically divides one physical network or switch into multiple separate networks. Each VLAN is its own broadcast domain, which reduces broadcast traffic, improves performance and adds security by isolating departments such as HR and Finance. End devices connect via access ports; switches are linked by trunk ports using 802.1Q tagging; and communication between VLANs needs inter-VLAN routing using a router (router-on-a-stick) or a Layer 3 switch.",
+  tip:"Give a company example: 'Sales on VLAN 10, HR on VLAN 20'. It makes the answer practical."
+},
+{
+  topic:"IP Subnetting",
+  q:"What is a subnet mask? How many usable hosts are in a /24 network?",
+  concepts:[
+    {n:"Subnetting divides a big network into smaller ones", kw:["divid","smaller (network|subnet)","\\bsplit","break"], tip:"Subnetting divides a larger network into smaller subnetworks."},
+    {n:"Mask separates network portion and host portion", kw:["network (portion|part|bits|and host)","host (portion|part|bits)","\\bmask"], tip:"Subnet mask tells which bits are the network part and which are the host part."},
+    {n:"/24 = 255.255.255.0", kw:["255\\s*(\\.|dot)\\s*255\\s*(\\.|dot)\\s*255\\s*(\\.|dot)?\\s*0","/ ?24","slash 24","24 bits"], tip:"/24 means 24 network bits = 255.255.255.0."},
+    {n:"254 usable hosts", kw:["\\b254\\b","two hundred (and )?fifty[\\s-]?four"], w:2, tip:"The answer is 254 usable hosts (256 − 2)."},
+    {n:"Formula 2^n − 2 / network & broadcast address", kw:["network address","broadcast address","2 ?(power|\\^|to the power) ?n","minus 2","- ?2\\b","two power","power of"], tip:"Formula: 2^n − 2, where n = host bits. Subtract the network and broadcast addresses."},
+    {n:"Benefits – efficient IP usage, less broadcast", kw:["efficient","waste","reduce broadcast","secur","performance","manag"], tip:"Benefits: saves IP addresses, reduces broadcast, improves security and management."}
+  ],
+  pit:[{re:"/ ?24[\\s\\S]{0,40}\\b(256|255) (usable )?hosts", msg:"Not 256 – a /24 has 256 total addresses but only 254 usable hosts."}],
+  model:"A subnet mask is a 32-bit value that separates the network portion of an IP address from the host portion. Subnetting divides a large network into smaller subnets to use IP addresses efficiently, reduce broadcast traffic and improve security. A /24 means 24 network bits, i.e. 255.255.255.0, leaving 8 host bits. Hosts = 2^8 − 2 = 254 usable hosts (one address is the network address, one is the broadcast address).",
+  tip:"Say the formula 2^n − 2 out loud. Even if you forget the number, the formula earns marks."
+},
+{
+  topic:"DHCP",
+  q:"What is DHCP and how does it work?",
+  concepts:[
+    {n:"Automatically assigns IP addresses (lease)", kw:["automatic","dynamic","assign","lease"], tip:"DHCP automatically assigns IP addresses to hosts, on a lease."},
+    {n:"Also gives subnet mask, default gateway, DNS", kw:["subnet mask","default gateway","\\bdns\\b","gateway"], tip:"Besides the IP, DHCP gives subnet mask, default gateway and DNS server."},
+    {n:"Discover", kw:["discover"], tip:"D – DHCP Discover: client broadcasts to find a server."},
+    {n:"Offer", kw:["offer"], tip:"O – DHCP Offer: server offers an IP address."},
+    {n:"Request", kw:["request"], tip:"R – DHCP Request: client requests the offered IP."},
+    {n:"Acknowledge", kw:["acknowledg","\\back\\b"], tip:"A – DHCP Acknowledge: server confirms the lease."},
+    {n:"Server / broadcast / UDP ports 67-68", kw:["broadcast","server","\\budp\\b","\\b67\\b","\\b68\\b"], tip:"Discover is a broadcast; DHCP uses UDP ports 67 (server) and 68 (client)."}
+  ],
+  pit:[],
+  model:"DHCP (Dynamic Host Configuration Protocol) automatically assigns IP configuration – IP address, subnet mask, default gateway and DNS server – to hosts for a lease period. It works in four steps called DORA: the client broadcasts a DHCP Discover; the server replies with a DHCP Offer; the client sends a DHCP Request for the offered address; and the server confirms with a DHCP Acknowledge. It uses UDP ports 67 (server) and 68 (client).",
+  tip:"Spell out DORA fully – Discover, Offer, Request, Acknowledge. Just saying 'DORA' may not be enough."
+},
+{
+  topic:"Spanning Tree Protocol",
+  q:"What is STP and why is it needed?",
+  concepts:[
+    {n:"Prevents Layer 2 switching loops", kw:["\\bloop"], w:2, tip:"STP prevents Layer 2 loops caused by redundant links."},
+    {n:"Avoids broadcast storm / MAC table instability", kw:["broadcast storm","\\bstorm","mac (table )?instab","duplicate frames"], tip:"Without STP, loops cause broadcast storms and an unstable MAC table."},
+    {n:"Root bridge election (lowest bridge ID)", kw:["root bridge","root switch","lowest (bridge|priority|mac)","bridge id","bridge priority"], tip:"STP elects a root bridge – the switch with the lowest bridge ID (priority + MAC)."},
+    {n:"Blocks redundant ports", kw:["\\bblock","redundan","alternate","disable"], tip:"Redundant ports are put in blocking state; the redundant path remains as a backup."},
+    {n:"Port states / roles", kw:["forwarding","listening","learning","root port","designated"], tip:"Know the port states: blocking, listening, learning, forwarding."},
+    {n:"802.1D / RSTP / BPDU", kw:["802\\.?1d","rstp","rapid","pvst","bpdu"], tip:"STP is IEEE 802.1D; switches exchange BPDUs. RSTP (802.1w) converges faster."}
+  ],
+  pit:[],
+  model:"Spanning Tree Protocol (IEEE 802.1D) prevents Layer 2 loops in a switched network that has redundant links. Without it, loops cause broadcast storms, duplicate frames and MAC table instability. Switches exchange BPDUs and elect a root bridge – the switch with the lowest bridge ID. Each other switch picks a root port, and the redundant ports are placed in blocking state, so there is one loop-free path while the blocked links stay as backup. RSTP converges faster.",
+  tip:"Explain 'why' first – redundancy is good but creates loops. Then 'how' – root bridge + blocked ports."
+},
+{
+  topic:"Routing",
+  q:"What is the difference between static routing and dynamic routing?",
+  concepts:[
+    {n:"Static routes are configured manually", kw:["static[\\s\\S]{0,100}(manual|admin|configure|hand)","manual"], tip:"Static routes are manually configured by the administrator."},
+    {n:"Dynamic routing learns routes automatically using protocols", kw:["dynamic[\\s\\S]{0,100}(automatic|learn|protocol|exchange|adapt)","automatic"], tip:"Dynamic routing learns and updates routes automatically using routing protocols."},
+    {n:"Protocol names – OSPF, EIGRP, RIP, BGP", kw:["\\bospf\\b","\\beigrp\\b","\\brip\\b","\\bbgp\\b","is-is"], w:2, tip:"Name protocols: OSPF, EIGRP, RIP (and BGP for the internet)."},
+    {n:"When to use – small vs large networks", kw:["\\bsmall","\\blarge","scal","\\bstub","default route"], tip:"Static suits small/stub networks; dynamic suits large networks that change."},
+    {n:"Metric / Administrative Distance", kw:["administrative distance","\\bmetric","\\bcost\\b","hop"], tip:"Mention metric (cost/hop count) and administrative distance (static = 1)."},
+    {n:"Trade-offs – overhead, failover, security", kw:["overhead","bandwidth","fail","secure","\\bcpu","no (automatic )?(update|adapt)"], tip:"Static has no overhead but no automatic failover; dynamic adapts but uses CPU/bandwidth."}
+  ],
+  pit:[],
+  model:"In static routing the administrator manually configures routes. It has no routing protocol overhead and is predictable, but it does not adapt to failures, so it suits small networks or stub networks and default routes. Dynamic routing uses protocols like OSPF, EIGRP and RIP so routers automatically learn and update routes and adapt to topology changes. It scales for large networks but uses CPU and bandwidth. Routers choose the best path using administrative distance first and then the metric.",
+  tip:"Mention at least 2 protocol names with a one-line difference – e.g. 'OSPF is link-state, RIP is distance-vector'."
+},
+{
+  topic:"NAT",
+  q:"What is NAT and why is it used?",
+  concepts:[
+    {n:"Translates private IPs to public IPs", kw:["private[\\s\\S]{0,100}public","translat"], w:2, tip:"NAT translates private IP addresses to public IP addresses."},
+    {n:"Solves IPv4 address shortage", kw:["exhaust","shortage","\\bsave","conserve","limited","run out","scarce","ipv4"], tip:"It conserves public IPv4 addresses, which are limited."},
+    {n:"Static / Dynamic NAT", kw:["static nat","dynamic nat","one[\\s-]to[\\s-]one","\\bpool"], tip:"Types: Static NAT (one-to-one) and Dynamic NAT (from a pool)."},
+    {n:"PAT / NAT overload (many-to-one, port numbers)", kw:["\\bpat\\b","overload","port address","many[\\s-]to[\\s-]one","port number"], tip:"PAT (NAT overload) maps many private IPs to one public IP using port numbers."},
+    {n:"Private ranges (10.x, 172.16.x, 192.168.x)", kw:["\\b10\\.","192\\.168","172\\.16","rfc ?1918","private (ip )?(range|address)"], tip:"Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."},
+    {n:"Done on router/firewall; hides internal network", kw:["\\bhide","secur","\\brouter","firewall","inside"], tip:"NAT is done on a router/firewall and also hides the internal addressing."}
+  ],
+  pit:[],
+  model:"NAT (Network Address Translation) translates private IP addresses into public IP addresses so many internal devices can access the internet. It conserves the limited IPv4 address space and hides the internal addressing. Types: Static NAT (one-to-one mapping), Dynamic NAT (from a pool of public IPs) and PAT / NAT overload (many private IPs share one public IP using different port numbers). Private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. It is usually configured on the edge router or firewall.",
+  tip:"The magic phrase: 'PAT lets many private IPs share one public IP using port numbers'."
+},
+{
+  topic:"Troubleshooting",
+  q:"A user says 'I cannot access the internet'. How will you troubleshoot step by step?",
+  concepts:[
+    {n:"Check physical layer – cable, link light, port", kw:["cable","link light","physical","\\bport","\\bled\\b","connect"], tip:"Start at Layer 1: cable, link lights and switch port."},
+    {n:"Check IP configuration (ipconfig, DHCP, APIPA 169.254)", kw:["ipconfig","ifconfig","ip address","apipa","169\\.254","\\bdhcp"], tip:"Run ipconfig to check IP, mask, gateway; 169.254.x.x means DHCP failed."},
+    {n:"Ping loopback / own NIC (127.0.0.1)", kw:["loopback","127\\.0\\.0\\.1","\\bnic\\b","ping (my|own|local)"], tip:"Ping 127.0.0.1 to test the local TCP/IP stack."},
+    {n:"Ping default gateway", kw:["gateway"], tip:"Ping the default gateway to check LAN connectivity."},
+    {n:"Ping an external IP (8.8.8.8)", kw:["8\\.8\\.8\\.8","1\\.1\\.1\\.1","public ip","external","remote"], tip:"Ping 8.8.8.8 – if it works, routing/internet is fine."},
+    {n:"Check DNS (nslookup)", kw:["\\bdns\\b","nslookup","domain name","name resolution"], tip:"If 8.8.8.8 works but names fail, it is a DNS problem – use nslookup."},
+    {n:"traceroute to find where it breaks", kw:["traceroute","tracert","trace route","\\bhops?\\b"], tip:"Use tracert / traceroute to find at which hop the path breaks."},
+    {n:"Structured approach (bottom-up / OSI)", kw:["layer by layer","bottom[\\s-]?up","\\bosi\\b","step by step","systematic","first[\\s\\S]{0,80}(then|next)"], tip:"Say you follow a structured, bottom-up (OSI) approach."}
+  ],
+  pit:[],
+  model:"I will troubleshoot bottom-up. First, check Layer 1: cable, link lights, switch port. Second, run ipconfig to verify IP, subnet mask, default gateway and DNS – a 169.254.x.x address means DHCP failed. Third, ping 127.0.0.1 to test the local stack, then ping the default gateway to test the LAN. Fourth, ping a public IP like 8.8.8.8 to test routing/internet. If that works but websites fail, check DNS with nslookup. If it fails, use tracert to find where the path breaks, then check the router, ISP link, NAT or ACLs.",
+  tip:"Interviewers want a *process*, not a guess. Use words like 'first… then… finally' and go bottom-up."
+}
+];
+
+/* ============ HELPERS ============ */
+const $ = id => document.getElementById(id);
+const show = id => { ["intro","qView","fbView","resView"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
+const FILLERS = /\b(um+|uh+|erm|hmm+|you know|basically|actually|like like)\b/g;
+
+/* ============ ANALYSER ============ */
+function normalize(t){
+  return " " + t.toLowerCase()
+    .replace(/[,;:!?]/g," ")
+    .replace(/\bv ?lan\b/g,"vlan")
+    .replace(/\bt ?c ?p\b/g,"tcp").replace(/\bu ?d ?p\b/g,"udp")
+    .replace(/\bd ?h ?c ?p\b/g,"dhcp").replace(/\bd ?n ?s\b/g,"dns")
+    .replace(/\bs ?t ?p\b/g,"stp").replace(/\bn ?a ?t\b/g,"nat")
+    .replace(/\bo ?s ?p ?f\b/g,"ospf").replace(/\be ?i ?g ?r ?p\b/g,"eigrp")
+    .replace(/\bone twenty seven\b/g,"127")
+    .replace(/\s+/g," ") + " ";
+}
+function analyse(qi, rawText, seconds){
+  const item = Q[qi];
+  const text = normalize(rawText);
+  const words = rawText.trim() ? rawText.trim().split(/\s+/).length : 0;
+  let total=0, got=0; const hit=[], miss=[];
+  item.concepts.forEach(c=>{
+    const w = c.w || 1; total += w;
+    const ok = c.kw.some(k => new RegExp(k).test(text));
+    if(ok){ got += w; hit.push(c);} else miss.push(c);
+  });
+  let score = total ? (got/total)*10 : 0;
+  const pits = item.pit.filter(p => new RegExp(p.re).test(text));
+  score -= pits.length * 1;
+  // very short answers cannot score full marks
+  if(words < 12) score = Math.min(score, 2);
+  else if(words < 25) score = Math.min(score, 5);
+  score = Math.max(0, Math.min(10, Math.round(score*10)/10));
+  const fillers = (rawText.toLowerCase().match(FILLERS)||[]).length;
+  const wpm = seconds>5 ? Math.round(words/(seconds/60)) : null;
+  return {score, hit, miss, pits, words, fillers, wpm, seconds, text:rawText};
+}
+
+/* ============ SPEECH ============ */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec=null, recording=false, finalText="", startTs=0, tick=null, elapsed=0;
+let dict=null, tts=null, dictOn=false;
+function refreshWarn(){ $("srWarn").textContent = (SR||dict) ? "" : "⚠️ Unga browser-la voice-to-text support illa. Chrome / Edge use pannunga (illa type pannitu answer pannalam)."; }
+refreshWarn();
+(async()=>{
+  try{
+    if(window.claude && claude.use){
+      dict = await claude.use("dictation");
+      tts  = await claude.use("tts");
+      if(dict){
+        dict.onFinal(({text})=>{ if(!dictOn) return; finalText += text; $("answerBox").value = finalText.trimStart(); });
+        dict.onPartial(({text})=>{ if(dictOn) $("answerBox").value = (finalText+text).trimStart(); });
+        dict.onState(({state,reason})=>{ if(state==="idle" && dictOn){ stopRec(true); if(reason && reason!=="stopped" && reason!=="viewer_stopped") $("recStatus").textContent="Mic stopped ("+reason+"). Type pannalam."; } });
+      }
+    }
+  }catch(_){}
+  refreshWarn();
+})();
+
+function speak(t){
+  if(!$("ttsToggle").checked) return;
+  if(tts){ tts.speak(t).catch(()=>{}); return; }
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang="en-IN"; u.rate=.95;
+  speechSynthesis.speak(u);
+}
+function startRec(){
+  if(dict){
+    if(tts) tts.stop();
+    finalText = $("answerBox").value ? $("answerBox").value.trim()+" " : "";
+    dictOn=true; recording=true; startTs=Date.now();
+    $("recBtn").textContent="⏹ Stop"; $("recBtn").classList.add("rec");
+    $("recStatus").innerHTML='<span class="dot"></span>Listening… pesunga';
+    tick=setInterval(()=>$("timer").textContent=fmt(elapsed+(Date.now()-startTs)/1000),250);
+    dict.start().catch(e=>{ stopRec(true); $("recStatus").textContent = (e&&e.code==="not_granted") ? "❌ Mic permission illa. Type pannunga." : "Mic start aagala ("+((e&&e.code)||"error")+"). Type pannunga."; });
+    return;
+  }
+  if(!SR){ $("answerBox").focus(); $("recStatus").textContent="Voice illa – type pannunga."; return; }
+  speechSynthesis && speechSynthesis.cancel();
+  finalText = $("answerBox").value ? $("answerBox").value.trim()+" " : "";
+  rec = new SR(); rec.lang="en-IN"; rec.continuous=true; rec.interimResults=true;
+  rec.onresult = e=>{
+    let interim="";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i];
+      if(r.isFinal) finalText += r[0].transcript.trim()+" "; else interim += r[0].transcript;
+    }
+    $("answerBox").value = finalText + interim;
+  };
+  rec.onerror = e=>{
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){ $("recStatus").textContent="❌ Mic permission block aagirukku. Browser-la allow pannunga."; stopRec(true); }
+    else if(e.error!=="no-speech" && e.error!=="aborted"){ $("recStatus").textContent="Mic error: "+e.error; }
+  };
+  rec.onend = ()=>{ if(recording){ try{rec.start();}catch(_){} } };   // auto-restart (Chrome stops after silence)
+  try{ rec.start(); }catch(_){}
+  recording=true; startTs=Date.now();
+  $("recBtn").textContent="⏹ Stop"; $("recBtn").classList.add("rec");
+  $("recStatus").innerHTML='<span class="dot"></span>Listening… pesunga';
+  tick=setInterval(()=>$("timer").textContent=fmt(elapsed+(Date.now()-startTs)/1000),250);
+}
+async function stopRec(silent){
+  if(!recording) return;
+  recording=false; elapsed += (Date.now()-startTs)/1000;
+  clearInterval(tick);
+  if(dictOn){ try{ await dict.stop(); }catch(_){} dictOn=false; } else { try{rec.stop();}catch(_){} }
+  $("answerBox").value = $("answerBox").value.trim();
+  $("recBtn").textContent="🎙️ Continue Answering"; $("recBtn").classList.remove("rec");
+  if(!silent) $("recStatus").textContent="Stopped. Transcript check pannitu Submit pannunga.";
+}
+
+/* ============ FLOW ============ */
+let cur=0, results=[];
+function loadQ(i){
+  cur=i; elapsed=0; finalText="";
+  $("qCount").textContent=`Question ${i+1} / ${Q.length}`;
+  $("qTopic").textContent=Q[i].topic;
+  $("qText").textContent=Q[i].q;
+  $("progBar").style.width=(i/Q.length*100)+"%";
+  $("answerBox").value=""; $("timer").textContent="0:00";
+  $("recBtn").textContent="🎙️ Start Answering"; $("recBtn").classList.remove("rec");
+  $("recStatus").textContent="";
+  show("qView"); speak(Q[i].q);
+}
+async function submit(skip){
+  await stopRec(true);
+  const text = skip ? "" : $("answerBox").value.trim();
+  if(!skip && !text){ $("recStatus").textContent="Answer empty – first pesunga illa type pannunga (illa Skip)."; return; }
+  const res = skip ? {score:0,hit:[],miss:Q[cur].concepts,pits:[],words:0,fillers:0,wpm:null,seconds:0,text:"(skipped)",skipped:true} : analyse(cur,text,elapsed);
+  results[cur]=res; showFeedback(cur,res);
+}
+function showFeedback(i,r){
+  const it=Q[i];
+  $("fbCount").textContent=`Question ${i+1} / ${Q.length} · ${it.topic}`;
+  $("fbQ").textContent=it.q;
+  const col = r.score>=7?"var(--good)":r.score>=4?"var(--warn)":"var(--bad)";
+  $("fbScore").innerHTML=`<span style="color:${col}">${r.score}</span><small> / 10</small>`;
+  $("fbTranscript").textContent = r.text;
+  const bits=[`${r.words} words`];
+  if(r.wpm) bits.push(`${r.wpm} words/min`+(r.wpm<90?" (konjam slow)":r.wpm>180?" (romba fast)":" (nalla pace)"));
+  if(r.fillers) bits.push(`${r.fillers} filler words (um/uh/basically)`);
+  $("fbStats").textContent=bits.join(" · ");
+  $("fbChips").innerHTML = r.hit.map(c=>`<span class="chip ok">✓ ${esc(c.n)}</span>`).join("") + r.miss.map(c=>`<span class="chip no">✗ ${esc(c.n)}</span>`).join("");
+  $("fbGood").innerHTML = r.hit.length ? r.hit.map(c=>`<li>${esc(c.n)}</li>`).join("") : "<li>Indha answer-la correct concept onnum detect aagala.</li>";
+  const bad=[];
+  r.miss.forEach(c=>bad.push(`<li><b>Missed:</b> ${esc(c.tip)}</li>`));
+  r.pits.forEach(p=>bad.push(`<li><b>Wrong statement:</b> ${esc(p.msg)} (-1)</li>`));
+  if(r.words>0 && r.words<25) bad.push("<li><b>Answer romba short.</b> Interview-la kuranjathu 3–4 sentences-la explain pannunga.</li>");
+  if(r.fillers>=3) bad.push("<li><b>Filler words</b> (um, uh, basically) kammi pannunga – pause pannitu sollunga.</li>");
+  $("fbBad").innerHTML = bad.length ? bad.join("") : "<li>Mistakes illa – super! 🎉</li>";
+  $("fbModel").textContent=it.model; $("fbTip").textContent=it.tip;
+  $("nextBtn").textContent = i===Q.length-1 ? "See Overall Result →" : "Next →";
+  show("fbView");
+}
+function showResult(){
+  const sum = results.reduce((a,r)=>a+(r?r.score:0),0);
+  const pct = Math.round(sum/(Q.length*10)*100);
+  $("resScore").innerHTML=`${Math.round(sum*10)/10}<small> / ${Q.length*10}</small>`;
+  let g,c,m;
+  if(pct>=80){g="🏆 Interview Ready";c="var(--good)";m="Excellent! Unga basics strong. Real interview-ku confident-ah poganum."}
+  else if(pct>=60){g="👍 Almost There";c="var(--accent)";m="Nalla try. Konjam weak topics revise pannunga – selection chance irukku."}
+  else if(pct>=40){g="📚 Needs Practice";c="var(--warn)";m="Concepts puriyudhu, aana details miss aagudhu. Correct answers padichitu retry pannunga."}
+  else {g="🌱 Start with Basics";c="var(--bad)";m="Worry venaam. Basics-ah step-by-step padinga – OSI, IP, Switching – apram retry."}
+  $("resGrade").textContent=`${g} · ${pct}%`; $("resGrade").style.background=c; $("resGrade").style.color="#04202e";
+  $("resMsg").textContent=m;
+  $("resTable").innerHTML=Q.map((q,i)=>{const s=results[i]?results[i].score:0;const col=s>=7?"var(--good)":s>=4?"var(--warn)":"var(--bad)";
+    return `<tr><td>${i+1}</td><td>${esc(q.topic)}</td><td><b>${s}</b> / 10</td><td><div class="bar"><i style="width:${s*10}%;background:${col}"></i></div></td></tr>`}).join("");
+  $("resStrong").innerHTML=Q.filter((q,i)=>(results[i]?.score||0)>=7).map(q=>`<span class="chip ok">${esc(q.topic)}</span>`).join("")||'<span class="muted">Innum illa – practice pannunga!</span>';
+  $("resWeak").innerHTML=Q.filter((q,i)=>(results[i]?.score||0)<5).map(q=>`<span class="chip no">${esc(q.topic)}</span>`).join("")||'<span class="muted">Weak topic illa 👏</span>';
+  const done=results.filter(r=>r&&!r.skipped);
+  const fill=done.reduce((a,r)=>a+r.fillers,0), wp=done.filter(r=>r.wpm).map(r=>r.wpm);
+  const avg=wp.length?Math.round(wp.reduce((a,b)=>a+b,0)/wp.length):null;
+  $("resDelivery").textContent=`Average speaking pace: ${avg?avg+" words/min":"n/a"} (ideal 110–160). Filler words total: ${fill}. Skipped: ${results.filter(r=>r&&r.skipped).length}.`;
+  $("resReview").innerHTML=Q.map((q,i)=>{const r=results[i];if(!r)return"";
+    return `<div class="box"><b>Q${i+1}. ${esc(q.q)}</b> — ${r.score}/10
+      <ul>${r.miss.map(c=>`<li>${esc(c.tip)}</li>`).join("")||"<li>All concepts covered ✅</li>"}</ul>
+      <p class="muted"><b>Model answer:</b> ${esc(q.model)}</p></div>`}).join("");
+  const best=Math.max(pct, +(localStorage.getItem("ccnaBest")||0)); localStorage.setItem("ccnaBest",best); updateBest();
+  show("resView");
+}
+function updateBest(){ const b=localStorage.getItem("ccnaBest"); $("bestPill").textContent = b? `Best: ${b}%` : "Best: –"; }
+
+/* ============ EVENTS ============ */
+$("startBtn").onclick=()=>{ results=[]; loadQ(0); };
+$("recBtn").onclick=()=> recording ? stopRec() : startRec();
+$("speakBtn").onclick=()=>{ const was=$("ttsToggle").checked; $("ttsToggle").checked=true; speak(Q[cur].q); $("ttsToggle").checked=was; };
+$("submitBtn").onclick=()=>submit(false);
+$("skipBtn").onclick=()=>submit(true);
+$("nextBtn").onclick=()=> cur===Q.length-1 ? showResult() : loadQ(cur+1);
+$("retryBtn").onclick=()=>loadQ(cur);
+$("againBtn").onclick=()=>{ results=[]; show("intro"); };
+updateBest();
+</script>
+</body>
+</html>
