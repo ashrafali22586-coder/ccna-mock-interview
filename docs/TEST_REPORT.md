@@ -1,19 +1,21 @@
 # Test Report — NetPrep CCNA Practice Suite
 
-Generated: 2026-12-20 14:06 UTC · Node v26.13.0 · Google Chrome 159.0.8154.108
+Generated: 2026-12-20 14:16 UTC · Node v26.13.0 · Google Chrome 159.0.8154.108
 
-**Overall: 163/166 checks passed** ❌
+**Overall: 198/206 checks passed** ❌
 
 ## Summary
 
 | Layer | Suite | Passed | Status |
 |---|---|---|---|
-| Deployment / "backend" (HTTP) | deployed-site | 16/19 | ❌ 3 failing |
+| Deployment / "backend" (HTTP) | deployed-site | 14/22 | ❌ 8 failing |
 | Logic & data (Node) | exam-bank | 23/23 | ✅ pass |
 | Logic & data (Node) | interview-logic | 15/15 | ✅ pass |
+| Logic & data (Node) | lab-logic | 12/12 | ✅ pass |
 | Logic & data (Node) | subnetting-logic | 12/12 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-exam | 45/45 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-index | 31/31 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-scenarios | 25/25 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-subnetting | 21/21 | ✅ pass |
 
 ## What "backend" means here
@@ -36,29 +38,32 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 
 ## Detailed results
 
-### deployed-site — 16/19
+### deployed-site — 14/22
 
 | # | Test | Result |
 |---|---|---|
 | 1 | GET / → 200 text/html | ✅ |
-| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 161631B ≠ local 161676B (host may be serving an older commit, or local changes are not pushed yet) |
+| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 161631B ≠ local 161850B (host may be serving an older commit, or local changes are not pushed yet) |
 | 3 | GET / contains page marker "NetPrep" and a <title> | ✅ |
 | 4 | GET /index.html → 200 text/html | ✅ |
-| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 161631B ≠ local 161676B (host may be serving an older commit, or local changes are not pushed yet) |
+| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 161631B ≠ local 161850B (host may be serving an older commit, or local changes are not pushed yet) |
 | 6 | GET /index.html contains page marker "NetPrep" and a <title> | ✅ |
 | 7 | GET /subnetting.html → 200 text/html | ✅ |
-| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ✅ |
+| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ❌ deployed 38572B ≠ local 38631B (host may be serving an older commit, or local changes are not pushed yet) |
 | 9 | GET /subnetting.html contains page marker "Subnetting" and a <title> | ✅ |
 | 10 | GET /ccna-exam.html → 200 text/html | ✅ |
-| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 109382B ≠ local 109545B (host may be serving an older commit, or local changes are not pushed yet) |
+| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 109382B ≠ local 109604B (host may be serving an older commit, or local changes are not pushed yet) |
 | 12 | GET /ccna-exam.html contains page marker "CCNA" and a <title> | ✅ |
-| 13 | unknown path returns 404 (not a soft 200) | ✅ |
-| 14 | HEAD request works | ✅ |
-| 15 | served over HTTPS | ✅ |
-| 16 | response time under 5 s for each page (warm) | ✅ |
-| 17 | every relative link between pages resolves to a 200 | ✅ |
-| 18 | no server API exists: /api, /api/questions return 404 (documented as static-only) | ✅ |
-| 19 | only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs | ✅ |
+| 13 | GET /scenarios.html → 200 text/html | ❌ status 404 |
+| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ❌ deployed 10B ≠ local 52430B (host may be serving an older commit, or local changes are not pushed yet) |
+| 15 | GET /scenarios.html contains page marker "Scenario Lab" and a <title> | ❌ marker/title missing |
+| 16 | unknown path returns 404 (not a soft 200) | ✅ |
+| 17 | HEAD request works | ✅ |
+| 18 | served over HTTPS | ✅ |
+| 19 | response time under 5 s for each page (warm) | ✅ |
+| 20 | every relative link between pages resolves to a 200 | ❌ scenarios.html → 404 |
+| 21 | no server API exists: /api, /api/questions return 404 (documented as static-only) | ✅ |
+| 22 | only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs | ✅ |
 
 ### exam-bank — 23/23
 
@@ -107,6 +112,23 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 13 | buildSession(): without HR topic, no HR questions asked | ✅ |
 | 14 | company profiles detect style | ✅ |
 | 15 | company placeholder is replaced in question text | ✅ |
+
+### lab-logic — 12/12
+
+| # | Test | Result |
+|---|---|---|
+| 1 | 9 worked-example types, 13 scenarios, 6 activity breaks | ✅ |
+| 2 | every example has idea, formula, level, title and a demo that renders | ✅ |
+| 3 | demo (seeded) output is deterministic | ✅ |
+| 4 | 30,000 random sums across all generators: no exceptions, no NaN/undefined in text | ✅ |
+| 5 | independent check: hosts / need / xfer / ospf / wild / subs / summ / v6 / same answers | ✅ |
+| 6 | every example answer is accepted by the same normaliser the page uses (e.g. "/27" == "27") | ✅ |
+| 7 | scenarios: 2 steps each, 4 distinct options, non-empty why/story/terminal output | ✅ |
+| 8 | scenario titles are unique and the correct (first) option is never an exact duplicate of another | ✅ |
+| 9 | activities: every item valid for its kind (answer index in range, options distinct) | ✅ |
+| 10 | fact checks on well-known ports and subnet facts used in the activities | ✅ |
+| 11 | subnetting scenario facts: /26 blocks of 64 (100 -> .64 net, 130 -> .128 net) | ✅ |
+| 12 | index, subnetting and ccna-exam all link to scenarios.html; scenarios.html links back to all three | ✅ |
 
 ### subnetting-logic — 12/12
 
@@ -210,6 +232,36 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 29 | ending with no answers goes back home | ✅ |
 | 30 | mic button without speech support shows a typed fallback hint (no crash) | ✅ |
 | 31 | no uncaught JavaScript errors during the run | ✅ |
+
+### ui-scenarios — 25/25
+
+| # | Test | Result |
+|---|---|---|
+| 1 | page loads: examples tab first, scenarios hidden, nav links to the other 3 pages | ✅ |
+| 2 | 9 worked-example cards; first one is open; each has formula, solved example and a your-turn sum | ✅ |
+| 3 | level filter shows only matching cards and "All" restores 9 | ✅ |
+| 4 | every example type: correct answers are accepted (30 sums each) and counted as solved | ✅ |
+| 5 | wrong answers are rejected and show the correct answer | ✅ |
+| 6 | answer formats: "27" = "/27", spaces ignored, decimals within 0.05, case-insensitive yes/no | ✅ |
+| 7 | empty check shows a prompt and is not counted | ✅ |
+| 8 | Show solution reveals steps and counts as an attempt; Enter key checks | ✅ |
+| 9 | tabs: Practical scenarios shows intro and Start button | ✅ |
+| 10 | start with breaks: queue has 13 scenarios + 6 activity breaks, break after every 2nd scenario | ✅ |
+| 11 | scenario screen: story, dark terminal output, 4 shuffled options, question 1/2 | ✅ |
+| 12 | wrong choice: red on picked, green on right answer, explanation, options locked | ✅ |
+| 13 | clicking again after answering does nothing (no double count) | ✅ |
+| 14 | correct choice then Next moves to question 2, then to scenario 2 | ✅ |
+| 15 | after scenario 2 an activity break appears (Odd one out) | ✅ |
+| 16 | finish the whole run: first 4 asks done by hand; then all correct → 26/26 and activities all correct | ✅ |
+| 17 | result: scenario score is out of 26 (one early miss) with activity score and review of the miss | ✅ |
+| 18 | best score saved (96%) and shown in header pill; history recorded | ✅ |
+| 19 | Try again restarts from scenario 1 with fresh option order | ✅ |
+| 20 | all-wrong run: 0/26, every ask appears in the review list, best score stays 96% | ✅ |
+| 21 | without breaks: queue is only the 13 scenarios (26 questions) | ✅ |
+| 22 | "type" activity: empty submit ignored, wrong then right input handled; Enter key works | ✅ |
+| 23 | "line" activity: clicking the wrong line shows the bug line in green | ✅ |
+| 24 | "fixed" (OSI layer) and "tf" activities score correctly in both directions | ✅ |
+| 25 | no uncaught JavaScript errors during the run | ✅ |
 
 ### ui-subnetting — 21/21
 

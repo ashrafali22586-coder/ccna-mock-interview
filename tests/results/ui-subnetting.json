@@ -1,7 +1,7 @@
 {
   "suite": "ui-subnetting",
   "chrome": "Google Chrome 159.0.8154.108",
-  "seconds": 2,
+  "seconds": 1,
   "results": [
     {
       "name": "learn tab visible first; practice hidden",

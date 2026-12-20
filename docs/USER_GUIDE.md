@@ -17,6 +17,11 @@ Tips: speak in full sentences — answers under 12 words score at most 2/10 and 
 - **Learn**: click bits to see binary ⇄ decimal, learn powers of 2, class ranges, CIDR → mask table, formulas and a worked example.
 - **Practice**: choose a level (Basic → Medium) or a specific sum type. Fill every box, press **Check** (or Enter). Use **Hint** or **Show solution** when stuck; **Next** (or Enter) for a new sum. Accepted formats: `/27` or `27`, extra spaces, binary without leading zeros.
 
+## Scenario Lab (scenarios.html)
+
+- **Worked examples & sums** — nine cards (hosts, prefix for N hosts, same subnet?, wildcard mask, route summarisation, transfer time, OSPF cost, split a /24, IPv6 shortening). Read *idea → formula → solved example*, then do **Your turn**: Check (or Enter), **Show solution**, **Another sum →** as many times as you like. The badge shows how many you solved.
+- **Practical scenarios** — 13 real troubleshooting cases. Read the story and the console output, answer *what is the cause?* then *what is the fix?*. Every answer gives an instant explanation. With **activity breaks** on, a short activity pops up after every second scenario: odd-one-out, myth buster (true/false), port quick-fire (type the number), which OSI layer, spot the config bug (tap the wrong line) and what-happens-next. At the end you see your scenario score, activity score and a review of every mistake. Best score is saved in the browser.
+
 ## CCNA Exam Prep (ccna-exam.html)
 
 - **Revise** — one cheat-sheet per exam domain with key points, commands and traps; **Drill this domain** gives 10 questions.
@@ -29,7 +34,7 @@ Tips: speak in full sentences — answers under 12 words score at most 2/10 and 
 | Days | Do |
 |---|---|
 | 1–3 | Revise Fundamentals + Network Access; flashcards; Subnetting *Learn* + Basic sums |
-| 4–6 | Revise IP Connectivity; Subnetting Easy-medium; Practice sets 1–2 |
+| 4–6 | Revise IP Connectivity; Subnetting Easy-medium; Scenario Lab worked examples; Practice sets 1–2 |
 | 7–9 | Services + Security; CLI lab; Practice sets 3–5; Mock Interview (topic mode) |
-| 10–12 | Automation; Subnetting Medium; Practice sets 6–7; interview from a real JD |
+| 10–12 | Automation; Subnetting Medium; Scenario Lab scenarios (aim ≥ 85 %); Practice sets 6–7; interview from a real JD |
 | 13–14 | Real Exam ×2 → review every wrong answer; Mock Interview "weak topics" |

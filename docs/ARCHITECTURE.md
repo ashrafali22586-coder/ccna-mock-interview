@@ -6,6 +6,7 @@
 │  (all logic) │                 │  /  index.html      │
 │              │                 │  /subnetting.html   │
 │ localStorage │                 │  /ccna-exam.html    │
+│              │                 │  /scenarios.html    │
 └──────┬───────┘                 └────────────────────┘
        │ optional: Web Speech API (mic / speech)
 ```
@@ -26,6 +27,9 @@ Interview planning: `PROFILES` (IT services, networking vendor, security vendor,
 ### subnetting.html — Subnetting Lab
 Learn tab is interactive explanations. Practice tab: `G` has 17 generator objects grouped by level; each builds a random question, the expected answers and a worked solution from the shared `sub()` calculator.
 
+### scenarios.html — Scenario Lab
+Two tabs. **Worked examples**: `EX` holds 9 generators; each card shows the idea, formula, a deterministic solved demo (`seeded()`), and an endless random "your turn" (`rnd`). Progress per type is kept in `labEx`. **Scenarios**: `buildQueue()` interleaves the 13 `SCEN` cases with 6 `ACTS` break activities (after every second scenario); one small state machine (`Q`) renders any ask kind (`mcq`, `fixed`, `tf`, `type`, `line`), gives instant feedback, and collects mistakes for the final review. The data and generators are DOM-free and wrapped in `/*DATA-START*/ … /*DATA-END*/` markers so Node tests can load them without a browser.
+
 ### ccna-exam.html — Exam Prep
 `QB` (175 questions) is tagged by domain. `buildSet(i)` selects a fixed domain mix for each of the 7 sets (no question repeats across sets). `buildExam()` samples 100 questions using the official domain weights. A single runner (`startRun`) serves sets, domain drills and the real exam; the config decides timer, instant feedback and palette.
 
@@ -38,7 +42,8 @@ Learn tab is interactive explanations. Practice tab: `G` has 17 generator object
 | Layer | Folder | How |
 |---|---|---|
 | Logic & data | `tests/data.test.js` | Extracts each page's inline script and runs it in Node (`new Function`) |
-| Frontend UI | `tests/ui/` | Injects a harness into a temp copy of each page, drives real headless Chrome, reads results via `--dump-dom` |
+| Frontend UI | `tests/ui/` (4 suites) | Injects a harness into a temp copy of each page, drives real headless Chrome, reads results via `--dump-dom` |
+| Scenario Lab logic | `tests/lab.test.js` | Loads the marked data section in Node; re-computes every generator answer independently |
 | Deployment | `tests/deploy.test.js` | `fetch` against the live URL, byte-compares with local files |
 | Report | `tests/make-report.js` | Builds `docs/TEST_REPORT.md` from `tests/results/*.json` |
 

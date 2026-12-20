@@ -3,6 +3,7 @@ const { spawnSync } = require('child_process'); const path = require('path');
 const run = (f, args = []) => spawnSync('node', [path.join(__dirname, f), ...args], { stdio: 'inherit' }).status;
 let bad = 0;
 bad += run('data.test.js') ? 1 : 0;
+bad += run('lab.test.js') ? 1 : 0;
 bad += run('ui/run.js') ? 1 : 0;
 if (!process.env.SKIP_DEPLOY) bad += run('deploy.test.js') ? 1 : 0;
 run('make-report.js');

@@ -9,7 +9,8 @@ const version = spawnSync(CHROME, ['--version']).stdout.toString().trim();
 const SUITES = [
   { name: 'ui-index', page: 'index.html', file: 'index.ui.js' },
   { name: 'ui-subnetting', page: 'subnetting.html', file: 'subnetting.ui.js' },
-  { name: 'ui-exam', page: 'ccna-exam.html', file: 'exam.ui.js' }
+  { name: 'ui-exam', page: 'ccna-exam.html', file: 'exam.ui.js' },
+  { name: 'ui-scenarios', page: 'scenarios.html', file: 'scenarios.ui.js' }
 ];
 const EARLY = `<script>window.__ERR=[];addEventListener('error',function(e){__ERR.push(String(e.message))});addEventListener('unhandledrejection',function(e){__ERR.push(String(e.reason))});</script>`;
 const harness = suite => `<script>

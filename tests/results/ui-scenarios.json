@@ -1,0 +1,107 @@
+{
+  "suite": "ui-scenarios",
+  "chrome": "Google Chrome 159.0.8154.108",
+  "seconds": 1,
+  "results": [
+    {
+      "name": "page loads: examples tab first, scenarios hidden, nav links to the other 3 pages",
+      "ok": true
+    },
+    {
+      "name": "9 worked-example cards; first one is open; each has formula, solved example and a your-turn sum",
+      "ok": true
+    },
+    {
+      "name": "level filter shows only matching cards and \"All\" restores 9",
+      "ok": true
+    },
+    {
+      "name": "every example type: correct answers are accepted (30 sums each) and counted as solved",
+      "ok": true
+    },
+    {
+      "name": "wrong answers are rejected and show the correct answer",
+      "ok": true
+    },
+    {
+      "name": "answer formats: \"27\" = \"/27\", spaces ignored, decimals within 0.05, case-insensitive yes/no",
+      "ok": true
+    },
+    {
+      "name": "empty check shows a prompt and is not counted",
+      "ok": true
+    },
+    {
+      "name": "Show solution reveals steps and counts as an attempt; Enter key checks",
+      "ok": true
+    },
+    {
+      "name": "tabs: Practical scenarios shows intro and Start button",
+      "ok": true
+    },
+    {
+      "name": "start with breaks: queue has 13 scenarios + 6 activity breaks, break after every 2nd scenario",
+      "ok": true
+    },
+    {
+      "name": "scenario screen: story, dark terminal output, 4 shuffled options, question 1/2",
+      "ok": true
+    },
+    {
+      "name": "wrong choice: red on picked, green on right answer, explanation, options locked",
+      "ok": true
+    },
+    {
+      "name": "clicking again after answering does nothing (no double count)",
+      "ok": true
+    },
+    {
+      "name": "correct choice then Next moves to question 2, then to scenario 2",
+      "ok": true
+    },
+    {
+      "name": "after scenario 2 an activity break appears (Odd one out)",
+      "ok": true
+    },
+    {
+      "name": "finish the whole run: first 4 asks done by hand; then all correct → 26/26 and activities all correct",
+      "ok": true
+    },
+    {
+      "name": "result: scenario score is out of 26 (one early miss) with activity score and review of the miss",
+      "ok": true
+    },
+    {
+      "name": "best score saved (96%) and shown in header pill; history recorded",
+      "ok": true
+    },
+    {
+      "name": "Try again restarts from scenario 1 with fresh option order",
+      "ok": true
+    },
+    {
+      "name": "all-wrong run: 0/26, every ask appears in the review list, best score stays 96%",
+      "ok": true
+    },
+    {
+      "name": "without breaks: queue is only the 13 scenarios (26 questions)",
+      "ok": true
+    },
+    {
+      "name": "\"type\" activity: empty submit ignored, wrong then right input handled; Enter key works",
+      "ok": true
+    },
+    {
+      "name": "\"line\" activity: clicking the wrong line shows the bug line in green",
+      "ok": true
+    },
+    {
+      "name": "\"fixed\" (OSI layer) and \"tf\" activities score correctly in both directions",
+      "ok": true
+    },
+    {
+      "name": "no uncaught JavaScript errors during the run",
+      "ok": true
+    }
+  ]
+}

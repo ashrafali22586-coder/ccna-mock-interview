@@ -1,6 +1,6 @@
 # NetPrep — CCNA Fresher Practice Suite
 
-Three free, static web pages for preparing for CCNA-fresher interviews and the CCNA 200-301 exam. No install, no login, no server — open the HTML or visit the live site.
+Four free, static web pages for preparing for CCNA-fresher interviews and the CCNA 200-301 exam. No install, no login, no server — open the HTML or visit the live site.
 
 **Live site:** https://ccna-mock-interview.onrender.com
 
@@ -8,6 +8,7 @@ Three free, static web pages for preparing for CCNA-fresher interviews and the C
 |---|---|
 | [`index.html`](index.html) — **Mock Interview** | 25-question interview run by "Priya", an animated interviewer. Pick topics yourself, or paste a job description + company and get an auto-planned mix. Type or speak your answer; get a score out of 10, what you got right, what you missed, common mistakes and a model answer. Final score out of 250 with a topic breakdown and a "practice weak topics" button. |
 | [`subnetting.html`](subnetting.html) — **Subnetting Lab** | Learn tab (binary toggler, powers of 2, CIDR slider, cheat table, worked example) and a Practice tab with 17 random sum generators, basic → medium, with hints and step-by-step solutions. |
+| [`scenarios.html`](scenarios.html) — **Scenario Lab** | **Worked examples** of 9 common network sums (hosts, prefix, same-subnet, wildcard, summarisation, transfer time, OSPF cost, subnet splitting, IPv6 shortening): idea → formula → solved example → endless random "your turn" sums. Plus **13 practical troubleshooting scenarios** (DHCP/APIPA, missing default route, trunk VLANs, BPDU guard, duplex mismatch, SSH, OSPF, ACL, NAT, Wi-Fi channels, STP root, subnets, rogue DHCP) with real console output, and **6 activity breaks** between them (odd-one-out, myth buster, port quick-fire, OSI layer, spot the config bug, what-happens-next). |
 | [`ccna-exam.html`](ccna-exam.html) — **CCNA Exam Prep** | Revise cheat-sheets per exam domain, activities (flashcards, match-pairs, ordering, CLI lab), **7 practice sets × 25 questions** and a **Real Exam** mode (100 questions, 120 min, flag/review, scaled 300–1000 score, pass ≥ 825). 175 questions in total. |
 
 ## Run locally
@@ -27,7 +28,7 @@ npm test                  # logic + headless-Chrome UI + live-site checks, then 
 SKIP_DEPLOY=1 npm test    # skip the live-site HTTP checks
 ```
 
-Requires Node ≥ 18 and Google Chrome (set `CHROME=/path/to/chrome` if it is not at the macOS default). See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+Includes 200+ checks across logic, UI and the live site. Requires Node ≥ 18 and Google Chrome (set `CHROME=/path/to/chrome` if it is not at the macOS default). See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ## Documentation
 

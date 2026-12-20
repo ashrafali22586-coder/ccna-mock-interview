@@ -6,7 +6,7 @@ const { suite } = require('./lib/tf');
 const BASE = (process.argv[2] || 'https://ccna-mock-interview.onrender.com').replace(/\/$/, '');
 const ROOT = path.resolve(__dirname, '..');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
-const PAGES = [['/', 'index.html', 'NetPrep'], ['/index.html', 'index.html', 'NetPrep'], ['/subnetting.html', 'subnetting.html', 'Subnetting'], ['/ccna-exam.html', 'ccna-exam.html', 'CCNA']];
+const PAGES = [['/', 'index.html', 'NetPrep'], ['/index.html', 'index.html', 'NetPrep'], ['/subnetting.html', 'subnetting.html', 'Subnetting'], ['/ccna-exam.html', 'ccna-exam.html', 'CCNA'], ['/scenarios.html', 'scenarios.html', 'Scenario Lab']];
 (async () => {
   const { t, finish } = suite('deployed-site');
   const get = async (p, o) => { const t0 = Date.now(); const r = await fetch(BASE + p, o); const body = Buffer.from(await r.arrayBuffer()); return { r, body, ms: Date.now() - t0 }; };

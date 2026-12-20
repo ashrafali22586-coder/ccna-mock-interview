@@ -1,0 +1,53 @@
+{
+  "suite": "lab-logic",
+  "results": [
+    {
+      "name": "9 worked-example types, 13 scenarios, 6 activity breaks",
+      "ok": true
+    },
+    {
+      "name": "every example has idea, formula, level, title and a demo that renders",
+      "ok": true
+    },
+    {
+      "name": "demo (seeded) output is deterministic",
+      "ok": true
+    },
+    {
+      "name": "30,000 random sums across all generators: no exceptions, no NaN/undefined in text",
+      "ok": true
+    },
+    {
+      "name": "independent check: hosts / need / xfer / ospf / wild / subs / summ / v6 / same answers",
+      "ok": true
+    },
+    {
+      "name": "every example answer is accepted by the same normaliser the page uses (e.g. \"/27\" == \"27\")",
+      "ok": true
+    },
+    {
+      "name": "scenarios: 2 steps each, 4 distinct options, non-empty why/story/terminal output",
+      "ok": true
+    },
+    {
+      "name": "scenario titles are unique and the correct (first) option is never an exact duplicate of another",
+      "ok": true
+    },
+    {
+      "name": "activities: every item valid for its kind (answer index in range, options distinct)",
+      "ok": true
+    },
+    {
+      "name": "fact checks on well-known ports and subnet facts used in the activities",
+      "ok": true
+    },
+    {
+      "name": "subnetting scenario facts: /26 blocks of 64 (100 -> .64 net, 130 -> .128 net)",
+      "ok": true
+    },
+    {
+      "name": "index, subnetting and ccna-exam all link to scenarios.html; scenarios.html links back to all three",
+      "ok": true
+    }
+  ]
+}

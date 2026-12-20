@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetPrep – Scenario Lab (worked examples, practical scenarios, activities)</title>
+<meta name="claude:search" content="Scenario Lab for CCNA beginners: worked examples of common network sums (hosts, subnets, wildcard, summarisation, OSPF cost, IPv6) plus practical troubleshooting scenarios with quick activity breaks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#17203d;--muted:#6b7390;--line:#e6dfcf;--indigo:#3b2fcf;--indigo-d:#2a20a6;--indigo-l:#ecebff;--coral:#ff6a4d;--good:#12a37f;--good-l:#dcf6ee;--warn:#e8a200;--warn-l:#fff3d1;--bad:#e5484d;--bad-l:#ffe5e5;--shadow:0 1px 0 #fff inset,0 10px 30px -12px rgba(23,32,61,.25);--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;background-image:radial-gradient(circle at 12% 8%,#ffe9d6 0,transparent 32%),radial-gradient(circle at 92% 2%,#e3e1ff 0,transparent 34%)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:980px;margin:0 auto;padding:18px 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 14px}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:1.3rem;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand i{font-style:normal;background:var(--indigo);color:#fff;border-radius:10px;padding:2px 9px;font-size:1rem}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;font-size:.85rem;color:var(--muted);text-decoration:none}
+a.pill:hover{background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--indigo);color:#fff;font-weight:700;border-radius:13px;padding:11px 20px;box-shadow:0 8px 18px -8px var(--indigo);transition:.15s}
+.btn:hover{background:var(--indigo-d);transform:translateY(-1px)}
+.btn.coral{background:var(--coral);box-shadow:0 8px 18px -8px var(--coral)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:#fff;transform:none}
+.btn.sm{padding:7px 13px;font-size:.88rem;border-radius:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.08;font-weight:800;margin:6px 0 8px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{color:#3b4366;max-width:640px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;background:#efe9da;padding:5px;border-radius:14px;width:fit-content;margin:6px 0 18px;flex-wrap:wrap}
+.tab{background:transparent;padding:9px 16px;border-radius:10px;font-weight:700;color:var(--muted)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+.step{display:flex;gap:12px;margin:10px 0}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.lead{font-size:.95rem;color:#3b4366}
+.box{border-radius:14px;padding:12px 15px;margin:12px 0;border:1px solid}
+.box.tip{background:var(--warn-l);border-color:#f3dc92}
+.box.good{background:var(--good-l);border-color:#a8e5d0}
+.box.bad{background:var(--bad-l);border-color:#f7bcbc}
+.box.info{background:var(--indigo-l);border-color:#d3d0ff}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.mono{font-size:.88rem}
+.scroll{overflow-x:auto}
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.bitc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bitc span{font-size:.75rem;color:var(--muted);font-weight:700}
+.bit{width:46px;height:52px;border-radius:12px;background:#fff;border:2px solid var(--line);font-family:"JetBrains Mono";font-weight:700;font-size:1.3rem}
+.bit.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.big{font-family:"JetBrains Mono";font-weight:700;font-size:1.5rem}
+input[type=text],input[type=number],select{font:inherit;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:9px 12px;width:100%}
+input:focus,select:focus{outline:3px solid var(--indigo-l);border-color:var(--indigo)}
+input[type=range]{width:100%;accent-color:var(--indigo)}
+.mb{font-family:"JetBrains Mono";font-weight:700;font-size:1rem;word-break:break-all}
+.mb .n{color:var(--indigo)}.mb .h{color:var(--coral)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.kv b{font-family:"JetBrains Mono";font-size:1.05rem}
+.lvl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lvl button{padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:700;color:var(--muted)}
+.lvl button.on{background:var(--indigo-l);border-color:var(--indigo);color:var(--indigo-d)}
+.qtitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.qprompt{font-size:1.15rem;margin:8px 0 14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.fields label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.fb{font-size:.86rem;margin-top:4px}
+.fb.ok{color:#066a50;font-weight:700}.fb.no{color:#9c1f24;font-weight:700}
+input.ok,select.ok{border-color:var(--good);background:var(--good-l)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-l)}
+.sol ol{margin:6px 0 0;padding-left:20px}.sol li{margin:5px 0}
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.score div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.score b{font-family:Fraunces;font-size:1.3rem;display:block;line-height:1.1}
+.score small{color:var(--muted);font-size:.75rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.bit{width:38px;height:46px}}
+details.exc{padding:0}details.exc summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 20px}
+details.exc summary::-webkit-details-marker{display:none}details.exc[open] summary{border-bottom:1px solid var(--line)}
+.exc .ico{font-size:1.5rem}.exbody{padding:6px 22px 20px}
+.segs{display:flex;gap:4px;margin:10px 0 14px}.segs i{flex:1;height:7px;border-radius:5px;background:#e8e2d3}.segs i.done{background:var(--good)}.segs i.cur{background:var(--indigo)}.segs i.act{outline:2px solid #ffd27a;outline-offset:-2px}
+pre.term{background:#14182b;color:#d6e2ff;border-radius:12px;padding:14px 16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.84rem;line-height:1.5;overflow-x:auto;white-space:pre;margin:10px 0 14px}
+.opts{display:grid;gap:9px}.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-weight:500;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--indigo);background:var(--indigo-l)}.opt .k{flex:none;width:26px;height:26px;border-radius:8px;background:var(--indigo-l);color:var(--indigo-d);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.opt.good{background:var(--good-l);border-color:var(--good)}.opt.bad{background:var(--bad-l);border-color:#e46b6b}.opt:disabled{cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip.opt{width:auto;padding:9px 15px}
+.codebox{background:#14182b;border-radius:12px;padding:8px;display:grid;gap:3px}.cl{display:block;text-align:left;background:transparent;color:#d6e2ff;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88rem;padding:6px 10px;border-radius:8px;white-space:pre;border:1px solid transparent}
+.cl:hover:not(:disabled){background:#252c4d}.cl.good{background:#0f5a45;color:#fff}.cl.bad{background:#7a1f28;color:#fff}.cl:disabled{cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rev{font-size:.92rem}.yt{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><i>Net</i>Prep</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="pill" href="index.html">🎤 Mock interview</a><a class="pill" href="subnetting.html">🔢 Subnetting Lab</a><a class="pill" href="ccna-exam.html">🎓 CCNA Exam Prep</a>
+      <span class="pill" id="bestPill">Best scenario score: –</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Scenario <em>Lab</em></h1>
+    <p>Real-job style practice. <b>Worked examples</b> la oru sum epdi solve panradhu nu step-by-step paarkalam, apram neeye try pannalam. <b>Practical scenarios</b> la real network problems-ah troubleshoot pannalam — naduvula chinna <b>activity breaks</b> um irukku.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="ex">📘 Worked examples &amp; sums</button>
+    <button class="tab" data-tab="sc">🛠 Practical scenarios</button>
+  </div>
+
+  <!-- ===== WORKED EXAMPLES ===== -->
+  <section id="ex">
+    <div class="box info">Each card = <b>idea → formula → solved example → your turn</b>. Your-turn sums are random and endless. Answers can be typed like <code>/27</code> or <code>27</code>.</div>
+    <div class="lvl" id="exFilter"></div>
+    <div id="exList"></div>
+  </section>
+
+  <!-- ===== SCENARIOS ===== -->
+  <section id="sc" class="hidden">
+    <div id="scHome" class="card">
+      <h2>Practical scenarios</h2>
+      <p class="lead" id="scIntro"></p>
+      <label style="display:flex;gap:8px;align-items:center;margin:12px 0;font-weight:600"><input type="checkbox" id="optBreaks" checked style="width:auto"> Include activity breaks between scenarios (odd-one-out, myth buster, ports, layers, config bugs, predictions)</label>
+      <div class="actions"><button class="btn" id="scStart">Start the scenarios</button></div>
+      <div id="scHist" class="muted" style="margin-top:12px"></div>
+    </div>
+
+    <div id="scRun" class="card hidden">
+      <div class="qtitle"><span class="pill" id="scProg"></span><span class="pill" id="scKind"></span></div>
+      <div class="segs" id="scSegs"></div>
+      <div id="scBody"></div>
+    </div>
+
+    <div id="scRes" class="card hidden"></div>
+  </section>
+</div>
+
+<script>
+/*DATA-START*/
+// ---------- seeded / random helpers (DOM-free) ----------
+const rnd = n => Math.floor(Math.random() * n);
+const seeded = seed => { let s = seed >>> 0; return n => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s >>> 8) % n; }; };
+const pw = Math.pow;
+const maskN = c => c === 0 ? 0 : (0xFFFFFFFF << (32 - c)) >>> 0;
+const n2ip = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+const log2up = n => { let b = 0; while (pw(2, b) < n) b++; return b; };
+const hex = g => g.toString(16);
+
+// ---------- WORKED-EXAMPLE GENERATORS: mk(r) -> {q, fields:[{label,ans,num?}], steps:[], raw} ----------
+const EX = {
+  hosts: { icon: '🖥️', title: 'Usable hosts in a subnet', level: 'Basic',
+    idea: 'Hosts live in the host bits (the 0s of the mask). Every subnet loses 2 addresses: the network address and the broadcast address.',
+    formula: 'usable hosts = 2^(32 − prefix) − 2',
+    mk(r) { const c = 22 + r(9), h = 32 - c, tot = pw(2, h);
+      return { raw: { c }, q: `How many usable host addresses are in a /${c} network?`, fields: [{ label: 'Usable hosts', ans: String(tot - 2), num: 1 }],
+        steps: [`Host bits = 32 − ${c} = ${h}`, `Total addresses = 2^${h} = ${tot}`, `Usable = ${tot} − 2 = <b>${tot - 2}</b> (minus network and broadcast)`] }; } },
+  need: { icon: '📏', title: 'Which prefix fits N hosts?', level: 'Basic',
+    idea: 'Work backwards: find the smallest number of host bits h so that 2^h − 2 is at least the hosts you need. Prefix = 32 − h.',
+    formula: '2^h − 2 ≥ hosts needed → prefix = 32 − h',
+    mk(r) { const H = [6, 10, 14, 20, 30, 50, 62, 100, 126, 200, 254, 500, 1000][r(13)]; let h = 1; while (pw(2, h) - 2 < H) h++;
+      return { raw: { H }, q: `A department needs ${H} hosts. What is the longest (most efficient) prefix length that fits? (e.g. /27)`, fields: [{ label: 'Prefix length', ans: String(32 - h) }],
+        steps: [`Try powers of 2: 2^${h - 1} − 2 = ${pw(2, h - 1) - 2} is too small (< ${H})`, `2^${h} − 2 = ${pw(2, h) - 2} ≥ ${H} ✔ so host bits = ${h}`, `Prefix = 32 − ${h} = <b>/${32 - h}</b>`] }; } },
+  same: { icon: '🔗', title: 'Same subnet or not?', level: 'Basic',
+    idea: 'Two hosts talk directly only if they are in the same block. Find the block size, then the network address of each host and compare.',
+    formula: 'block size = 256 − mask octet; network = host − (host mod block)',
+    mk(r) { const c = [26, 27, 28][r(3)], blk = 256 >> (c - 24), mo = 256 - blk; let a = 1 + r(254), b, same = r(2) === 1;
+      const na = a - a % blk; const rangeOk = x => x >= 1 && x <= 254;
+      if (same) { do { b = na + r(blk); } while (b === a || !rangeOk(b)); } else { do { b = 1 + r(254); } while (b - b % blk === na || !rangeOk(b)); }
+      const nb = b - b % blk;
+      return { raw: { c, a, b }, q: `Host A = 192.168.10.${a}, Host B = 192.168.10.${b}, both with mask 255.255.255.${mo} (/${c}). Are they in the same subnet? (yes / no)`, fields: [{ label: 'yes or no', ans: nb === na ? 'yes' : 'no' }],
+        steps: [`Block size = 256 − ${mo} = ${blk}`, `A: ${a} − (${a} mod ${blk}) → network 192.168.10.${na}`, `B: ${b} − (${b} mod ${blk}) → network 192.168.10.${nb}`, nb === na ? `Same network → <b>yes</b>` : `Different networks → <b>no</b> (they need a router)`] }; } },
+  wild: { icon: '🃏', title: 'Wildcard mask for ACL / OSPF', level: 'Easy-Medium',
+    idea: 'ACLs and OSPF network statements use the inverse of the subnet mask: 0 = must match, 255 = don\'t care.',
+    formula: 'wildcard = 255.255.255.255 − subnet mask (octet by octet)',
+    mk(r) { const c = [16, 20, 22, 24, 25, 26, 27, 28, 29, 30][r(10)], m = maskN(c), w = (~m) >>> 0;
+      const mo = n2ip(m).split('.'), wo = n2ip(w).split('.');
+      return { raw: { c }, q: `What is the wildcard mask for the subnet mask ${n2ip(m)} (/${c})?`, fields: [{ label: 'Wildcard mask', ans: n2ip(w) }],
+        steps: mo.map((o, i) => `Octet ${i + 1}: 255 − ${o} = ${wo[i]}`).concat([`Wildcard = <b>${n2ip(w)}</b>`]) }; } },
+  summ: { icon: '🧩', title: 'Route summarisation', level: 'Medium',
+    idea: 'Contiguous networks can be advertised as one summary route. Group a power-of-2 count of networks that starts on a matching boundary, and give back that many bits.',
+    formula: '2^k networks → prefix shortens by k (from /24 → /(24 − k))',
+    mk(r) { const n = [2, 4, 8][r(3)], k = Math.log2(n), s = n * r(256 / n), pre = 24 - k, list = [];
+      for (let i = 0; i < n; i++) list.push(`172.16.${s + i}.0/24`);
+      return { raw: { n, s }, q: `Summarise these networks into ONE route (write as network/prefix): ${list.join(', ')}`, fields: [{ label: 'Summary route', ans: `172.16.${s}.0/${pre}` }],
+        steps: [`${n} networks = 2^${k}, so the summary is ${k} bit(s) shorter than /24 → /${pre}`, `Third octets run ${s} to ${s + n - 1}; the first one (${s}) is a multiple of ${n}, so the block is aligned`, `Summary = <b>172.16.${s}.0/${pre}</b>`] }; } },
+  xfer: { icon: '⏱️', title: 'Bandwidth & transfer time', level: 'Basic',
+    idea: 'Link speeds are in bits per second, file sizes in bytes. Convert first (1 byte = 8 bits), then divide.',
+    formula: 'time (s) = file size (MB) × 8 ÷ link speed (Mbps)',
+    mk(r) { const Y = [10, 20, 50, 100][r(4)], X = [25, 50, 100, 125, 250][r(5)], t = X * 8 / Y;
+      return { raw: { X, Y }, q: `How many seconds does it take to copy a ${X} MB file over a ${Y} Mbps link? (ignore overhead)`, fields: [{ label: 'Seconds', ans: String(t), num: 1 }],
+        steps: [`${X} MB × 8 = ${X * 8} Mb (megabits)`, `Time = ${X * 8} Mb ÷ ${Y} Mbps = <b>${t} s</b>`] }; } },
+  ospf: { icon: '🧭', title: 'OSPF cost', level: 'Easy-Medium',
+    idea: 'OSPF picks the lowest total cost. Cost of one link = reference bandwidth ÷ interface bandwidth, with a minimum of 1 (the default reference is 100 Mbps).',
+    formula: 'cost = max(1, reference bandwidth ÷ link bandwidth)',
+    mk(r) { const ref = [100, 1000][r(2)], bw = [10, 100, 1000][r(3)], c = Math.max(1, Math.floor(ref / bw));
+      return { raw: { ref, bw }, q: `Reference bandwidth is ${ref} Mbps. What is the OSPF cost of a ${bw} Mbps link?`, fields: [{ label: 'OSPF cost', ans: String(c), num: 1 }],
+        steps: [`${ref} ÷ ${bw} = ${ref / bw}`, ref / bw < 1 ? `Less than 1 → cost is rounded up to the minimum <b>1</b>` : `Cost = <b>${c}</b>`] }; } },
+  subs: { icon: '✂️', title: 'Split a /24 into N subnets', level: 'Medium',
+    idea: 'Borrow b host bits to make 2^b subnets. Each borrowed bit lengthens the prefix by one and halves the hosts.',
+    formula: '2^b ≥ subnets needed → new prefix = 24 + b; hosts = 2^(8 − b) − 2',
+    mk(r) { const N = 4 + r(27), b = log2up(N), p = 24 + b, h = pw(2, 8 - b) - 2;
+      return { raw: { N }, q: `Split 192.168.5.0/24 into at least ${N} equal subnets. Give the new prefix length and the usable hosts in each subnet.`, fields: [{ label: 'New prefix length', ans: String(p) }, { label: 'Usable hosts per subnet', ans: String(h), num: 1 }],
+        steps: [`Need 2^b ≥ ${N} → b = ${b} (2^${b} = ${pw(2, b)} subnets)`, `New prefix = 24 + ${b} = <b>/${p}</b>`, `Host bits left = 8 − ${b} = ${8 - b} → 2^${8 - b} − 2 = <b>${h}</b> hosts`] }; } },
+  v6: { icon: '6️⃣', title: 'Shorten an IPv6 address', level: 'Easy-Medium',
+    idea: 'Two rules: (1) drop leading zeros in every group, (2) replace ONE run of all-zero groups with :: (use it once; pick the longest run). Write in lowercase.',
+    formula: '0db8 → db8 · 0000:0000:0000 → ::',
+    mk(r) { const pool = [0x2001, 0xdb8, 0xa, 0x1, 0x10, 0xff00, 0x20, 0x5, 0xbeef, 0xcafe, 0x42, 0x100], g = []; const s = 1 + r(3), L = 2 + r(3);
+      for (let i = 0; i < 8; i++) g.push(i >= s && i < s + L ? 0 : pool[r(pool.length)]);
+      const full = g.map(x => x.toString(16).padStart(4, '0')).join(':'), left = g.slice(0, s).map(hex).join(':'), right = g.slice(s + L).map(hex).join(':');
+      return { raw: { g, s, L }, q: `Write the shortest valid form of ${full}`, fields: [{ label: 'Shortened address', ans: `${left}::${right}` }],
+        steps: [`Remove leading zeros in each group → ${g.map(hex).join(':')}`, `The ${L} all-zero groups in a row become ::`, `Result = <b>${left}::${right}</b>`] }; } }
+};
+
+// ---------- PRACTICAL SCENARIOS (first option = correct; shuffled at runtime) ----------
+const SCEN = [
+ { title: 'New laptop shows 169.254.x.x', tag: 'DHCP', story: 'Asha plugs a new laptop into the office network. It should get its address automatically, but she cannot open any website.',
+   term: 'C:\\> ipconfig\n   IPv4 Address. . . . : 169.254.23.9\n   Subnet Mask . . . . : 255.255.0.0\n   Default Gateway . . :',
+   steps: [
+    { q: 'What does this address tell you?', opts: ['The laptop got no reply to its DHCP requests and gave itself an APIPA address', 'The DHCP server leased it a valid address from a special pool', 'An admin typed a static IP on the laptop', 'DHCP worked but the default gateway is down'], why: '169.254.0.0/16 is APIPA. Windows self-assigns it only when no DHCP server answers. It is a symptom of a DHCP reachability problem.' },
+    { q: 'The DHCP server sits in a different subnet behind the router. Which command on the router interface facing the laptop lets the DHCP broadcast reach it?', opts: ['ip helper-address <DHCP server IP>', 'ip dhcp pool LAN', 'ip default-gateway <DHCP server IP>', 'no ip dhcp snooping'], why: 'Routers do not forward broadcasts. ip helper-address turns the DHCPDISCOVER broadcast into a unicast sent to the server.' }] },
+ { title: 'Gateway pings, internet does not', tag: 'Routing', story: 'A user can ping the gateway but nothing on the internet. Every VLAN behind R1 has the same problem. The ISP router is 203.0.113.2.',
+   term: 'PC> ping 192.168.10.1   → Reply from 192.168.10.1\nPC> ping 8.8.8.8        → Request timed out\n\nR1# show ip route\nGateway of last resort is not set\nC  192.168.10.0/24 is directly connected, Gi0/0\nC  203.0.113.0/30  is directly connected, Gi0/1',
+   steps: [
+    { q: 'What is the most likely cause?', opts: ['R1 has no default route, so it does not know where to send internet traffic', 'The PC subnet mask is wrong', 'The PC is in the wrong VLAN', 'The DNS server is down'], why: 'The PC reaches its gateway, so Layer 1-3 on the LAN is fine, and the test used an IP (not a name), so DNS is not involved. "Gateway of last resort is not set" is the clue.' },
+    { q: 'Which command fixes it?', opts: ['ip route 0.0.0.0 0.0.0.0 203.0.113.2', 'ip route 203.0.113.2 255.255.255.252 0.0.0.0', 'ip default-gateway 203.0.113.2', 'network 0.0.0.0 area 0'], why: 'A default route is 0.0.0.0/0 pointing at the next hop. ip default-gateway is for a Layer 2 switch, not a router that routes.' }] },
+ { title: 'VLAN 20 works on one switch only', tag: 'VLAN / Trunk', story: 'PC-A and PC-B are both in VLAN 20 but on different switches joined by a trunk. They cannot ping each other, while VLAN 10 hosts across the same trunk work.',
+   term: 'SW1# show interfaces trunk\nPort  Mode  Encapsulation  Status    Native vlan\nGi0/1 on    802.1q         trunking  1\n\nPort  Vlans allowed on trunk\nGi0/1 1,10',
+   steps: [
+    { q: 'Why does VLAN 20 fail?', opts: ['VLAN 20 is not in the trunk\'s allowed VLAN list', 'The trunk is down', 'The native VLAN does not match', 'The PCs need a default gateway to talk inside the same VLAN'], why: 'The trunk is up and VLAN 10 crosses it, but only VLANs 1 and 10 are allowed, so VLAN 20 frames are dropped.' },
+    { q: 'Which command is the safest fix?', opts: ['switchport trunk allowed vlan add 20', 'switchport trunk allowed vlan 20', 'switchport access vlan 20 (on the trunk port)', 'vlan 20 (on the router)'], why: '"allowed vlan 20" REPLACES the list and would cut off VLANs 1 and 10. The keyword "add" appends VLAN 20.' }] },
+ { title: 'Port suddenly err-disabled', tag: 'STP / Switch security', story: 'Someone plugged a small desk switch into wall port Fa0/5, which is set up for one PC with PortFast. Minutes later the port died.',
+   term: '%SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Fa0/5 with BPDU Guard enabled. Disabling port.\n%PM-4-ERR_DISABLE: bpduguard error detected on Fa0/5, putting Fa0/5 in err-disable state\n\nSW1# show interfaces status\nFa0/5   err-disabled',
+   steps: [
+    { q: 'Why did the port shut itself down?', opts: ['BPDU Guard saw a BPDU (from the extra switch) on a PortFast edge port and err-disabled it', 'Port security saw too many MAC addresses', 'A duplex mismatch', 'The cable was too long'], why: 'Edge ports should only have end devices. A BPDU means a switch was attached, which could cause loops or a rogue root, so BPDU Guard shuts the port.' },
+    { q: 'What is the correct recovery?', opts: ['Remove the extra switch, then shutdown and no shutdown on Fa0/5', 'Disable spanning tree for the VLAN so BPDUs are ignored', 'Change the port to a trunk', 'Replace the cable'], why: 'Fix the cause first (remove the device), then bounce the port. Bouncing it without removing the switch would trip it again.' }] },
+ { title: 'Slow file copies, errors on the port', tag: 'Layer 1-2', story: 'Copies to one server crawl at 1-2 Mbps on a 100 Mbps link, although pings work. The server NIC was hard-coded by the vendor.',
+   term: 'SW1# show interfaces fa0/12\n  Half-duplex, 100Mb/s, media type is 10/100BaseTX\n  2418 late collision, 5230 CRC\n\nServer NIC: forced 100 Mb/s, FULL duplex',
+   steps: [
+    { q: 'What is the problem?', opts: ['Duplex mismatch: the switch port is half duplex while the server is full duplex', 'Wrong VLAN on the port', 'A spanning-tree loop', 'DNS misconfiguration'], why: 'Late collisions and CRC errors with good pings and poor throughput are the classic duplex-mismatch signature. A hard-coded side stops the auto side from negotiating, so it falls back to half duplex.' },
+    { q: 'Best fix?', opts: ['Make both ends match: both auto, or both hard-set to the same speed and duplex', 'Increase the MTU to 9000', 'Add a second default gateway', 'Enable PortFast on the port'], why: 'Speed and duplex must agree on both sides. Best practice is auto on both ends, or identical manual settings.' }] },
+ { title: 'Telnet works, SSH refused', tag: 'Device access', story: 'An engineer can telnet to R1 but SSH says "Connection refused". The security policy says telnet must go.',
+   term: 'R1# show running-config | section line vty\nline vty 0 4\n password cisco\n login\n transport input telnet\n\nR1# show ip ssh\nSSH Disabled - version 1.99',
+   steps: [
+    { q: 'Why is SSH refused?', opts: ['SSH is not enabled (no RSA keys) and the VTY lines only allow telnet', 'The enable secret is missing', 'An ACL blocks port 22 on Gi0/0', 'The login command must be removed'], why: '"SSH Disabled" means there is no key pair, and "transport input telnet" restricts the lines to telnet.' },
+    { q: 'Which set of steps enables SSH correctly?', opts: ['ip domain-name lab.local / crypto key generate rsa / username admin secret ... / line vty 0 4 → login local → transport input ssh', 'line vty 0 4 → transport input all (nothing else)', 'crypto key generate rsa (nothing else)', 'service ssh enable'], why: 'SSH needs a hostname and domain name, an RSA key pair, a local user, and the VTY lines set to login local with transport input ssh. "service ssh enable" is not an IOS command.' }] },
+ { title: 'OSPF neighbours never form', tag: 'OSPF', story: 'R1 and R2 share the link 10.0.12.0/30 but there is no OSPF adjacency. show ip ospf neighbor is empty on both.',
+   term: 'R1: router ospf 1\n     network 10.0.12.0 0.0.0.3 area 0\nR2: router ospf 10\n     network 10.0.12.0 0.0.0.3 area 1\n\nR2# debug ip ospf adj\nOSPF: Rcv pkt from 10.0.12.1, area 0.0.0.1, mismatched area 0.0.0.0 in the header',
+   steps: [
+    { q: 'What stops the adjacency?', opts: ['Area ID mismatch on the shared link (R1 area 0, R2 area 1)', 'The wildcard mask should be 255.255.255.252', 'The OSPF process IDs (1 and 10) must match', 'OSPF needs a static route first'], why: 'Neighbours must agree on area, hello/dead timers, subnet and authentication. Process IDs are only locally significant, and the wildcard 0.0.0.3 is correct for a /30.' },
+    { q: 'What is the fix?', opts: ['On R2 put the link in area 0: network 10.0.12.0 0.0.0.3 area 0', 'Change R2\'s process ID to 1', 'Use 255.255.255.252 in the network statement', 'Add ip route 10.0.12.0 255.255.255.252 on both routers'], why: 'Both ends of the same link must be in the same area, so R2 must advertise 10.0.12.0/30 into area 0.' }] },
+ { title: 'ACL blocks everything', tag: 'ACL', story: 'The admin wants to stop Telnet leaving the LAN, so an ACL is applied inbound on the LAN interface. Now nobody can browse the web.',
+   term: 'access-list 101 deny tcp any any eq 23\n!\ninterface Gi0/0\n ip access-group 101 in\n\nR1# show access-lists\nExtended IP access list 101\n    10 deny tcp any any eq telnet (24 matches)',
+   steps: [
+    { q: 'Why is all other traffic dropped?', opts: ['Every ACL ends with an invisible "deny any"; there is no permit line', 'The ACL should have been applied outbound', 'Telnet and HTTP share port 23', 'A deny entry must use a wildcard mask'], why: 'Anything not matched by an ACL entry hits the implicit deny at the end.' },
+    { q: 'What is the correct fix?', opts: ['Add access-list 101 permit ip any any AFTER the deny line', 'Add permit ip any any BEFORE the deny line', 'Change eq 23 to eq 80', 'Apply the ACL to the VTY lines with access-group'], why: 'ACLs are read top-down, first match wins. A final permit lets everything else through. Putting it first would also allow Telnet.' }] },
+ { title: 'NAT configured but nothing translates', tag: 'NAT', story: 'Inside users 192.168.1.0/24 cannot reach the internet. NAT is configured, but the translation table stays empty.',
+   term: 'access-list 1 permit 192.168.1.0 0.0.0.255\nip nat inside source list 1 interface Gi0/1 overload\n!\ninterface Gi0/0\n ip address 192.168.1.1 255.255.255.0\ninterface Gi0/1\n ip address dhcp\n\nR1# show ip nat translations\n(empty)',
+   steps: [
+    { q: 'What is missing?', opts: ['Neither interface is marked ip nat inside / ip nat outside', 'Overload only works with a static address', 'ACL 1 has the wrong wildcard mask', 'NAT requires OSPF'], why: 'The global NAT command is only half of it. Each interface must be labelled so the router knows which side is inside and which is outside.' },
+    { q: 'Which fix is correct?', opts: ['Gi0/0: ip nat inside   and   Gi0/1: ip nat outside', 'Gi0/0: ip nat outside   and   Gi0/1: ip nat inside', 'ip nat pool PUBLIC 8.8.8.8 8.8.8.9 netmask 255.255.255.0', 'ip route 0.0.0.0 0.0.0.0 Gi0/0'], why: 'The LAN-facing interface is inside, the ISP-facing interface is outside. Reversing them would translate in the wrong direction.' }] },
+ { title: 'Wi-Fi slow and unstable at lunchtime', tag: 'Wireless', story: 'In an open office three access points all use 2.4 GHz channel 6. Users complain of slow, dropping Wi-Fi, mostly at lunchtime.',
+   term: 'AP-1: 2.4 GHz channel 6\nAP-2: 2.4 GHz channel 6\nAP-3: 2.4 GHz channel 6\nSite survey: 9 neighbour SSIDs also on channel 6',
+   steps: [
+    { q: 'What is the root cause?', opts: ['Co-channel interference: devices on the same channel share the same airtime', 'The SSID name is too long', 'WPA3 is slowing the network', 'The APs are on different VLANs'], why: 'Wi-Fi is half duplex per channel. Everything on channel 6 competes for the same airtime, which hurts when many people are online.' },
+    { q: 'Which channels should neighbouring 2.4 GHz APs use?', opts: ['1, 6 and 11 (non-overlapping)', '1, 2 and 3', '3, 6 and 9', '6, 6 and 6 with more power'], why: 'In 2.4 GHz (20 MHz wide) only channels 1, 6 and 11 do not overlap. Use 5 GHz where possible for more clean channels.' }] },
+ { title: 'The old switch became the root bridge', tag: 'STP', story: 'After adding an old access switch, traffic between floors takes a strange path through it, because it has become the root bridge.',
+   term: 'SW-OLD# show spanning-tree vlan 1\n  This bridge is the root\n  Priority 32769 (32768 + sys-id-ext 1)  Address 0001.AAAA.0001\n\nSW-CORE# show spanning-tree vlan 1\n  Root ID  Priority 32769  Address 0001.AAAA.0001\n  Bridge ID Priority 32769  Address 00D0.BBBB.0001',
+   steps: [
+    { q: 'Why did the old switch win?', opts: ['Priorities are equal (default 32768), so the lowest MAC address wins and the old switch has the lowest', 'The highest MAC address wins', 'The switch with the most ports wins', 'The switch with the lowest IP address wins'], why: 'Root election: lowest priority first, then lowest MAC address as the tie-breaker. 0001.AAAA is lower than 00D0.BBBB.' },
+    { q: 'How do you make the core switch the root?', opts: ['On the core: spanning-tree vlan 1 root primary (or priority 4096)', 'Disable STP on the old switch', 'Set the core priority to 61440', 'Shut the uplinks on the core'], why: 'Lower priority wins. 61440 is a higher number, so it would make the core less likely to be root. Always set the intended root deliberately.' }] },
+ { title: 'Two PCs, one switch, no ping', tag: 'Subnetting', story: 'Two PCs plugged into the same switch cannot ping each other. No router is involved.',
+   term: 'PC-A  192.168.1.100  255.255.255.192\nPC-B  192.168.1.130  255.255.255.192',
+   steps: [
+    { q: 'Which statement is true?', opts: ['They are in different subnets (A in 192.168.1.64/26, B in 192.168.1.128/26), so A needs a router to reach B', 'They are in the same subnet but the switch blocks it', '130 is a broadcast address', '255.255.255.192 is not a valid mask'], why: '/26 gives blocks of 64: 0-63, 64-127, 128-191, 192-255. 100 is in the 64 block and 130 is in the 128 block.' },
+    { q: 'What is PC-B\'s network address?', opts: ['192.168.1.128', '192.168.1.64', '192.168.1.130', '192.168.1.192'], why: '130 − (130 mod 64) = 128, so the network address is 192.168.1.128/26.' }] },
+ { title: 'Users get an address, but only from the wrong range', tag: 'DHCP / Security', story: 'After a new Wi-Fi router was plugged into a wall socket by mistake, several PCs got addresses like 192.168.0.x and lost access to company servers.',
+   term: 'C:\\> ipconfig /all\n   DHCP Server . . . . : 192.168.0.1\n   IPv4 Address. . . . : 192.168.0.57\n   Default Gateway . . : 192.168.0.1\n(company DHCP server is 10.10.10.5)',
+   steps: [
+    { q: 'What happened?', opts: ['A rogue DHCP server answered first and handed out its own addresses', 'The company DHCP pool ran out of addresses', 'The PCs have static IPs', 'DNS is returning wrong records'], why: 'The DHCP server shown is not the company server. A device acting as DHCP server on the LAN is a rogue server.' },
+    { q: 'Which switch feature stops this on access ports?', opts: ['DHCP snooping (only trusted ports may send DHCP offers)', 'Port mirroring', 'VTP pruning', 'CDP'], why: 'DHCP snooping marks uplinks toward the real server as trusted and drops DHCP server messages from untrusted access ports.' }] }
+];
+
+// ---------- ACTIVITY BREAKS (asked between scenarios). kinds: mcq (first = correct, shuffled), fixed (ans = index), tf, type, line ----------
+const LAYERS = ['L1 Physical', 'L2 Data link', 'L3 Network', 'L4 Transport', 'L5 Session', 'L6 Presentation', 'L7 Application'];
+const ACTS = [
+ { title: 'Odd one out', icon: '🧐', blurb: 'One of the four does not belong. Which one?', items: [
+   { kind: 'mcq', q: 'OSPF · EIGRP · RIP · STP', opts: ['STP', 'OSPF', 'EIGRP', 'RIP'], why: 'STP prevents Layer 2 loops. The others are routing protocols.' },
+   { kind: 'mcq', q: 'SSH · HTTPS · SFTP · Telnet', opts: ['Telnet', 'SSH', 'HTTPS', 'SFTP'], why: 'Telnet sends everything, including passwords, in clear text. The others are encrypted.' },
+   { kind: 'mcq', q: 'UTP · STP cable · Coaxial · Single-mode fibre', opts: ['Single-mode fibre', 'UTP', 'STP cable', 'Coaxial'], why: 'Fibre carries light through glass. The other three are copper.' }] },
+ { title: 'Myth buster', icon: '🔨', blurb: 'True or false? Tap your answer.', items: [
+   { kind: 'tf', q: 'A switch forwards frames using IP addresses.', ans: false, why: 'A Layer 2 switch forwards by destination MAC address. Routers use IP.' },
+   { kind: 'tf', q: 'A /24 network has 254 usable host addresses.', ans: true, why: '2^8 − 2 = 254.' },
+   { kind: 'tf', q: 'UDP guarantees that data arrives.', ans: false, why: 'UDP is connectionless with no acknowledgements. TCP provides reliability.' },
+   { kind: 'tf', q: 'Each router interface is its own broadcast domain.', ans: true, why: 'Routers do not forward broadcasts, so every interface is a separate broadcast domain.' }] },
+ { title: 'Port quick-fire', icon: '⚡', blurb: 'Type the well-known port number.', items: [
+   { kind: 'type', q: 'DNS (the standard port for queries)', ans: '53', why: 'DNS uses port 53 (UDP for queries, TCP for large transfers).' },
+   { kind: 'type', q: 'SSH', ans: '22', why: 'SSH = TCP 22. (Telnet is 23.)' },
+   { kind: 'type', q: 'HTTPS', ans: '443', why: 'HTTPS = TCP 443. (HTTP is 80.)' },
+   { kind: 'type', q: 'DHCP server (the port the server listens on)', ans: '67', why: 'DHCP server = UDP 67, client = UDP 68.' }] },
+ { title: 'Which OSI layer?', icon: '🧱', blurb: 'Pick the layer that matches.', items: [
+   { kind: 'fixed', q: 'A router decides where to forward a packet using the destination IP address.', opts: LAYERS, ans: 2, why: 'IP addressing and routing are Layer 3.' },
+   { kind: 'fixed', q: 'A switch builds a table of MAC addresses and ports.', opts: LAYERS, ans: 1, why: 'MAC addresses and frames are Layer 2.' },
+   { kind: 'fixed', q: 'Port numbers and TCP segments.', opts: LAYERS, ans: 3, why: 'TCP and UDP work at the Transport layer (Layer 4).' },
+   { kind: 'fixed', q: 'Voltage levels and light pulses on a cable.', opts: LAYERS, ans: 0, why: 'Signals and media are Layer 1.' }] },
+ { title: 'Spot the config bug', icon: '🐞', blurb: 'Tap the ONE line that is wrong.', items: [
+   { kind: 'line', q: 'The LAN gateway interface is configured, but users cannot reach it.', lines: ['interface GigabitEthernet0/0', ' description LAN gateway', ' ip address 192.168.1.1 255.255.255.0', ' shutdown'], ans: 3, why: '"shutdown" turns the interface administratively down. It needs "no shutdown".' },
+   { kind: 'line', q: 'Goal: block only host 192.168.1.50 but allow the rest of the LAN.', lines: ['access-list 10 permit 192.168.1.0 0.0.0.255', 'access-list 10 deny host 192.168.1.50', 'interface Gi0/1', ' ip access-group 10 in'], ans: 1, why: 'First match wins: the permit for the whole /24 matches .50 first, so the deny is never reached. The deny must come before the permit.' },
+   { kind: 'line', q: 'Clients get an address but have no gateway access.', lines: ['ip dhcp pool LAN', ' network 192.168.1.0 255.255.255.0', ' default-router 192.168.2.1', ' dns-server 8.8.8.8'], ans: 2, why: 'The default router 192.168.2.1 is not in 192.168.1.0/24. A gateway must be on the clients\' own subnet.' }] },
+ { title: 'What happens next?', icon: '🔮', blurb: 'Predict what the network does.', items: [
+   { kind: 'mcq', q: 'A switch receives a frame whose destination MAC is not in its MAC table. It...', opts: ['floods it out every port except the one it arrived on', 'drops the frame', 'sends it only to the router', 'sends an ICMP error to the sender'], why: 'Unknown unicast is flooded. When the reply comes back the switch learns the MAC.' },
+   { kind: 'mcq', q: 'A PC wants to send to an IP in a different subnet. Its first ARP request asks for the MAC of...', opts: ['its default gateway', 'the destination host', 'the DNS server', 'the nearest switch'], why: 'The frame must go to the gateway first, so the PC resolves the gateway\'s IP to a MAC.' },
+   { kind: 'mcq', q: 'A packet\'s TTL reaches 0 at a router. The router...', opts: ['drops it and sends an ICMP Time Exceeded message back', 'forwards it anyway', 'resets the TTL to 255', 'sends it back to the switch'], why: 'TTL stops packets looping forever. traceroute uses this behaviour on purpose.' }] }
+];
+/*DATA-END*/
+
+// ================= ENGINE (DOM) =================
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) { } } };
+const jget = (k, d) => { try { return JSON.parse(store.get(k)) || d; } catch (_) { return d; } };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/\s+/g, '').replace(/^\//, '');
+const checkField = (f, v) => f.num ? (v.trim() !== '' && isFinite(v) && Math.abs(parseFloat(v) - parseFloat(f.ans)) < 0.051) : norm(v) === norm(f.ans);
+
+// ---------- tabs ----------
+function setTab(t) { document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); ['ex', 'sc'].forEach(x => $(x).classList.toggle('hidden', x !== t)); }
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+
+// ---------- worked examples ----------
+let exLevel = 'All'; const EXS = {};   // per-card state
+const exProg = () => jget('labEx', {});
+function drawEx() {
+  const lv = ['All', 'Basic', 'Easy-Medium', 'Medium'];
+  $('exFilter').innerHTML = lv.map(l => `<button data-lv="${l}" class="${l === exLevel ? 'on' : ''}">${l}</button>`).join('');
+  const pr = exProg(); let n = 0;
+  $('exList').innerHTML = Object.entries(EX).filter(([, e]) => exLevel === 'All' || e.level === exLevel).map(([k, e], i) => {
+    n++; const demo = e.mk(seeded(11 + i * 7)); const st = pr[k] || { ok: 0, done: 0 };
+    return `<details class="card exc" data-k="${k}" ${n === 1 ? 'open' : ''}><summary><span class="ico">${e.icon}</span><b>${e.title}</b> <span class="pill">${e.level}</span><span class="pill" data-prog="${k}">${st.ok}/${st.done} solved</span></summary>
+      <div class="exbody"><p class="lead">${e.idea}</p><div class="box info mono">${e.formula}</div>
+      <div class="box good"><b>Solved example</b><div class="qprompt" style="font-size:1rem">${esc(demo.q)}</div><ol class="sol">${demo.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>
+      <div class="yt"><b>Your turn</b><div class="ytq"></div></div></div></details>`;
+  }).join('');
+  Object.keys(EX).forEach(k => { if (document.querySelector(`.exc[data-k="${k}"]`)) newEx(k); });
+}
+function newEx(k) {
+  const card = document.querySelector(`.exc[data-k="${k}"]`); if (!card) return; const p = EX[k].mk(rnd); EXS[k] = { p, done: false };
+  card.querySelector('.ytq').innerHTML = `<div class="qprompt">${esc(p.q)}</div><div class="fields">${p.fields.map((f, i) => `<div><label>${f.label}</label><input type="text" autocomplete="off" data-f="${i}"><div class="fb"></div></div>`).join('')}</div>
+    <div class="actions"><button class="btn sm" data-act="check">Check</button><button class="btn sm ghost" data-act="show">Show solution</button><button class="btn sm ghost hidden" data-act="next">Another sum →</button></div><div class="sol hidden"></div>`;
+}
+function exDone(k, ok) { const s = EXS[k]; if (s.done) return; s.done = true; const pr = exProg(); const e = pr[k] || { ok: 0, done: 0 }; e.done++; if (ok) e.ok++; pr[k] = e; store.set('labEx', JSON.stringify(pr)); const el = document.querySelector(`[data-prog="${k}"]`); if (el) el.textContent = `${e.ok}/${e.done} solved`; }
+$('exFilter').onclick = e => { const b = e.target.closest('button'); if (!b) return; exLevel = b.dataset.lv; drawEx(); };
+$('exList').onclick = e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return; const card = b.closest('.exc'), k = card.dataset.k, s = EXS[k], act = b.dataset.act, sol = card.querySelector('.ytq .sol');
+  const inputs = [...card.querySelectorAll('.ytq input')];
+  const showSol = () => { sol.classList.remove('hidden'); sol.innerHTML = `<b>Solution</b><ol>${s.p.steps.map(x => `<li>${x}</li>`).join('')}</ol>`; card.querySelector('[data-act=next]').classList.remove('hidden'); };
+  if (act === 'check') { if (s.done) return; if (inputs.every(i => !i.value.trim())) { card.querySelector('.fb').textContent = 'Answer type pannunga 🙂'; return; }
+    let all = true; inputs.forEach((inp, i) => { const f = s.p.fields[i], ok = checkField(f, inp.value); all = all && ok; inp.classList.toggle('ok', ok); inp.classList.toggle('no', !ok); const fb = inp.parentNode.querySelector('.fb'); fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = ok ? '✓ Correct' : '✗ Correct answer: ' + f.ans; });
+    exDone(k, all); showSol(); }
+  if (act === 'show') { if (!s.done) exDone(k, false); showSol(); }
+  if (act === 'next') newEx(k);
+};
+$('exList').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.ytq input')) { const c = e.target.closest('.exc'); const s = EXS[c.dataset.k]; c.querySelector(s.done ? '[data-act=next]' : '[data-act=check]').click(); } });
+
+// ---------- scenarios + activity breaks ----------
+$('scIntro').innerHTML = `${SCEN.length} real-world troubleshooting cases. Each has a story and console output; you answer <b>2 questions</b> (find the cause, then pick the fix). Instant explanation after every answer. With activity breaks on, a quick activity appears after every second scenario.`;
+let Q = null;  // run state
+const KINDS = { mcq: 'Pick one', fixed: 'Pick one', tf: 'True / False', type: 'Type the answer', line: 'Tap the wrong line' };
+function buildQueue(breaks) { const q = []; SCEN.forEach((s, i) => { q.push({ t: 'sc', i }); if (breaks && i % 2 === 1 && ACTS[(i - 1) / 2]) q.push({ t: 'act', i: (i - 1) / 2 }); }); if (breaks) ACTS.forEach((a, i) => { if (!q.some(x => x.t === 'act' && x.i === i)) q.push({ t: 'act', i }); }); return q; }
+function prepAsk(a) { const c = Object.assign({}, a); if (a.kind === 'mcq') { c.order = shuffle(a.opts.map((_, i) => i)); } return c; }
+function startScen() {
+  const queue = buildQueue($('optBreaks').checked);
+  Q = { queue, pos: 0, step: 0, sc: { ok: 0, total: 0 }, ac: { ok: 0, total: 0 }, miss: [], answered: false };
+  $('scHome').classList.add('hidden'); $('scRes').classList.add('hidden'); $('scRun').classList.remove('hidden'); drawStep();
+}
+const curEntry = () => Q.queue[Q.pos];
+const curAsks = () => { const e = curEntry(); return e.t === 'sc' ? SCEN[e.i].steps.map(s => Object.assign({ kind: 'mcq' }, s)) : ACTS[e.i].items; };
+function drawSegs() { $('scSegs').innerHTML = Q.queue.map((e, i) => `<i class="${i < Q.pos ? 'done' : i === Q.pos ? 'cur' : ''} ${e.t === 'act' ? 'act' : ''}"></i>`).join(''); }
+function drawStep() {
+  const e = curEntry(), asks = curAsks(); if (!Q.cache || Q.cache.key !== Q.pos + ':' + Q.step) Q.cache = { key: Q.pos + ':' + Q.step, a: prepAsk(asks[Q.step]) };
+  const a = Q.cache.a; Q.answered = false; drawSegs();
+  const nSc = Q.queue.slice(0, Q.pos + 1).filter(x => x.t === 'sc').length;
+  $('scProg').textContent = e.t === 'sc' ? `Scenario ${e.i + 1} / ${SCEN.length}` : `Activity break ${e.i + 1} / ${ACTS.length}`;
+  $('scKind').textContent = e.t === 'sc' ? `Question ${Q.step + 1} / ${asks.length}` : `${ACTS[e.i].icon} ${ACTS[e.i].title} · ${Q.step + 1} / ${asks.length}`;
+  let head = '';
+  if (e.t === 'sc') { const s = SCEN[e.i]; head = `<h2>${esc(s.title)} <span class="pill">${s.tag}</span></h2><p class="lead">${esc(s.story)}</p><pre class="term">${esc(s.term)}</pre>`; }
+  else head = `<h2>${ACTS[e.i].icon} ${ACTS[e.i].title}</h2><p class="lead">${ACTS[e.i].blurb}</p>`;
+  let body = `<div class="qprompt"><b>${esc(a.q)}</b></div>`;
+  if (a.kind === 'mcq') body += `<div class="opts">${a.order.map((oi, p) => `<button class="opt" data-o="${oi}"><span class="k">${'ABCD'[p]}</span><span>${esc(a.opts[oi])}</span></button>`).join('')}</div>`;
+  if (a.kind === 'fixed') body += `<div class="chips">${a.opts.map((o, i) => `<button class="opt chip" data-o="${i}">${esc(o)}</button>`).join('')}</div>`;
+  if (a.kind === 'tf') body += `<div class="chips"><button class="opt chip" data-o="1">✅ True</button><button class="opt chip" data-o="0">❌ False</button></div>`;
+  if (a.kind === 'line') body += `<div class="codebox">${a.lines.map((l, i) => `<button class="cl" data-o="${i}">${esc(l)}</button>`).join('')}</div>`;
+  if (a.kind === 'type') body += `<div class="row"><input type="text" id="scType" autocomplete="off" placeholder="Type here" style="max-width:240px"><button class="btn sm" id="scCheck">Check</button></div>`;
+  $('scBody').innerHTML = `${head}${body}<div id="scFb"></div>`;
+  const ti = $('scType'); if (ti) ti.focus();
+}
+function answer(correct, shown) {
+  if (Q.answered) return; Q.answered = true; const e = curEntry(), a = Q.cache.a, bucket = e.t === 'sc' ? Q.sc : Q.ac;
+  bucket.total++; if (correct) bucket.ok++; else Q.miss.push({ where: e.t === 'sc' ? SCEN[e.i].title : ACTS[e.i].title, q: a.q, right: shown, why: a.why });
+  const last = Q.step === curAsks().length - 1 && Q.pos === Q.queue.length - 1;
+  $('scFb').innerHTML = `<div class="box ${correct ? 'good' : 'bad'}"><b>${correct ? '✅ Correct!' : '❌ Not quite.'}</b>${correct ? '' : ' Right answer: <b>' + esc(shown) + '</b>'}<br>${esc(a.why)}</div><div class="actions"><button class="btn" id="scNext">${last ? 'Finish ✓' : 'Next →'}</button></div>`;
+  $('scNext').focus();
+}
+function advance() { const asks = curAsks(); Q.cache = null; if (Q.step < asks.length - 1) Q.step++; else { Q.pos++; Q.step = 0; } if (Q.pos >= Q.queue.length) finishScen(); else { drawStep(); window.scrollTo({ top: 0 }); } }
+$('scBody').onclick = e => {
+  if (!Q) return; if (e.target.closest('#scNext')) return advance();
+  if (e.target.closest('#scCheck')) return submitType();
+  const b = e.target.closest('[data-o]'); if (!b || Q.answered) return; const a = Q.cache.a, o = +b.dataset.o; let ok, shown;
+  if (a.kind === 'mcq') { ok = o === 0; shown = a.opts[0]; }
+  else if (a.kind === 'fixed' || a.kind === 'line') { ok = o === a.ans; shown = a.kind === 'fixed' ? a.opts[a.ans] : a.lines[a.ans].trim(); }
+  else if (a.kind === 'tf') { ok = (o === 1) === a.ans; shown = a.ans ? 'True' : 'False'; }
+  b.classList.add(ok ? 'good' : 'bad'); if (!ok) { const r = a.kind === 'mcq' ? document.querySelector('#scBody [data-o="0"]') : a.kind === 'tf' ? document.querySelector(`#scBody [data-o="${a.ans ? 1 : 0}"]`) : document.querySelector(`#scBody [data-o="${a.ans}"]`); if (r) r.classList.add('good'); }
+  document.querySelectorAll('#scBody [data-o]').forEach(x => x.disabled = true); answer(ok, shown);
+};
+function submitType() { const a = Q.cache.a, v = $('scType').value; if (!v.trim()) { return; } const ok = norm(v) === norm(a.ans); $('scType').classList.add(ok ? 'ok' : 'no'); $('scType').disabled = true; answer(ok, a.ans); }
+$('scBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'scType' && Q && !Q.answered) submitType(); });
+function finishScen() {
+  const t = Q.sc.total, ok = Q.sc.ok, pct = t ? Math.round(ok / t * 100) : 0; const best = Math.max(+store.get('labBest') || 0, pct); store.set('labBest', String(best));
+  const h = jget('labHist', []); h.push({ date: new Date().toLocaleDateString(), pct, ok, total: t }); store.set('labHist', JSON.stringify(h.slice(-10))); refreshBest();
+  const verdict = pct >= 85 ? '🌟 Job-ready troubleshooting instincts!' : pct >= 65 ? '👍 Good — revise the explanations of the ones you missed.' : '📚 Keep going — re-read the notes in the Exam Prep page and retry.';
+  $('scRun').classList.add('hidden'); $('scRes').classList.remove('hidden');
+  $('scRes').innerHTML = `<h2>Scenario results</h2><div class="score" style="margin:12px 0"><div><b id="resSc">${ok}/${t}</b><small>Scenario questions (${pct}%)</small></div><div><b id="resAc">${Q.ac.ok}/${Q.ac.total}</b><small>Activity breaks</small></div></div><div class="box info">${verdict}</div>
+   <h3 style="margin:14px 0 6px">${Q.miss.length ? 'Review your mistakes' : 'No mistakes — excellent!'}</h3>${Q.miss.map(m => `<div class="box bad rev"><b>${esc(m.where)}</b> — ${esc(m.q)}<br><b>Right answer:</b> ${esc(m.right)}<br><span class="muted">${esc(m.why)}</span></div>`).join('')}
+   <div class="actions"><button class="btn" id="scAgain">Try again (new option order)</button><button class="btn ghost" id="scBackEx">Back to worked examples</button></div>`;
+  $('scAgain').onclick = () => { $('scRes').classList.add('hidden'); $('scHome').classList.remove('hidden'); startScen(); };
+  $('scBackEx').onclick = () => { $('scRes').classList.add('hidden'); $('scHome').classList.remove('hidden'); setTab('ex'); };
+  Q = null;
+}
+function refreshBest() { const b = store.get('labBest'); $('bestPill').textContent = 'Best scenario score: ' + (b ? b + '%' : '–'); const h = jget('labHist', []); $('scHist').textContent = h.length ? 'Recent runs: ' + h.slice(-5).map(x => x.pct + '%').join(' · ') : ''; }
+$('scStart').onclick = startScen;
+drawEx(); refreshBest();
+</script>
+</body>
+</html>

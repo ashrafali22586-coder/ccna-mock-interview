@@ -9,9 +9,10 @@
 | GET/HEAD | `/` and `/index.html` | Mock Interview page (`text/html`) |
 | GET/HEAD | `/subnetting.html` | Subnetting Lab |
 | GET/HEAD | `/ccna-exam.html` | CCNA Exam Prep |
+| GET/HEAD | `/scenarios.html` | Scenario Lab (worked examples, scenarios, activities) |
 | any | anything else | `404` (e.g. `/api`, `/api/questions` → 404) |
 
-Each page is one self-contained file (inline CSS and JS). The only external request is the optional Google Fonts stylesheet; without it system fonts are used.
+Each of the four pages is one self-contained file (inline CSS and JS). The only external request is the optional Google Fonts stylesheet; without it system fonts are used.
 
 ## 2. Browser APIs used
 
@@ -30,6 +31,9 @@ Each page is one self-contained file (inline CSS and JS). The only external requ
 | `netprepCompany` | index | string, last company typed |
 | `netprepRole` | index | string, last role code |
 | `subTotal` | subnetting | number, lifetime solved sums |
+| `labBest` | scenarios | number, best scenario-run percentage |
+| `labHist` | scenarios | JSON array, last 10 runs: `{date, pct, ok, total}` |
+| `labEx` | scenarios | JSON object per worked-example key: `{ok, done}` (e.g. `{"hosts":{"ok":12,"done":15}}`) |
 | `ccnaSetBest` | exam | JSON `{ "s0": 92, "s1": 80, … }` best % per practice set (0-based index) |
 | `ccnaExamHist` | exam | JSON array, last 10 real exams: `{date, scaled, correct, total}` |
 
@@ -65,6 +69,29 @@ Q(domain, text, opts, why, k)
 
 `G[key].make()` returns `{ prompt, fields:[{label, kind, ans, opts?}], hint, steps:[...] }`. `kind` is one of `ip`, `cidr`, `bin`, `num`, `net` (network/CIDR such as `10.0.0.0/26`), `choice`.
 
+### Scenario Lab (`scenarios.html`)
+
+```js
+// Worked example generator: EX[key].mk(r) — r(n) returns an int in [0, n); use rnd for random, seeded(seed) for a repeatable demo
+EX.hosts = { icon, title, level: 'Basic'|'Easy-Medium'|'Medium', idea, formula,
+             mk(r) -> { q, fields:[{label, ans, num?}], steps:[html], raw } }
+// keys: hosts, need, same, wild, summ, xfer, ospf, subs, v6
+
+// Scenario: first option of each step is the correct one (shuffled at runtime)
+SCEN[i] = { title, tag, story, term /* console output */, steps:[{ q, opts:[4], why }, { … }] }
+
+// Activity break: items by kind
+ACTS[i] = { title, icon, blurb, items:[
+  { kind:'mcq',   q, opts:[4] /* first correct */, why },
+  { kind:'fixed', q, opts:[…], ans:index, why },     // e.g. OSI layers L1–L7
+  { kind:'tf',    q, ans:true|false, why },
+  { kind:'type',  q, ans:'53', why },                // typed answer, normalised
+  { kind:'line',  q, lines:[…], ans:index, why }     // tap the faulty config line
+] }
+```
+
+Answer normalisation for typed answers: lowercase, whitespace removed, leading `/` removed. Numeric fields (`num: 1`) accept a tolerance of ±0.05.
+
 ## 5. Internal JavaScript functions
 
 Not a public API (they are page globals), but documented because the test-suite calls them.
@@ -72,6 +99,8 @@ Not a public API (they are page globals), but documented because the test-suite 
 **index.html** — `normalize(text)` fixes speech-to-text artefacts ("v lan"→"vlan"); `analyse(item, text, seconds)` → `{score, hit, miss, pits, words, …}`; `profileFor(company)` picks a company profile; `buildFromJD()` reads the form and sets the topic selection; `plan()` → `{cnt, used, extra}` allocates exactly 25 questions (largest-remainder; HR capped at 5; tops up from related topics); `buildSession()` picks and orders the questions (intro first, "why us" second, "why hire you" last); `startInterview()`, `loadQ(i)`, `showFeedback(i, r)`, `next()`, `showResult()`.
 
 **subnetting.html** — `sub(ip, cidr)` → `{m, net, bc, first, last}` as unsigned 32-bit integers (mask, network, broadcast, first and last host); `G` (17 generators); `check()`, `newQ()`.
+
+**scenarios.html** — `startScen()` builds the run queue (`buildQueue(breaks)`: a break after every 2nd scenario), `drawStep()`, `answer(correct, shown)`, `advance()`, `finishScen()`, `newEx(key)`, `checkField(field, value)`, `norm(s)`.
 
 **ccna-exam.html** — `buildSet(i)`, `buildExam()`, `startRun(cfg)`, `drawQ()`, `isRight(item)`, `finish(auto)`, `cliMatch(task, input)`, `fcBuild()`, `mtBuild()`, `orBuild(i)`.
 

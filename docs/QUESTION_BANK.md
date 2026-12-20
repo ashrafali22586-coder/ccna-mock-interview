@@ -10,6 +10,9 @@
 | Match-pair pools | 7 pools of 8 pairs (6 shown per round) | `MATCH` |
 | Ordering sequences | 7 | `ORDERS` |
 | CLI lab tasks | 33 | `CLI` |
+| Worked-example generators | 9 | `EX` in `scenarios.html` |
+| Troubleshooting scenarios | 13 (2 questions each) | `SCEN` |
+| Activity breaks | 6 (3–4 items each) | `ACTS` |
 | Subnetting generators | 17 (6 basic · 5 easy-medium · 6 medium) | `G` in `subnetting.html` |
 
 ## Adding an exam question
@@ -47,3 +50,20 @@ Tests require every regex to compile, the model answer to score ≥ 8/10 for ≥
 ## Placeholders
 
 `{company}` and `{role}` in questions and model answers are replaced (by `tx()`) with the company typed on the home screen ("this company" if blank) and the selected role ("Network Engineer" by default).
+
+## Adding a scenario (`scenarios.html`)
+
+```js
+{ title: 'Short problem title', tag: 'OSPF',
+  story: 'One or two sentences of context.',
+  term: 'R1# show ...\n  console output the learner must read',
+  steps: [
+    { q: 'What is the cause?', opts: ['CORRECT', 'plausible wrong', 'plausible wrong', 'plausible wrong'], why: 'Why the right one is right and what the clue was.' },
+    { q: 'Which fix?',        opts: ['CORRECT', '…', '…', '…'], why: '…' } ] }
+```
+
+Rules (enforced by `npm run test:logic`): exactly 2 steps, 4 distinct options, explanations ≥ 30 characters, unique titles. Use realistic output; make wrong options tempting (for example "allowed vlan 20" vs "allowed vlan add 20").
+
+## Adding an activity item
+
+Append to the `items` of an `ACTS` entry using one of the kinds `mcq`, `fixed`, `tf`, `type`, `line` (see [API.md](API.md)). To add a new worked-example type, add a key to `EX` with `mk(r)` returning `{q, fields, steps, raw}` and add an independent check for it in `tests/lab.test.js`.
