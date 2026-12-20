@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetPrep – Subnetting Lab (basic to medium sums)</title>
+<meta name="claude:search" content="A subnetting practice lab for CCNA beginners. First learn the prerequisites with interactive tools (binary bits, CIDR slider, mask cheat table, block-size method), then solve endless randomly generated sums from basic to medium with answer checking and step-by-step solutions. Light cream and indigo design; also called a subnetting trainer or IP subnet calculator practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#17203d;--muted:#6b7390;--line:#e6dfcf;--indigo:#3b2fcf;--indigo-d:#2a20a6;--indigo-l:#ecebff;--coral:#ff6a4d;--good:#12a37f;--good-l:#dcf6ee;--warn:#e8a200;--warn-l:#fff3d1;--bad:#e5484d;--bad-l:#ffe5e5;--shadow:0 1px 0 #fff inset,0 10px 30px -12px rgba(23,32,61,.25);--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;background-image:radial-gradient(circle at 12% 8%,#ffe9d6 0,transparent 32%),radial-gradient(circle at 92% 2%,#e3e1ff 0,transparent 34%)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:980px;margin:0 auto;padding:18px 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 14px}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:1.3rem;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand i{font-style:normal;background:var(--indigo);color:#fff;border-radius:10px;padding:2px 9px;font-size:1rem}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;font-size:.85rem;color:var(--muted);text-decoration:none}
+a.pill:hover{background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--indigo);color:#fff;font-weight:700;border-radius:13px;padding:11px 20px;box-shadow:0 8px 18px -8px var(--indigo);transition:.15s}
+.btn:hover{background:var(--indigo-d);transform:translateY(-1px)}
+.btn.coral{background:var(--coral);box-shadow:0 8px 18px -8px var(--coral)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:#fff;transform:none}
+.btn.sm{padding:7px 13px;font-size:.88rem;border-radius:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.08;font-weight:800;margin:6px 0 8px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{color:#3b4366;max-width:640px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;background:#efe9da;padding:5px;border-radius:14px;width:fit-content;margin:6px 0 18px;flex-wrap:wrap}
+.tab{background:transparent;padding:9px 16px;border-radius:10px;font-weight:700;color:var(--muted)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+.step{display:flex;gap:12px;margin:10px 0}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.lead{font-size:.95rem;color:#3b4366}
+.box{border-radius:14px;padding:12px 15px;margin:12px 0;border:1px solid}
+.box.tip{background:var(--warn-l);border-color:#f3dc92}
+.box.good{background:var(--good-l);border-color:#a8e5d0}
+.box.bad{background:var(--bad-l);border-color:#f7bcbc}
+.box.info{background:var(--indigo-l);border-color:#d3d0ff}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.mono{font-size:.88rem}
+.scroll{overflow-x:auto}
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.bitc{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bitc span{font-size:.75rem;color:var(--muted);font-weight:700}
+.bit{width:46px;height:52px;border-radius:12px;background:#fff;border:2px solid var(--line);font-family:"JetBrains Mono";font-weight:700;font-size:1.3rem}
+.bit.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.big{font-family:"JetBrains Mono";font-weight:700;font-size:1.5rem}
+input[type=text],input[type=number],select{font:inherit;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:9px 12px;width:100%}
+input:focus,select:focus{outline:3px solid var(--indigo-l);border-color:var(--indigo)}
+input[type=range]{width:100%;accent-color:var(--indigo)}
+.mb{font-family:"JetBrains Mono";font-weight:700;font-size:1rem;word-break:break-all}
+.mb .n{color:var(--indigo)}.mb .h{color:var(--coral)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.kv b{font-family:"JetBrains Mono";font-size:1.05rem}
+.lvl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lvl button{padding:9px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:700;color:var(--muted)}
+.lvl button.on{background:var(--indigo-l);border-color:var(--indigo);color:var(--indigo-d)}
+.qtitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.qprompt{font-size:1.15rem;margin:8px 0 14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.fields label{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.fb{font-size:.86rem;margin-top:4px}
+.fb.ok{color:#066a50;font-weight:700}.fb.no{color:#9c1f24;font-weight:700}
+input.ok,select.ok{border-color:var(--good);background:var(--good-l)}
+input.no,select.no{border-color:var(--bad);background:var(--bad-l)}
+.sol ol{margin:6px 0 0;padding-left:20px}.sol li{margin:5px 0}
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.score div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.score b{font-family:Fraunces;font-size:1.3rem;display:block;line-height:1.1}
+.score small{color:var(--muted);font-size:.75rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.bit{width:38px;height:46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><i>Net</i>Prep</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="pill" href="index.html">← Mock interview</a>
+      <span class="pill" id="totalPill">Solved: 0</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Subnetting <em>Lab</em></h1>
+    <p>Mudhalla prerequisites puriya vechukkalam, apram basic-la irundhu medium varaikkum sums solve pannalam. Ovvoru sum-um random-ah varum, answer check pannina <b>step-by-step solution</b> kidaikkum.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="learn">📘 1. Learn first</button>
+    <button class="tab" data-tab="practice">✍️ 2. Practice sums</button>
+  </div>
+
+  <!-- ================= LEARN ================= -->
+  <section id="learn">
+    <div class="card">
+      <h2 style="font-size:1.4rem">Step 1 · Binary — 8 bits = 1 octet</h2>
+      <p class="lead">Computer IP address-ah 0 and 1-la dhaan paakkum. Oru octet-la 8 bits irukku, ovvoru bit-kum oru <b>weight</b> irukku: <code>128 64 32 16 8 4 2 1</code>. "1" ah irukkura bits-oda weights-ah add pannina decimal kidaikkum. Bits-ah click panni paarunga.</p>
+      <div class="bits" id="bits"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px">
+        <div><small class="muted">DECIMAL VALUE</small><div class="big" id="bitDec">0</div></div>
+        <div><small class="muted">TYPE A NUMBER (0-255)</small><input type="number" id="decIn" min="0" max="255" placeholder="e.g. 192"></div>
+      </div>
+      <div class="box tip">💡 <b>Shortcut:</b> 192 = 128 + 64 → <code>11000000</code>. 224 = 128+64+32 → <code>11100000</code>. 240 → <code>11110000</code>. Ivai subnet masks-la romba varum, ninaivula vechukonga.</div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.4rem">Step 2 · Powers of 2</h2>
+      <p class="lead">Subnetting-la ellame powers of 2 dhaan. Idha oru dhadava ezhudhi vechukonga.</p>
+      <div class="scroll"><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+      <tbody><tr><td><b>2ⁿ</b></td><td class="mono">1</td><td class="mono">2</td><td class="mono">4</td><td class="mono">8</td><td class="mono">16</td><td class="mono">32</td><td class="mono">64</td><td class="mono">128</td><td class="mono">256</td><td class="mono">512</td><td class="mono">1024</td></tr></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.4rem">Step 3 · IPv4 address &amp; subnet mask</h2>
+      <p class="lead">IPv4 address = 32 bits = 4 octets (<code>192.168.1.77</code>). Ippo ithula <b>network part</b> (street name) and <b>host part</b> (house number) irukku. Subnet mask dhaan idha pirikkum: mask-la <b>1</b> irukkura bits = network, <b>0</b> irukkura bits = host. <code>/26</code> na "first 26 bits network" nu artham.</p>
+      <div class="grid2">
+        <div class="box info"><b>Network address</b> = host bits ellam <b>0</b> (subnet-oda peru, device-ku kudukka koodaadhu).<br><b>Broadcast address</b> = host bits ellam <b>1</b> (subnet-la ella device-kum, device-ku kudukka koodaadhu).<br><b>Usable hosts</b> = network-ku + 1 mudhal broadcast-ku − 1 varai.</div>
+        <div class="scroll"><table><thead><tr><th>Class</th><th>1st octet</th><th>Default mask</th></tr></thead><tbody>
+          <tr><td>A</td><td class="mono">1 – 126</td><td class="mono">/8 (255.0.0.0)</td></tr>
+          <tr><td>B</td><td class="mono">128 – 191</td><td class="mono">/16 (255.255.0.0)</td></tr>
+          <tr><td>C</td><td class="mono">192 – 223</td><td class="mono">/24 (255.255.255.0)</td></tr>
+          <tr><td>D</td><td class="mono">224 – 239</td><td>Multicast</td></tr>
+          <tr><td>E</td><td class="mono">240 – 255</td><td>Experimental</td></tr></tbody></table>
+          <p class="muted" style="font-size:.85rem;margin:6px 0 0">127.x.x.x = loopback. Private: 10/8, 172.16–31/12, 192.168/16.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.4rem">Step 4 · CIDR explorer</h2>
+      <p class="lead">Slider-ah move pannunga. <span style="color:var(--indigo);font-weight:700">Blue = network bits</span>, <span style="color:var(--coral);font-weight:700">orange = host bits</span>.</p>
+      <input type="range" id="cidrR" min="8" max="30" value="26">
+      <div style="display:flex;justify-content:space-between" class="muted"><span>/8</span><span id="cidrLbl" style="color:var(--ink);font-weight:800">/26</span><span>/30</span></div>
+      <div class="mb" id="cidrBin" style="margin:12px 0"></div>
+      <div class="kv" id="cidrKv"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.4rem">Step 5 · Cheat table (4th octet)</h2>
+      <div class="scroll"><table><thead><tr><th>CIDR</th><th>Mask</th><th>Last-octet mask</th><th>Block size</th><th>Host bits</th><th>Usable hosts</th><th>Subnets from /24</th></tr></thead><tbody>
+        <tr><td>/24</td><td class="mono">255.255.255.0</td><td class="mono">0</td><td class="mono">256</td><td class="mono">8</td><td class="mono">254</td><td class="mono">1</td></tr>
+        <tr><td>/25</td><td class="mono">255.255.255.128</td><td class="mono">128</td><td class="mono">128</td><td class="mono">7</td><td class="mono">126</td><td class="mono">2</td></tr>
+        <tr><td>/26</td><td class="mono">255.255.255.192</td><td class="mono">192</td><td class="mono">64</td><td class="mono">6</td><td class="mono">62</td><td class="mono">4</td></tr>
+        <tr><td>/27</td><td class="mono">255.255.255.224</td><td class="mono">224</td><td class="mono">32</td><td class="mono">5</td><td class="mono">30</td><td class="mono">8</td></tr>
+        <tr><td>/28</td><td class="mono">255.255.255.240</td><td class="mono">240</td><td class="mono">16</td><td class="mono">4</td><td class="mono">14</td><td class="mono">16</td></tr>
+        <tr><td>/29</td><td class="mono">255.255.255.248</td><td class="mono">248</td><td class="mono">8</td><td class="mono">3</td><td class="mono">6</td><td class="mono">32</td></tr>
+        <tr><td>/30</td><td class="mono">255.255.255.252</td><td class="mono">252</td><td class="mono">4</td><td class="mono">2</td><td class="mono">2</td><td class="mono">64</td></tr></tbody></table></div>
+      <div class="box tip">Pattern: <b>Block size = 256 − mask octet</b>. Mask 192 → 256−192 = 64. Idhu dhaan subnetting-oda "magic number".</div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.4rem">Step 6 · Formulas</h2>
+      <div class="kv">
+        <div><small>Host bits</small><b>h = 32 − CIDR</b></div>
+        <div><small>Total addresses</small><b>2ʰ</b></div>
+        <div><small>Usable hosts</small><b>2ʰ − 2</b></div>
+        <div><small>Subnets (borrowed bits b)</small><b>2ᵇ</b></div>
+        <div><small>Block size</small><b>256 − mask octet</b></div>
+        <div><small>Bits for N subnets</small><b>2ᵇ ≥ N</b></div>
+        <div><small>Bits for H hosts</small><b>2ʰ − 2 ≥ H</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.4rem">Step 7 · The block-size method (worked example)</h2>
+      <p class="lead">Question: <b>192.168.1.77 /26</b> — network, broadcast, first host, last host kandupidinga.</p>
+      <div class="step"><div class="n">1</div><div>/26 = 24 + 2 bits → mask last octet = 128 + 64 = <b>192</b> → mask <code>255.255.255.192</code>.</div></div>
+      <div class="step"><div class="n">2</div><div>Block size = 256 − 192 = <b>64</b>. Subnets: <code>0, 64, 128, 192</code>.</div></div>
+      <div class="step"><div class="n">3</div><div>IP-oda last octet <b>77</b> → 64-ku 128-ku naduvula irukku → network = <b>192.168.1.64</b>.</div></div>
+      <div class="step"><div class="n">4</div><div>Next network = 128, so broadcast = 128 − 1 = <b>192.168.1.127</b>.</div></div>
+      <div class="step"><div class="n">5</div><div>First host = <b>192.168.1.65</b>, last host = <b>192.168.1.126</b>. Usable hosts = 2⁶ − 2 = <b>62</b>.</div></div>
+      <div class="box info"><b>Same thing in binary (AND):</b> 77 = <code>01001101</code> AND 192 = <code>11000000</code> → <code>01000000</code> = 64 ✔</div>
+      <div class="box tip">Mask /16 – /23 na interesting octet <b>3rd octet</b>. Same method dhaan: block-size 3rd octet-la apply pannunga, adhukku apram octets 0 (network) / 255 (broadcast).</div>
+      <div class="actions"><button class="btn coral" id="goPractice">Ready! Practice sums →</button></div>
+    </div>
+  </section>
+
+  <!-- ================= PRACTICE ================= -->
+  <section id="practice" class="hidden">
+    <div class="card">
+      <div class="lvl" id="lvl">
+        <button data-l="1" class="on">🟢 Basic</button>
+        <button data-l="2">🟡 Easy-medium</button>
+        <button data-l="3">🔴 Medium</button>
+        <button data-l="0">🎲 Mixed</button>
+      </div>
+      <div style="max-width:420px"><small class="muted">SUM TYPE</small><select id="typeSel"></select></div>
+      <div class="score" style="margin-top:12px">
+        <div><b id="sDone">0</b><small>attempted</small></div>
+        <div><b id="sOk">0</b><small>fully correct</small></div>
+        <div><b id="sStreak">0</b><small>streak 🔥</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="qtitle"><span class="pill" id="qNo"></span><span class="pill" id="qType"></span></div>
+      <div class="qprompt" id="qPrompt"></div>
+      <div class="fields" id="fields"></div>
+      <div class="actions">
+        <button class="btn" id="checkBtn">Check answer</button>
+        <button class="btn ghost" id="hintBtn">💡 Hint</button>
+        <button class="btn ghost" id="solBtn">Show solution</button>
+        <button class="btn coral hidden" id="nextBtn" style="margin-left:auto">Next sum →</button>
+      </div>
+      <div class="box tip hidden" id="hintBox"></div>
+      <div class="box info sol hidden" id="solBox"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const ip2n=s=>s.split('.').reduce((a,x)=>a*256+(+x),0)>>>0;
+const n2ip=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+const maskN=c=>c===0?0:((0xFFFFFFFF<<(32-c))>>>0);
+const maskIP=c=>n2ip(maskN(c));
+const b8=n=>n.toString(2).padStart(8,'0');
+const sub=(ip,c)=>{const m=maskN(c),n=ip2n(ip),net=(n&m)>>>0,bc=(net|((~m)>>>0))>>>0;return{m,net,bc,first:net+1,last:bc-1};};
+const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+
+/* ================= LEARN TAB ================= */
+const W=[128,64,32,16,8,4,2,1]; let bitState=[0,0,0,0,0,0,0,0];
+function drawBits(){
+  $('bits').innerHTML=W.map((w,i)=>`<div class="bitc"><span>${w}</span><button class="bit ${bitState[i]?'on':''}" data-i="${i}">${bitState[i]}</button></div>`).join('');
+  $('bitDec').textContent=bitState.reduce((a,b,i)=>a+b*W[i],0);
+}
+$('bits').onclick=e=>{const b=e.target.closest('.bit');if(!b)return;bitState[+b.dataset.i]^=1;drawBits();$('decIn').value='';};
+$('decIn').oninput=e=>{let v=Math.max(0,Math.min(255,parseInt(e.target.value||'0',10)||0));bitState=b8(v).split('').map(Number);drawBits();};
+function drawCidr(){
+  const c=+$('cidrR').value; $('cidrLbl').textContent='/'+c;
+  const bits=('1'.repeat(c)+'0'.repeat(32-c)).match(/.{8}/g).map(o=>o.split('').map(x=>`<span class="${x==='1'?'n':'h'}">${x}</span>`).join('')).join('.');
+  $('cidrBin').innerHTML=bits;
+  const h=32-c, k=Math.min(3,Math.floor(c/8)), m=c-8*k, blk=1<<(8-m);
+  $('cidrKv').innerHTML=[['Subnet mask',maskIP(c)],['Network bits',c],['Host bits',h],['Total addresses',Math.pow(2,h).toLocaleString()],['Usable hosts',(Math.pow(2,h)-2).toLocaleString()],['Interesting octet',(k+1)+'th'],['Block size',blk]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+}
+$('cidrR').oninput=drawCidr;
+
+/* ================= EXPLAINERS ================= */
+function explainSubnet(ip,c){
+  const k=Math.min(3,Math.floor(c/8)), m=c-8*k, blk=1<<(8-m), mo=256-blk>255?0:256-blk, o=+ip.split('.')[k], base=Math.floor(o/blk)*blk, r=sub(ip,c);
+  const s=[];
+  s.push(`/${c} = ${c} network bits → mask <b>${maskIP(c)}</b>. The interesting octet is octet ${k+1} (mask value ${mo}).`);
+  s.push(blk===256 ? `That octet is all host bits (mask 0), so block size = 256 → network octet = 0.` : `Block size = 256 − ${mo} = <b>${blk}</b>. Multiples of ${blk}: 0, ${blk}, ${2*blk}, ${3*blk} …`);
+  if(blk!==256) s.push(`Octet ${k+1} of the IP is <b>${o}</b> → it lies in the block starting at <b>${base}</b> (next block starts at ${base+blk}).`);
+  s.push(`Network address: octets before stay the same, octet ${k+1} = ${base}${k<3?', later octets = 0':''} → <b>${n2ip(r.net)}</b>.`);
+  s.push(`Broadcast: octet ${k+1} = ${base+blk-1}${k<3?', later octets = 255':''} → <b>${n2ip(r.bc)}</b>.`);
+  s.push(`First host = network + 1 = <b>${n2ip(r.first)}</b>; last host = broadcast − 1 = <b>${n2ip(r.last)}</b>.`);
+  return s;
+}
+const subFields=(ip,c)=>{const r=sub(ip,c);return[{label:'Network address',kind:'ip',ans:n2ip(r.net)},{label:'Broadcast address',kind:'ip',ans:n2ip(r.bc)},{label:'First usable host',kind:'ip',ans:n2ip(r.first)},{label:'Last usable host',kind:'ip',ans:n2ip(r.last)}];};
+const lg=n=>Math.ceil(Math.log2(n));
+const prefixOf=(a,b)=>{let i=0;while(i<a.length&&a[i]===b[i])i++;return i;};
+
+/* ================= GENERATORS ================= */
+const G={
+ /* ---------- LEVEL 1 ---------- */
+ dec2bin:{lvl:1,title:'Decimal → Binary',make(){
+  const n=rnd(5,250); let rem=n; const st=[];
+  W.forEach(w=>{ if(rem>=w){st.push(`${w}: ${rem} ≥ ${w} → bit <b>1</b>, remainder ${rem-w}`);rem-=w;} else st.push(`${w}: ${rem} < ${w} → bit <b>0</b>`); });
+  return{prompt:`Convert <b>${n}</b> to an 8-bit binary number.`,fields:[{label:'Binary (8 bits)',kind:'bin',ans:n,ph:'e.g. 10101010'}],hint:'Weights: 128 64 32 16 8 4 2 1. Largest weight-la irundhu start panni, fit aana 1, illana 0.',steps:st.concat([`Answer: <b>${b8(n)}</b>`])};}},
+ bin2dec:{lvl:1,title:'Binary → Decimal',make(){
+  const n=rnd(3,254), bs=b8(n); const on=W.filter((w,i)=>bs[i]==='1');
+  return{prompt:`Convert the binary number <b class="mono">${bs}</b> to decimal.`,fields:[{label:'Decimal',kind:'num',ans:n}],hint:'Weights 128 64 32 16 8 4 2 1 – "1" irukkura position-oda weights-ah add pannunga.',steps:[`Write weights under the bits: 128 64 32 16 8 4 2 1`,`Bits that are 1 → ${on.join(' + ')}`,`Sum = <b>${n}</b>`]};}},
+ cidr2mask:{lvl:1,title:'CIDR → Subnet mask',make(){
+  const c=pick([8,16,20,22,24,25,26,27,28,29,30,18,19,21,23]); const k=Math.floor(c/8), m=c%8, v=m?256-(1<<(8-m)):0;
+  return{prompt:`Write the dotted-decimal subnet mask for <b>/${c}</b>.`,fields:[{label:'Subnet mask',kind:'ip',ans:maskIP(c),ph:'255.255.255.0'}],hint:`${c} = ${k}×8 + ${m}. Full octets 255, adhukku apram partial octet.`,steps:[`/${c} = ${k} full octets (255) + <b>${m}</b> extra bits.`,m?`The extra ${m} bits in octet ${k+1}: ${W.slice(0,m).join(' + ')} = <b>${v}</b>.`:`No extra bits, the next octets are 0.`,`Mask = <b>${maskIP(c)}</b>`]};}},
+ mask2cidr:{lvl:1,title:'Subnet mask → CIDR',make(){
+  const c=pick([16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]); const o=maskIP(c).split('.').map(Number);
+  return{prompt:`Convert the mask <b class="mono">${maskIP(c)}</b> to CIDR notation (/?).`,fields:[{label:'CIDR (e.g. /24)',kind:'cidr',ans:c}],hint:'Count the total number of 1 bits. Each 255 = 8 bits.',steps:[`Octets: ${o.join(' . ')} → binary ${o.map(b8).join(' . ')}`,`Count the 1s: ${o.map(x=>b8(x).split('1').length-1).join(' + ')} = <b>${c}</b>`,`Answer: <b>/${c}</b>`]};}},
+ classID:{lvl:1,title:'Class &amp; default mask',make(){
+  const t=pick(['A','B','C']); const f=t==='A'?rnd(1,126):t==='B'?rnd(128,191):rnd(192,223); const ip=`${f}.${rnd(0,255)}.${rnd(0,255)}.${rnd(1,254)}`;
+  const dm={A:'255.0.0.0',B:'255.255.0.0',C:'255.255.255.0'}[t];
+  return{prompt:`Identify the class of <b class="mono">${ip}</b> and its default subnet mask.`,fields:[{label:'Class',kind:'choice',ans:t,opts:[['A','Class A'],['B','Class B'],['C','Class C']]},{label:'Default mask',kind:'ip',ans:dm}],hint:'First octet: 1–126 A, 128–191 B, 192–223 C.',steps:[`First octet = <b>${f}</b>.`,`1–126 → A (/8), 128–191 → B (/16), 192–223 → C (/24).`,`${f} falls in Class <b>${t}</b> → default mask <b>${dm}</b>.`]};}},
+ hostCount:{lvl:1,title:'Hosts in a /n network',make(){
+  const c=rnd(20,30), h=32-c;
+  return{prompt:`For a <b>/${c}</b> network find: host bits, total addresses and usable hosts.`,fields:[{label:'Host bits',kind:'num',ans:h},{label:'Total addresses',kind:'num',ans:Math.pow(2,h)},{label:'Usable hosts',kind:'num',ans:Math.pow(2,h)-2}],hint:'Host bits = 32 − CIDR. Total = 2^host bits. Usable = total − 2.',steps:[`Host bits = 32 − ${c} = <b>${h}</b>.`,`Total addresses = 2^${h} = <b>${Math.pow(2,h)}</b>.`,`Usable = ${Math.pow(2,h)} − 2 (network + broadcast) = <b>${Math.pow(2,h)-2}</b>.`]};}},
+
+ /* ---------- LEVEL 2 ---------- */
+ subnet24:{lvl:2,title:'Network, broadcast &amp; host range',make(){
+  const c=rnd(25,30), ip=`192.168.${rnd(0,254)}.${rnd(1,254)}`;
+  return{prompt:`Host <b class="mono">${ip}/${c}</b>. Find its network address, broadcast address, first and last usable host.`,fields:subFields(ip,c),hint:`Block size = 256 − ${256-(1<<(32-c))} = ${1<<(32-c)}. IP-oda last octet evvalo block-la irukku?`,steps:explainSubnet(ip,c)};}},
+ borrow:{lvl:2,title:'Split a /24 into subnets',make(){
+  const c=rnd(25,29), x=rnd(0,254), b=c-24, h=32-c;
+  return{prompt:`The network <b class="mono">192.168.${x}.0/24</b> is divided into <b>/${c}</b> subnets. Find the number of subnets, usable hosts per subnet, block size and the new subnet mask.`,fields:[{label:'Number of subnets',kind:'num',ans:Math.pow(2,b)},{label:'Usable hosts / subnet',kind:'num',ans:Math.pow(2,h)-2},{label:'Block size',kind:'num',ans:Math.pow(2,h)},{label:'New subnet mask',kind:'ip',ans:maskIP(c)}],hint:'Borrowed bits = new CIDR − 24. Subnets = 2^borrowed. Block size = 2^host bits.',steps:[`Borrowed bits = ${c} − 24 = <b>${b}</b> → subnets = 2^${b} = <b>${Math.pow(2,b)}</b>.`,`Host bits left = 32 − ${c} = ${h} → block size = 2^${h} = <b>${Math.pow(2,h)}</b>, usable = ${Math.pow(2,h)} − 2 = <b>${Math.pow(2,h)-2}</b>.`,`Mask for /${c} = <b>${maskIP(c)}</b>.`]};}},
+ sameSubnet:{lvl:2,title:'Same subnet or not?',make(){
+  const c=rnd(26,29), blk=1<<(32-c), x=rnd(0,254), same=Math.random()<.5, nb=rnd(0,Math.floor(256/blk)-1), base=nb*blk;
+  const a=base+rnd(1,blk-2); let b;
+  if(same){ do{b=base+rnd(1,blk-2);}while(b===a); } else { let ob; do{ob=rnd(0,Math.floor(256/blk)-1);}while(ob===nb); b=ob*blk+rnd(1,blk-2); }
+  const A=`192.168.${x}.${a}`, B=`192.168.${x}.${b}`, ra=sub(A,c), rb=sub(B,c);
+  return{prompt:`Are <b class="mono">${A}</b> and <b class="mono">${B}</b> in the <b>same subnet</b> when the mask is <b class="mono">${maskIP(c)}</b> (/${c})?`,fields:[{label:'Answer',kind:'choice',ans:same?'yes':'no',opts:[['yes','Yes – same subnet'],['no','No – different subnets']]}],hint:'Rendu IP-kum network address kandupidinga. Same network address na same subnet.',steps:[`Block size = ${blk}.`,`${A} → network <b>${n2ip(ra.net)}</b> (range ${n2ip(ra.first)} – ${n2ip(ra.last)}).`,`${B} → network <b>${n2ip(rb.net)}</b>.`,ra.net===rb.net?`Both have the same network address → <b>Yes</b>.`:`Different network addresses → <b>No</b>.`]};}},
+ hostType:{lvl:2,title:'Network, broadcast or host?',make(){
+  const c=rnd(25,29), blk=1<<(32-c), x=rnd(0,254), nb=rnd(0,Math.floor(256/blk)-1), base=nb*blk, t=pick(['network','broadcast','host']);
+  const last=t==='network'?base:t==='broadcast'?base+blk-1:base+rnd(1,blk-2); const ip=`192.168.${x}.${last}`, r=sub(ip,c);
+  return{prompt:`Is <b class="mono">${ip}/${c}</b> a network address, a broadcast address or a usable host address?`,fields:[{label:'Type',kind:'choice',ans:t,opts:[['network','Network address'],['broadcast','Broadcast address'],['host','Usable host']]}],hint:'Subnet-oda network address kandupidinga, apram broadcast. IP avatrula onna?',steps:[`Block size = ${blk}. The subnet of this IP: network <b>${n2ip(r.net)}</b>, broadcast <b>${n2ip(r.bc)}</b>.`,`Usable range: ${n2ip(r.first)} – ${n2ip(r.last)}.`,`${ip} is the ${t==='host'?'<b>usable host</b> (between network and broadcast)':`<b>${t} address</b>`}.`]};}},
+ bitAnd:{lvl:2,title:'Binary AND (find network)',make(){
+  const c=rnd(25,28), o=rnd(1,254), ip=`10.1.${rnd(0,254)}.${o}`, mo=256-(1<<(32-c)), net=o&mo;
+  return{prompt:`Do the bitwise AND of <b class="mono">${ip}</b> with mask <b class="mono">${maskIP(c)}</b>. What is the network address?`,fields:[{label:'Network address',kind:'ip',ans:n2ip(sub(ip,c).net)}],hint:'Only the last octet matters here (the first three masks are 255). AND: 1 AND 1 = 1, everything else = 0.',steps:[`First three octets: mask is 255 → they stay <b>${ip.split('.').slice(0,3).join('.')}</b>.`,`Last octet: ${o} = <code>${b8(o)}</code>`,`Mask octet: ${mo} = <code>${b8(mo)}</code>`,`AND result: <code>${b8(net)}</code> = <b>${net}</b>`,`Network address = <b>${n2ip(sub(ip,c).net)}</b>`]};}},
+
+ /* ---------- LEVEL 3 ---------- */
+ subnetWide:{lvl:3,title:'Network/broadcast (/9 – /23)',make(){
+  const c=pick([17,18,19,20,21,22,23,12,13,14,15]); const ip=c>=17?`172.${rnd(16,31)}.${rnd(0,255)}.${rnd(1,254)}`:`10.${rnd(0,255)}.${rnd(0,255)}.${rnd(1,254)}`;
+  return{prompt:`Host <b class="mono">${ip}/${c}</b>. Find the network address, broadcast address, first and last usable host.`,fields:subFields(ip,c),hint:'Interesting octet 3rd (or 2nd) octet-ah irukkum. Atha vechu block size kandupidinga, appuram same method.',steps:explainSubnet(ip,c)};}},
+ hostsNeed:{lvl:3,title:'Mask for required hosts',make(){
+  const H=pick([10,25,30,50,60,100,120,200,300,500,1000]), h=lg(H+2), c=32-h;
+  return{prompt:`A department needs at least <b>${H} usable hosts</b> in one subnet. Which is the smallest subnet (CIDR) that fits? Give the CIDR, dotted mask and usable hosts of that subnet.`,fields:[{label:'CIDR (e.g. /27)',kind:'cidr',ans:c},{label:'Subnet mask',kind:'ip',ans:maskIP(c)},{label:'Usable hosts',kind:'num',ans:Math.pow(2,h)-2}],hint:'Find host bits h where 2^h − 2 ≥ hosts. CIDR = 32 − h.',steps:[`Need ${H} hosts + 2 (network and broadcast) = ${H+2} addresses.`,`Smallest power of 2 ≥ ${H+2} is 2^${h} = ${Math.pow(2,h)} → <b>${h} host bits</b>.`,`CIDR = 32 − ${h} = <b>/${c}</b> → mask <b>${maskIP(c)}</b>.`,`Usable hosts = ${Math.pow(2,h)} − 2 = <b>${Math.pow(2,h)-2}</b> (≥ ${H} ✔).`]};}},
+ subnetsNeed:{lvl:3,title:'Mask for required subnets',make(){
+  const S=pick([2,3,5,6,9,12,14,18,30]), b=lg(S), c=24+b, h=32-c, x=rnd(0,254);
+  return{prompt:`You must split <b class="mono">192.168.${x}.0/24</b> into at least <b>${S} subnets</b>. How many bits must be borrowed, what is the new CIDR, the new mask and the usable hosts per subnet?`,fields:[{label:'Borrowed bits',kind:'num',ans:b},{label:'New CIDR',kind:'cidr',ans:c},{label:'New subnet mask',kind:'ip',ans:maskIP(c)},{label:'Usable hosts / subnet',kind:'num',ans:Math.pow(2,h)-2}],hint:'Find b where 2^b ≥ subnets needed. New CIDR = 24 + b.',steps:[`Need ${S} subnets → smallest b with 2^b ≥ ${S}: 2^${b} = ${Math.pow(2,b)} → <b>${b} bits</b> borrowed.`,`New CIDR = 24 + ${b} = <b>/${c}</b> → mask <b>${maskIP(c)}</b>.`,`Host bits = 32 − ${c} = ${h} → usable hosts = 2^${h} − 2 = <b>${Math.pow(2,h)-2}</b>.`]};}},
+ nthSubnet:{lvl:3,title:'The N-th subnet',make(){
+  const c=pick([26,27,28]), blk=1<<(32-c), cnt=256/blk, N=rnd(2,cnt), x=rnd(0,254), base=`192.168.${x}.0`, netIp=`192.168.${x}.${(N-1)*blk}`;
+  return{prompt:`<b class="mono">192.168.${x}.0/24</b> is divided into <b>/${c}</b> subnets. Find the details of the <b>${N}${['th','st','nd','rd'][N%10>3||Math.floor(N/10)===1?0:N%10]} subnet</b> (the first subnet is the 1st, i.e. subnet-zero is used).`,fields:subFields(netIp,c),hint:`Block size ${blk}. N-th subnet starts at (N − 1) × ${blk}.`,steps:[`Block size = 2^${32-c} = <b>${blk}</b> → subnets start at ${Array.from({length:Math.min(cnt,5)},(_,i)=>i*blk).join(', ')}${cnt>5?' …':''}.`,`Subnet #${N} network = (${N} − 1) × ${blk} = <b>${(N-1)*blk}</b> → <b>${netIp}</b>.`,`Broadcast = network + ${blk} − 1 = <b>${n2ip(sub(netIp,c).bc)}</b>.`,`First host <b>${n2ip(sub(netIp,c).first)}</b>, last host <b>${n2ip(sub(netIp,c).last)}</b>.`]};}},
+ vlsm:{lvl:3,title:'VLSM allocation',make(){
+  const sets=[[100,50,25],[120,60,30],[60,28,12],[50,20,10],[110,55,20],[28,12,6]]; const needs=pick(sets); const x=rnd(0,254); let off=0; const out=[],st=[];
+  needs.forEach((H,i)=>{const h=lg(H+2),blk=Math.pow(2,h),c=32-h; out.push({H,net:`192.168.${x}.${off}/${c}`}); st.push(`LAN${i+1} needs ${H} hosts → ${H}+2 = ${H+2} ≤ 2^${h} = ${blk} → /${c}. Starts at .${off}, uses .${off} – .${off+blk-1}. → <b>192.168.${x}.${off}/${c}</b>`); off+=blk;});
+  return{prompt:`Use VLSM on <b class="mono">192.168.${x}.0/24</b>. LAN1 needs <b>${needs[0]}</b> hosts, LAN2 <b>${needs[1]}</b> hosts and LAN3 <b>${needs[2]}</b> hosts. Allocate subnets <b>largest first</b>, one after another. Give each as <span class="mono">network/CIDR</span>.`,fields:out.map((o,i)=>({label:`LAN${i+1} (${o.H} hosts)`,kind:'net',ans:o.net,ph:`192.168.${x}.0/25`})),hint:'Largest LAN-ku mudhalla block kudunga. Ovvoru LAN-kum 2^h ≥ hosts + 2. Next subnet, previous subnet mudinjadhum start aagum.',steps:['Sort LANs from largest to smallest (already in order) and give each the smallest block that fits:'].concat(st)};}},
+ summary:{lvl:3,title:'Route summarization',make(){
+  const cnt=pick([2,4,8]), bitsDrop=Math.log2(cnt), start=cnt*rnd(0,Math.floor(120/cnt)), pre=pick(['192.168','172.16','10.10']), nets=Array.from({length:cnt},(_,i)=>`${pre}.${start+i}.0/24`), cidr=24-bitsDrop, first=b8(start), last=b8(start+cnt-1), p=prefixOf(first,last);
+  return{prompt:`Summarize these networks into <b>one</b> route:<br><span class="mono">${nets.join('<br>')}</span>`,fields:[{label:'Summary route (network/CIDR)',kind:'net',ans:`${pre}.${start}.0/${cidr}`,ph:'e.g. 192.168.4.0/22'}],hint:'3rd octet-ah binary-la ezhudhi, first and last-la common bits count pannunga. Adha 16 + common bits = CIDR.',steps:[`The first two octets (${pre}) are the same: 16 bits.`,`3rd octets: first = ${start} = <code>${first}</code>, last = ${start+cnt-1} = <code>${last}</code>.`,`Common leading bits = <b>${p}</b> → CIDR = 16 + ${p} = <b>/${16+p}</b>.`,`Network address = common bits followed by 0s = ${start} → <b>${pre}.${start}.0/${cidr}</b>.`]};}}
+};
+const LEVEL_NAMES={1:'Basic',2:'Easy-medium',3:'Medium'};
+
+/* ================= PRACTICE UI ================= */
+let level=1, cur=null, qNo=0, st={done:0,ok:0,streak:0,total:+(store.get('subTotal')||0)}, checked=false, typeKey='';
+$('totalPill').textContent='Solved: '+st.total;
+function typeList(){ return Object.keys(G).filter(k=>level===0||G[k].lvl===level); }
+function fillTypes(){ $('typeSel').innerHTML='<option value="">🎲 Random from this level</option>'+typeList().map(k=>`<option value="${k}">${G[k].title.replace(/&amp;/g,'&')}</option>`).join(''); }
+function newQ(){
+  const keys=typeList(); const k=$('typeSel').value||pick(keys); typeKey=k; const q=G[k].make(); q.key=k; cur=q; checked=false; qNo++;
+  $('qNo').textContent='Sum #'+qNo; $('qType').textContent=LEVEL_NAMES[G[k].lvl]+' · '+G[k].title.replace(/&amp;/g,'&');
+  $('qPrompt').innerHTML=q.prompt;
+  $('fields').innerHTML=q.fields.map((f,i)=>`<div><label for="f${i}">${f.label}</label>${f.kind==='choice'?`<select id="f${i}"><option value="">– choose –</option>${f.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`:`<input type="text" id="f${i}" autocomplete="off" spellcheck="false" placeholder="${f.ph||''}">`}<div class="fb" id="fb${i}"></div></div>`).join('');
+  ['hintBox','solBox','nextBtn'].forEach(id=>$(id).classList.add('hidden'));
+  $('checkBtn').disabled=false; const f0=$('f0'); if(f0&&f0.tagName==='INPUT') f0.focus();
+}
+function norm(f,v){ v=(v||'').trim(); switch(f.kind){case 'ip':case 'net':return v.replace(/\s/g,'');case 'num':return v.replace(/[,\s]/g,'');case 'cidr':return v.replace(/[\/\s]/g,'');case 'bin':return /^[01]+$/.test(v)?String(parseInt(v,2)):'x';default:return v.toLowerCase();} }
+function show(f){ return f.kind==='cidr'?'/'+f.ans:f.kind==='bin'?b8(f.ans):f.kind==='choice'?(f.opts.find(o=>o[0]===f.ans)||[0,f.ans])[1]:String(f.ans); }
+function solution(){ $('solBox').innerHTML='<b>Step-by-step solution</b><ol>'+cur.steps.map(s=>`<li>${s}</li>`).join('')+'</ol>'; $('solBox').classList.remove('hidden'); }
+function check(){
+  if(!cur) return;
+  if(!cur.fields.some((f,i)=>$('f'+i).value.trim())){ $('fb0').className='fb no'; $('fb0').textContent='Answer type pannunga (illa "Show solution" click pannunga).'; return; }
+  let all=true;
+  cur.fields.forEach((f,i)=>{ const el=$('f'+i); const ok=norm(f,el.value)===norm({kind:f.kind==='bin'?'num':f.kind},String(f.ans)); el.classList.remove('ok','no'); el.classList.add(ok?'ok':'no'); $('fb'+i).className='fb '+(ok?'ok':'no'); $('fb'+i).innerHTML=ok?'✓ Correct':'✗ Correct answer: <span class="mono">'+show(f)+'</span>'; if(!ok) all=false; });
+  if(!checked){ checked=true; st.done++; st.total++; store.set('subTotal',st.total); if(all){st.ok++;st.streak++;} else st.streak=0; updScore(); }
+  solution(); $('nextBtn').classList.remove('hidden'); $('checkBtn').disabled=true;
+}
+function updScore(){ $('sDone').textContent=st.done; $('sOk').textContent=st.ok; $('sStreak').textContent=st.streak; $('totalPill').textContent='Solved: '+st.total; }
+$('checkBtn').onclick=check;
+$('hintBtn').onclick=()=>{ $('hintBox').innerHTML='💡 '+cur.hint; $('hintBox').classList.remove('hidden'); };
+$('solBtn').onclick=()=>{ solution(); if(!checked){ checked=true; st.done++; st.streak=0; updScore(); } $('nextBtn').classList.remove('hidden'); };
+$('nextBtn').onclick=newQ;
+document.addEventListener('keydown',e=>{ if(e.key==='Enter' && !$('practice').classList.contains('hidden') && e.target.tagName!=='BUTTON'){ if(!$('checkBtn').disabled) check(); else if(!$('nextBtn').classList.contains('hidden')) newQ(); } });
+$('lvl').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; level=+b.dataset.l; document.querySelectorAll('#lvl button').forEach(x=>x.classList.toggle('on',x===b)); fillTypes(); newQ(); };
+$('typeSel').onchange=newQ;
+function setTab(t){ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); $('learn').classList.toggle('hidden',t!=='learn'); $('practice').classList.toggle('hidden',t!=='practice'); if(t==='practice'&&!cur){ fillTypes(); newQ(); } window.scrollTo({top:0}); }
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('goPractice').onclick=()=>setTab('practice');
+drawBits(); drawCidr();
+if(location.hash==='#practice') setTab('practice');
+</script>
+</body>
+</html>
