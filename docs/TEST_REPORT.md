@@ -1,14 +1,14 @@
 # Test Report — NetPrep CCNA Practice Suite
 
-Generated: 2026-12-20 14:16 UTC · Node v26.13.0 · Google Chrome 159.0.8154.108
+Generated: 2026-12-20 14:20 UTC · Node v26.13.0 · Google Chrome 159.0.8154.108
 
-**Overall: 198/206 checks passed** ❌
+**Overall: 206/206 checks passed** ✅
 
 ## Summary
 
 | Layer | Suite | Passed | Status |
 |---|---|---|---|
-| Deployment / "backend" (HTTP) | deployed-site | 14/22 | ❌ 8 failing |
+| Deployment / "backend" (HTTP) | deployed-site | 22/22 | ✅ pass |
 | Logic & data (Node) | exam-bank | 23/23 | ✅ pass |
 | Logic & data (Node) | interview-logic | 15/15 | ✅ pass |
 | Logic & data (Node) | lab-logic | 12/12 | ✅ pass |
@@ -38,30 +38,30 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 
 ## Detailed results
 
-### deployed-site — 14/22
+### deployed-site — 22/22
 
 | # | Test | Result |
 |---|---|---|
 | 1 | GET / → 200 text/html | ✅ |
-| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 161631B ≠ local 161850B (host may be serving an older commit, or local changes are not pushed yet) |
+| 2 | GET / body is identical to local index.html (deployed = committed) | ✅ |
 | 3 | GET / contains page marker "NetPrep" and a <title> | ✅ |
 | 4 | GET /index.html → 200 text/html | ✅ |
-| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 161631B ≠ local 161850B (host may be serving an older commit, or local changes are not pushed yet) |
+| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ✅ |
 | 6 | GET /index.html contains page marker "NetPrep" and a <title> | ✅ |
 | 7 | GET /subnetting.html → 200 text/html | ✅ |
-| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ❌ deployed 38572B ≠ local 38631B (host may be serving an older commit, or local changes are not pushed yet) |
+| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ✅ |
 | 9 | GET /subnetting.html contains page marker "Subnetting" and a <title> | ✅ |
 | 10 | GET /ccna-exam.html → 200 text/html | ✅ |
-| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 109382B ≠ local 109604B (host may be serving an older commit, or local changes are not pushed yet) |
+| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ✅ |
 | 12 | GET /ccna-exam.html contains page marker "CCNA" and a <title> | ✅ |
-| 13 | GET /scenarios.html → 200 text/html | ❌ status 404 |
-| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ❌ deployed 10B ≠ local 52430B (host may be serving an older commit, or local changes are not pushed yet) |
-| 15 | GET /scenarios.html contains page marker "Scenario Lab" and a <title> | ❌ marker/title missing |
+| 13 | GET /scenarios.html → 200 text/html | ✅ |
+| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ✅ |
+| 15 | GET /scenarios.html contains page marker "Scenario Lab" and a <title> | ✅ |
 | 16 | unknown path returns 404 (not a soft 200) | ✅ |
 | 17 | HEAD request works | ✅ |
 | 18 | served over HTTPS | ✅ |
 | 19 | response time under 5 s for each page (warm) | ✅ |
-| 20 | every relative link between pages resolves to a 200 | ❌ scenarios.html → 404 |
+| 20 | every relative link between pages resolves to a 200 | ✅ |
 | 21 | no server API exists: /api, /api/questions return 404 (documented as static-only) | ✅ |
 | 22 | only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs | ✅ |
 

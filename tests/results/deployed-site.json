@@ -7,8 +7,7 @@
     },
     {
       "name": "GET / body is identical to local index.html (deployed = committed)",
-      "ok": false,
-      "err": "deployed 161631B ≠ local 161850B (host may be serving an older commit, or local changes are not pushed yet)"
+      "ok": true
     },
     {
       "name": "GET / contains page marker \"NetPrep\" and a <title>",
@@ -20,8 +19,7 @@
     },
     {
       "name": "GET /index.html body is identical to local index.html (deployed = committed)",
-      "ok": false,
-      "err": "deployed 161631B ≠ local 161850B (host may be serving an older commit, or local changes are not pushed yet)"
+      "ok": true
     },
     {
       "name": "GET /index.html contains page marker \"NetPrep\" and a <title>",
@@ -33,8 +31,7 @@
     },
     {
       "name": "GET /subnetting.html body is identical to local subnetting.html (deployed = committed)",
-      "ok": false,
-      "err": "deployed 38572B ≠ local 38631B (host may be serving an older commit, or local changes are not pushed yet)"
+      "ok": true
     },
     {
       "name": "GET /subnetting.html contains page marker \"Subnetting\" and a <title>",
@@ -46,8 +43,7 @@
     },
     {
       "name": "GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed)",
-      "ok": false,
-      "err": "deployed 109382B ≠ local 109604B (host may be serving an older commit, or local changes are not pushed yet)"
+      "ok": true
     },
     {
       "name": "GET /ccna-exam.html contains page marker \"CCNA\" and a <title>",
@@ -55,18 +51,15 @@
     },
     {
       "name": "GET /scenarios.html → 200 text/html",
-      "ok": false,
-      "err": "status 404"
+      "ok": true
     },
     {
       "name": "GET /scenarios.html body is identical to local scenarios.html (deployed = committed)",
-      "ok": false,
-      "err": "deployed 10B ≠ local 52430B (host may be serving an older commit, or local changes are not pushed yet)"
+      "ok": true
     },
     {
       "name": "GET /scenarios.html contains page marker \"Scenario Lab\" and a <title>",
-      "ok": false,
-      "err": "marker/title missing"
+      "ok": true
     },
     {
       "name": "unknown path returns 404 (not a soft 200)",
@@ -86,8 +79,7 @@
     },
     {
       "name": "every relative link between pages resolves to a 200",
-      "ok": false,
-      "err": "scenarios.html → 404"
+      "ok": true
     },
     {
       "name": "no server API exists: /api, /api/questions return 404 (documented as static-only)",
