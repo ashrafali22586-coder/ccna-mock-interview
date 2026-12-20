@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetPrep – CCNA Revision, 7 Practice Sets &amp; Real Exam Simulator</title>
+<meta name="claude:search" content="A CCNA 200-301 revision and exam practice site. Revise each exam domain with cheat sheets, play activities (flashcards, matching, ordering, Cisco CLI command lab), take seven 25-question practice sets and then a timed 100-question real-exam simulation with domain-weighted questions, flagging, a question palette, a scaled score and a full review of mistakes. Light cream and indigo design; also called a CCNA mock test or exam simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#17203d;--muted:#6b7390;--line:#e6dfcf;--indigo:#3b2fcf;--indigo-d:#2a20a6;--indigo-l:#ecebff;--coral:#ff6a4d;--good:#12a37f;--good-l:#dcf6ee;--warn:#e8a200;--warn-l:#fff3d1;--bad:#e5484d;--bad-l:#ffe5e5;--shadow:0 1px 0 #fff inset,0 10px 30px -12px rgba(23,32,61,.25);--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;background-image:radial-gradient(circle at 12% 8%,#ffe9d6 0,transparent 32%),radial-gradient(circle at 92% 2%,#e3e1ff 0,transparent 34%)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 14px}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:1.3rem;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand i{font-style:normal;background:var(--indigo);color:#fff;border-radius:10px;padding:2px 9px;font-size:1rem}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;font-size:.85rem;color:var(--muted);text-decoration:none;display:inline-block}
+a.pill:hover{background:#fff;color:var(--ink)}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--indigo);color:#fff;font-weight:700;border-radius:13px;padding:11px 20px;box-shadow:0 8px 18px -8px var(--indigo);transition:.15s}
+.btn:hover{background:var(--indigo-d);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.coral{background:var(--coral);box-shadow:0 8px 18px -8px var(--coral)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:#fff;transform:none}
+.btn.sm{padding:7px 13px;font-size:.88rem;border-radius:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.08;font-weight:800;margin:6px 0 8px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{color:#3b4366;max-width:700px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;background:#efe9da;padding:5px;border-radius:14px;width:fit-content;max-width:100%;margin:6px 0 18px;flex-wrap:wrap}
+.tab{background:transparent;padding:9px 15px;border-radius:10px;font-weight:700;color:var(--muted)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+.muted{color:var(--muted)}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:"JetBrains Mono";}
+.chip.t{font-family:"DM Sans"}
+.box{border-radius:14px;padding:12px 15px;margin:12px 0;border:1px solid}
+.box.tip{background:var(--warn-l);border-color:#f3dc92}
+.box.good{background:var(--good-l);border-color:#a8e5d0}
+.box.bad{background:var(--bad-l);border-color:#f7bcbc}
+.box.info{background:var(--indigo-l);border-color:#d3d0ff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 14px}
+.stat b{display:block;font-family:Fraunces;font-size:1.35rem;line-height:1.1}
+.stat span{font-size:.78rem;color:var(--muted)}
+input[type=text],select{font:inherit;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:9px 12px;width:100%}
+input:focus,select:focus{outline:3px solid var(--indigo-l);border-color:var(--indigo)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sub button{padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:700;color:var(--muted)}
+.sub button.on{background:var(--indigo-l);border-color:var(--indigo);color:var(--indigo-d)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* revise */
+details.dom{background:#fff;border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0;overflow:hidden}
+details.dom summary{cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:center;font-weight:700;list-style:none}
+details.dom summary::-webkit-details-marker{display:none}
+details.dom[open] summary{background:var(--indigo-l)}
+.wbadge{margin-left:auto;font-size:.78rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.dbody{padding:6px 20px 18px}
+.dbody ul{margin:8px 0;padding-left:20px}.dbody li{margin:7px 0}
+.h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800;margin:14px 0 6px}
+
+/* set cards */
+.setcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.setcard h3{font-size:1.15rem}
+.setcard .best{font-size:.82rem;color:var(--muted)}
+.setcard .best b{color:var(--good)}
+
+/* flashcards */
+.fc{perspective:900px;height:210px;cursor:pointer;margin:10px 0}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.fc .f{background:#fff;font-family:Fraunces;font-size:1.35rem}
+.fc .b{background:var(--indigo);color:#fff;transform:rotateY(180deg);font-size:1.15rem;font-weight:500}
+.fc small{font-family:"DM Sans";font-size:.75rem;opacity:.7;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mi{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:#fff;border:2px solid var(--line);margin-bottom:9px;font-weight:700}
+.mi:hover{border-color:#c9c4f5}
+.mi.sel{border-color:var(--indigo);background:var(--indigo-l)}
+.mi.ok{border-color:var(--good);background:var(--good-l);cursor:default}
+.mi.no{border-color:var(--bad);background:var(--bad-l);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* order */
+.ord{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.ostep{padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;text-align:left;font-weight:600;width:100%}
+.ostep.used{opacity:.35;pointer-events:none}
+.ans .ostep{border-color:var(--indigo);background:var(--indigo-l)}
+.ans .ostep.ok{border-color:var(--good);background:var(--good-l)}
+.ans .ostep.no{border-color:var(--bad);background:var(--bad-l)}
+
+/* cli */
+.term{background:#0e1428;color:#d9e2ff;border-radius:14px;padding:16px;font-family:"JetBrains Mono";font-size:.95rem}
+.term .p{color:#7ee0b5}
+.term input{background:transparent;border:0;color:#fff;font-family:inherit;width:70%;padding:0;font-size:inherit;outline:0}
+.term .task{color:#ffd479;margin-bottom:10px;font-family:"DM Sans";font-size:1rem}
+
+/* runner */
+.rtop{position:sticky;top:0;z-index:5;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin:-18px -18px 16px;padding-left:18px;padding-right:18px}
+.rtop .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timer{font-family:"JetBrains Mono";font-weight:700;font-size:1.15rem;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:5px 12px}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.rgrid{display:grid;grid-template-columns:1fr 250px;gap:18px;align-items:start}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qtext{font-size:1.18rem;font-weight:500;margin:6px 0 16px;line-height:1.5}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--line);border-radius:13px;margin:9px 0;cursor:pointer;background:#fff;transition:.12s}
+.opt:hover{border-color:#c9c4f5}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.opt.multi .k{border-radius:8px}
+.opt.sel{border-color:var(--indigo);background:var(--indigo-l)}
+.opt.sel .k{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.opt.good{border-color:var(--good);background:var(--good-l)}
+.opt.good .k{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.bad{border-color:var(--bad);background:var(--bad-l)}
+.opt.bad .k{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.locked{cursor:default}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pal button{height:38px;border-radius:9px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:.85rem}
+.pal button.ans{background:var(--indigo-l);border-color:#bdb8f7}
+.pal button.flag{background:var(--warn-l);border-color:var(--warn)}
+.pal button.cur{outline:3px solid var(--indigo);outline-offset:1px}
+.pal button.ok{background:var(--good-l);border-color:var(--good)}
+.pal button.no{background:var(--bad-l);border-color:var(--bad)}
+.legend{font-size:.75rem;color:var(--muted);margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--line)}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(23,32,61,.5);display:grid;place-items:center;z-index:20;padding:20px}
+.modal .card{max-width:440px;margin:0}
+
+/* result */
+.rres{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.ring{position:relative;width:190px;height:190px;margin:8px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fraunces;font-size:2.4rem;text-align:center;line-height:1.05}
+.ring b small{display:block;font-family:"DM Sans";font-size:.8rem;color:var(--muted);font-weight:500}
+.verdict{display:inline-block;padding:8px 18px;border-radius:999px;font-weight:800;color:#fff;font-size:1.05rem}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bar{height:9px;background:#ece5d4;border-radius:9px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:9px}
+.rev{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+.rev.ok{border-left:6px solid var(--good)}.rev.no{border-left:6px solid var(--bad)}.rev.skip{border-left:6px solid var(--warn)}
+.rev p{margin:6px 0}
+@media(max-width:820px){.rgrid,.rres{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr 1fr}.pal{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= MAIN ================= -->
+<div id="main">
+  <div class="top">
+    <a class="brand" href="index.html"><i>Net</i>Prep</a>
+    <div class="row">
+      <a class="pill" href="index.html">🎤 Mock interview</a>
+      <a class="pill" href="subnetting.html">🔢 Subnetting Lab</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>CCNA <em>Revision</em> &amp; Real Exam</h1>
+    <p>Mudhalla revise pannunga, activities-la practice pannunga, apram <b>7 sets × 25 questions</b> (175 questions, ella domain-um). Kadaisila <b>real exam simulator</b>: 100 questions, 120 minutes, scaled score – ennoda exam maadhiri.</p>
+    <div class="stats">
+      <div class="stat"><b id="stQ">175</b><span>questions</span></div>
+      <div class="stat"><b>7</b><span>practice sets</span></div>
+      <div class="stat"><b>6</b><span>exam domains</span></div>
+      <div class="stat"><b id="stBest">–</b><span>best real-exam score</span></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="revise">📘 Revise</button>
+    <button class="tab" data-t="act">🎮 Activities</button>
+    <button class="tab" data-t="sets">📝 7 Practice sets</button>
+    <button class="tab" data-t="exam">🏁 Real exam</button>
+  </div>
+
+  <!-- REVISE -->
+  <section id="p-revise">
+    <div class="box info">Ovvoru domain-kum cheat sheet. Open pannitu padinga, "Drill this domain" click panni 10 questions try pannunga. Exam weightage (%) domain pakkathula irukku.</div>
+    <div id="reviseList"></div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section id="p-act" class="hidden">
+    <div class="sub" id="actTabs">
+      <button data-a="flash" class="on">🃏 Flashcards</button>
+      <button data-a="match">🔗 Match pairs</button>
+      <button data-a="order">🔢 Put in order</button>
+      <button data-a="cli">⌨️ CLI command lab</button>
+    </div>
+    <div id="a-flash" class="card"></div>
+    <div id="a-match" class="card hidden"></div>
+    <div id="a-order" class="card hidden"></div>
+    <div id="a-cli" class="card hidden"></div>
+    <div class="box tip">Subnetting practice venumna: <a href="subnetting.html"><b>Subnetting Lab</b></a> (basic → medium sums with solutions).</div>
+  </section>
+
+  <!-- SETS -->
+  <section id="p-sets" class="hidden">
+    <div class="box info">Ovvoru set-kum <b>25 questions</b>: Fundamentals 5 · Access 5 · IP Connectivity 6 · IP Services 3 · Security 4 · Automation 2. Ella 7 sets serndhu 175 questions – repeat illa.
+      <label style="display:block;margin-top:8px"><input type="checkbox" id="instant" checked> Ovvoru question-kum udane answer + explanation kaattu (practice mode)</label></div>
+    <div class="grid" id="setGrid"></div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="p-exam" class="hidden">
+    <div class="card">
+      <h2 style="font-size:1.6rem">🏁 Real exam simulator</h2>
+      <p>Cisco CCNA 200-301 exam maadhiri: <b>100 questions · 120 minutes</b>, domain weightage-padi mix:</p>
+      <div class="chips" id="examMix" style="margin-bottom:12px"></div>
+      <ul>
+        <li>Answer feedback exam mudiyara varai kidaiyaadhu.</li>
+        <li>Previous / Next, <b>Flag for review</b>, question palette use pannalam.</li>
+        <li>"Choose two" maadhiri multiple-answer questions irukku (all-or-nothing marks).</li>
+        <li>Scaled score 300–1000; <b>825 = pass</b> (idhu simulation, official Cisco scoring illa).</li>
+        <li>Time mudinjaa automatic-ah submit aagum.</li>
+      </ul>
+      <div class="box tip">Tip: First 120 minutes-ku oru kaiyil timer paatha mathiri, 100 questions → ~72 sec per question.</div>
+      <button class="btn coral" id="startExam">Start real exam →</button>
+    </div>
+    <div class="card" id="examHist"></div>
+  </section>
+</div>
+
+<!-- ================= RUNNER ================= -->
+<div id="runner" class="hidden">
+  <div class="rtop"><div class="in">
+    <b id="rTitle" style="font-family:Fraunces;font-size:1.1rem"></b>
+    <span class="pill" id="rProg"></span>
+    <span class="timer hidden" id="rTimer"></span>
+    <span style="margin-left:auto"></span>
+    <button class="btn ghost sm" id="rFlag">🚩 Flag</button>
+    <button class="btn coral sm" id="rEnd">End &amp; submit</button>
+  </div></div>
+  <div class="rgrid">
+    <div class="card" id="rCard"></div>
+    <div class="card" style="position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto">
+      <b>Question palette</b>
+      <div class="pal" id="pal" style="margin-top:10px"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESULT ================= -->
+<div id="result" class="hidden">
+  <div class="top"><a class="brand" href="index.html"><i>Net</i>Prep</a><span class="pill" id="resTitle"></span></div>
+  <div class="rres">
+    <div class="card" style="text-align:center">
+      <div class="muted" id="resLabel">Your score</div>
+      <div class="ring" id="resRing"></div>
+      <div class="verdict" id="resVerdict"></div>
+      <p class="muted" id="resMsg"></p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="resHome">Back to dashboard</button>
+        <button class="btn ghost" id="resRetry">Try again</button>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3 style="margin-bottom:8px">Domain-wise result</h3>
+        <table><thead><tr><th>Domain</th><th>Correct</th><th>%</th><th style="width:34%"></th></tr></thead><tbody id="resDom"></tbody></table>
+        <p class="muted" id="resTime" style="margin:10px 0 0"></p></div>
+      <div class="card"><h3 style="margin-bottom:8px">Review</h3>
+        <div class="sub" id="revFilter">
+          <button data-f="all" class="on">All</button><button data-f="wrong">Wrong</button><button data-f="skip">Unanswered</button><button data-f="flag">Flagged</button>
+        </div>
+        <div id="revList"></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div id="modalHost"></div>
+
+<script>
+const Q=(d,text,opts,why,k)=>({d,text,opts,why,k:k||1});
+/* Q(domain, text, options, explanation, k)  → first k options are the CORRECT ones (k defaults 1). Options are shuffled at runtime. */
+const QB = [
+/* ============ NETWORK FUNDAMENTALS (35) ============ */
+Q('fund',"Which device makes forwarding decisions based on the destination IP address?",["Router","Layer 2 switch","Hub","Repeater"],"A router is a Layer 3 device and forwards packets using the destination IP address and its routing table."),
+Q('fund',"In the three-tier hierarchical campus model, which layer provides high-speed transport between distribution blocks and should avoid policy-based processing?",["Core","Access","Distribution","Edge"],"The core layer is the high-speed backbone and should switch packets as fast as possible without policy processing."),
+Q('fund',"In a spine-leaf topology, how are the switches connected?",["Every leaf switch connects to every spine switch; leaf switches do not connect to each other","Every spine switch connects to every other spine switch only","Leaf switches are connected in a ring","Each leaf connects to one spine only"],"Spine-leaf gives predictable latency: each leaf has a link to every spine, and leaf-to-leaf traffic crosses a spine."),
+Q('fund',"Which two statements about single-mode fiber are true? (Choose two.)",["It uses a laser light source","It supports longer distances than multimode fiber","It has a larger core than multimode fiber","It is cheaper than multimode fiber"],"Single-mode fiber has a very small core, uses lasers and reaches tens of kilometres; it is normally more expensive than multimode.",2),
+Q('fund',"Which IEEE standard provides up to 30 W of Power over Ethernet at the PSE?",["802.3at","802.3af","802.3ab","802.3z"],"802.3af (PoE) = 15.4 W, 802.3at (PoE+) = 30 W, 802.3bt (PoE++) = 60/90 W."),
+Q('fund',"An interface shows late collisions and CRC errors. What is the most likely cause?",["A duplex mismatch","An incorrect IP address","A wrong VLAN assignment","A disabled CDP"],"Late collisions and CRC errors on a link that is up are classic duplex-mismatch symptoms."),
+Q('fund',"The output of show interfaces shows 'GigabitEthernet0/1 is administratively down, line protocol is down'. What is the cause?",["The interface has been shut down with the shutdown command","The cable is unplugged","The remote device is powered off","There is a speed mismatch"],"Administratively down means shutdown was configured; use no shutdown to enable it."),
+Q('fund',"What is the correct order of the TCP three-way handshake?",["SYN, SYN-ACK, ACK","SYN, ACK, SYN-ACK","ACK, SYN, SYN-ACK","SYN-ACK, SYN, ACK"],"The client sends SYN, the server answers SYN-ACK, the client completes with ACK."),
+Q('fund',"Which transport protocol and port does TFTP use?",["UDP 69","TCP 69","UDP 21","TCP 20"],"TFTP is a simple connectionless file transfer protocol that uses UDP port 69."),
+Q('fund',"Why is UDP preferred over TCP for VoIP traffic?",["It has lower overhead and retransmitting late packets would only add delay","It guarantees in-order delivery","It encrypts the voice stream","It uses a three-way handshake for every packet"],"Real-time traffic tolerates small loss but not delay, so UDP's low overhead and lack of retransmission is better."),
+Q('fund',"Which IPv4 address is NOT in a private range defined by RFC 1918?",["172.32.1.1","10.20.30.40","172.31.255.254","192.168.255.1"],"Private ranges are 10.0.0.0/8, 172.16.0.0–172.31.255.255 and 192.168.0.0/16. 172.32.x.x is public."),
+Q('fund',"How many usable host addresses are in the 192.168.10.0/27 subnet?",["30","32","62","14"],"/27 leaves 5 host bits: 2^5 − 2 = 30 usable hosts."),
+Q('fund',"What is the network address of host 172.16.45.100/20?",["172.16.32.0","172.16.40.0","172.16.45.0","172.16.0.0"],"/20 has a block size of 16 in the third octet. 45 falls in the block starting at 32, so the network is 172.16.32.0."),
+Q('fund',"Which summary route covers 10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24 and 10.1.3.0/24 with no extra addresses?",["10.1.0.0/22","10.1.0.0/23","10.1.0.0/21","10.1.0.0/24"],"Four contiguous /24 networks share the first 22 bits, so 10.1.0.0/22 summarises them exactly."),
+Q('fund',"What is the broadcast address of the subnet that contains host 192.168.5.77/26?",["192.168.5.127","192.168.5.255","192.168.5.95","192.168.5.63"],"/26 block size is 64. 77 is in the 64–127 block, so the broadcast address is 192.168.5.127."),
+Q('fund',"Which prefix identifies IPv6 link-local addresses?",["FE80::/10","FC00::/7","FF00::/8","2000::/3"],"Link-local unicast addresses are in FE80::/10 and are valid only on the local link."),
+Q('fund',"Which is a valid shortened form of 2001:0DB8:0000:0000:0000:0000:0000:0001?",["2001:DB8::1","2001:DB8:::1","2001:DB8::0001::1","2001:DB8:0::1::"],"Leading zeros can be removed and one run of all-zero groups can be replaced with :: (only once)."),
+Q('fund',"Which IPv6 address is the all-routers link-local multicast address?",["FF02::2","FF02::1","FF05::2","FE80::2"],"FF02::1 is all nodes and FF02::2 is all routers on the local link."),
+Q('fund',"Which IPv6 range is reserved for unique local addresses?",["FC00::/7","FE80::/10","2001:DB8::/32","FF00::/8"],"Unique local addresses (the IPv6 equivalent of private addressing) are in FC00::/7."),
+Q('fund',"An interface has MAC address 0011.2233.4455. What is its EUI-64 interface ID?",["0211:22FF:FE33:4455","0011:22FF:FE33:4455","0211:2233:FFFE:4455","FF11:22FF:FE33:4455"],"EUI-64 inserts FFFE in the middle and flips the 7th bit of the first byte (00 → 02)."),
+Q('fund',"Which message does a router send so that hosts can use SLAAC to build their own IPv6 address?",["Router Advertisement (RA)","Neighbor Solicitation","DHCPv6 Request","Echo Reply"],"The RA carries the prefix; hosts append an interface ID to create a global unicast address."),
+Q('fund',"Which Windows command displays the IP address, subnet mask, default gateway and DNS servers of all adapters?",["ipconfig /all","netstat -an","tracert","nslookup"],"ipconfig /all shows the complete IP configuration of every adapter."),
+Q('fund',"Which three 2.4 GHz channels do not overlap in most regions?",["1, 6 and 11","1, 5 and 9","2, 7 and 12","3, 8 and 13"],"Channels 1, 6 and 11 are 25 MHz apart and do not overlap."),
+Q('fund',"Which wireless security protocol replaces the PSK 4-way handshake with Simultaneous Authentication of Equals (SAE)?",["WPA3-Personal","WPA2-Personal","WEP","WPA-Enterprise"],"WPA3-Personal uses SAE, which resists offline dictionary attacks."),
+Q('fund',"Which device centrally manages many lightweight access points?",["Wireless LAN Controller","Layer 2 switch","Firewall","DHCP server"],"A WLC manages lightweight APs over CAPWAP tunnels."),
+Q('fund',"Which statement describes a Type 1 hypervisor?",["It runs directly on the server hardware","It runs as an application on top of a host operating system","It is a container engine","It only runs on end-user laptops"],"A Type 1 (bare-metal) hypervisor such as ESXi installs directly on hardware."),
+Q('fund',"What is a key difference between containers and virtual machines?",["Containers share the host operating system kernel","Containers include a full guest operating system","Containers need a Type 1 hypervisor for each app","Containers cannot be portable"],"Containers are lightweight because they share the host kernel, while each VM has its own guest OS."),
+Q('fund',"A switch receives a frame whose destination MAC address is not in its MAC address table. What does it do?",["Floods the frame out all ports except the ingress port","Drops the frame","Sends the frame back out the ingress port","Sends an ARP request to the router"],"Unknown unicast frames are flooded out of all ports in the VLAN except the one on which they arrived."),
+Q('fund',"When does a switch add an entry to its MAC address table?",["When it receives a frame, using the source MAC address","When it receives a frame, using the destination MAC address","When an ARP reply is received","When the administrator configures a VLAN"],"A switch learns by reading the source MAC address of incoming frames."),
+Q('fund',"What is the default MAC address aging time on a Cisco switch?",["300 seconds","60 seconds","180 seconds","600 seconds"],"Dynamic MAC entries age out after 300 seconds of inactivity by default."),
+Q('fund',"Which description matches a collapsed core (two-tier) design?",["The core and distribution layers are combined into one layer","The access and distribution layers are combined","There is no access layer","Each access switch connects directly to the internet"],"A collapsed core merges core and distribution functions, which suits smaller campuses."),
+Q('fund',"Which statement describes a typical SOHO network?",["A single multifunction device provides routing, switching, wireless and firewall services","It uses a spine-leaf fabric","It requires a three-tier campus design","It needs a dedicated WLC and a core switch pair"],"SOHO networks normally use one integrated device from the ISP or a consumer router."),
+Q('fund',"Which cloud service model gives developers a platform with an operating system and runtime to deploy applications without managing the servers?",["PaaS","IaaS","SaaS","DaaS"],"PaaS provides the platform; IaaS provides virtual infrastructure; SaaS provides the finished application."),
+Q('fund',"Which device inspects traffic up to the application layer and can include IPS and application visibility?",["Next-generation firewall","Hub","Layer 2 switch","Access point"],"An NGFW adds application awareness, IPS and other features to traditional stateful firewalling."),
+Q('fund',"Which two statements describe a Layer 3 switch? (Choose two.)",["It can route between VLANs using SVIs","It can have routed (no switchport) interfaces","It can only forward frames using MAC addresses","It cannot run routing protocols"],"A multilayer switch can perform inter-VLAN routing with SVIs and can have routed ports with IP addresses.",2),
+
+/* ============ NETWORK ACCESS (35) ============ */
+Q('access',"Which command assigns a switch port that is already in access mode to VLAN 20?",["switchport access vlan 20","switchport trunk allowed vlan 20","vlan 20 access","switchport mode vlan 20"],"switchport access vlan <id> places an access port in a VLAN."),
+Q('access',"Which VLAN range is the normal range on a Cisco switch?",["1–1005","1–4094","1006–4094","2–999"],"VLANs 1–1005 are normal range; 1006–4094 are extended range."),
+Q('access',"Which command assigns voice VLAN 150 to an access port that connects an IP phone?",["switchport voice vlan 150","switchport access voice 150","voice vlan 150 trunk","switchport trunk native vlan 150"],"The voice VLAN carries tagged phone traffic while the data VLAN stays untagged for the PC."),
+Q('access',"What is the default native VLAN on an 802.1Q trunk?",["VLAN 1","VLAN 0","VLAN 99","VLAN 1002"],"The native VLAN is VLAN 1 by default and its frames are sent untagged."),
+Q('access',"Which statement about 802.1Q tagging is true?",["It inserts a 4-byte tag into the Ethernet frame","It encapsulates the whole frame in a new header","It is a Cisco-proprietary protocol","It tags frames of the native VLAN"],"802.1Q adds a 4-byte tag (including the 12-bit VLAN ID); the native VLAN is not tagged."),
+Q('access',"Two switches are connected. Both ports are set to switchport mode dynamic auto. What is the result?",["The link operates as an access port","The link becomes a trunk","The link is err-disabled","The link becomes an EtherChannel"],"Dynamic auto only responds to DTP; two auto ports never initiate, so no trunk forms."),
+Q('access',"Which message indicates a native VLAN mismatch on a trunk?",["A CDP native VLAN mismatch message","An SNMP trap about duplex","A port-security violation","A DHCP snooping violation"],"CDP reports %CDP-4-NATIVE_VLAN_MISMATCH when the two ends of a trunk use different native VLANs."),
+Q('access',"Which configuration is required on a router for router-on-a-stick inter-VLAN routing?",["A trunk to the switch with a subinterface per VLAN","A separate physical interface for every VLAN","An access port to the switch","A single IP address for all VLANs"],"Subinterfaces on a single trunked link provide a default gateway for each VLAN."),
+Q('access',"Which command configures a router subinterface for VLAN 10?",["encapsulation dot1Q 10","switchport access vlan 10","vlan 10 tag","trunk encapsulation 10"],"Under the subinterface, encapsulation dot1Q <vlan> maps it to the VLAN (add native for the native VLAN)."),
+Q('access',"What is required on a Layer 3 switch to route between VLAN 10 and VLAN 20 using SVIs?",["ip routing and an SVI with an IP address for each VLAN","A router-on-a-stick connection","A trunk to an external router","A separate VTP domain"],"Enable ip routing, then configure interface vlan 10 and interface vlan 20 with IP addresses."),
+Q('access',"What is the default CDP update (advertisement) interval?",["60 seconds","30 seconds","180 seconds","10 seconds"],"CDP sends advertisements every 60 seconds with a holdtime of 180 seconds."),
+Q('access',"Which statement about LLDP is true?",["It is an IEEE 802.1AB vendor-neutral discovery protocol","It is Cisco proprietary","It works at Layer 3","It is enabled by default on all Cisco switches"],"LLDP is the open standard counterpart to CDP; on Cisco devices it must be enabled with lldp run."),
+Q('access',"Which command enables LLDP globally on a Cisco switch?",["lldp run","cdp run","lldp enable","lldp transmit"],"lldp run turns on LLDP globally."),
+Q('access',"Which command disables CDP only on one interface?",["no cdp enable","no cdp run","cdp disable","no cdp advertise-v2"],"no cdp enable under the interface stops CDP on that port; no cdp run stops it globally."),
+Q('access',"Which two protocols can dynamically negotiate an EtherChannel? (Choose two.)",["LACP","PAgP","DTP","VTP"],"LACP (IEEE 802.3ad/802.1AX) and PAgP (Cisco) negotiate bundles. DTP negotiates trunks.",2),
+Q('access',"Which LACP mode combination will form an EtherChannel?",["active – passive","passive – passive","desirable – auto","on – desirable"],"At least one side must be active. passive–passive never starts negotiation."),
+Q('access',"Which command adds interface Gi0/1 to port-channel 1 using LACP?",["channel-group 1 mode active","channel-protocol pagp","port-channel 1 mode desirable","etherchannel 1 lacp"],"channel-group 1 mode active uses LACP; desirable/auto are PAgP modes."),
+Q('access',"Why would an EtherChannel member port show as suspended (s)?",["Its configuration (speed, duplex, VLANs) does not match the other members","The port-channel has too many members","STP is disabled","CDP is not running"],"All member ports must have consistent settings, otherwise they are suspended."),
+Q('access',"Which state does RSTP NOT use?",["Listening","Discarding","Learning","Forwarding"],"RSTP uses discarding, learning and forwarding. Listening and blocking are classic 802.1D states."),
+Q('access',"How is the STP root bridge elected?",["The switch with the lowest bridge ID (priority, then MAC address)","The switch with the highest MAC address","The switch with the most ports","The switch with the highest priority value"],"The lowest bridge ID wins; priority is compared first and MAC address breaks ties."),
+Q('access',"What is the default STP bridge priority?",["32768","4096","1","65535"],"Default priority is 32768 (plus the VLAN ID as the extended system ID in PVST+)."),
+Q('access',"Which command makes a switch the root bridge for VLAN 10?",["spanning-tree vlan 10 root primary","spanning-tree vlan 10 priority 65535","spanning-tree root vlan 10","spanning-tree portfast vlan 10"],"root primary lowers the priority enough for the switch to become root."),
+Q('access',"What is the purpose of PortFast?",["It moves an access port directly to forwarding","It blocks BPDUs","It elects the root bridge faster","It bundles ports"],"PortFast skips the listening/learning delay on ports that connect to end hosts."),
+Q('access',"What does BPDU Guard do when it receives a BPDU on a PortFast port?",["Places the port in err-disabled state","Ignores the BPDU","Elects a new root bridge","Converts the port to trunk"],"BPDU Guard protects the topology by shutting down an edge port that receives a BPDU."),
+Q('access',"On a non-root switch, which port role provides the lowest-cost path to the root bridge?",["Root port","Designated port","Alternate port","Backup port"],"Each non-root switch has exactly one root port, the port with the best path to the root."),
+Q('access',"Which statement about the root port is true?",["Every non-root switch has one root port","The root bridge has one root port","A root port is always blocking","Root ports exist only on access links"],"Root bridges have no root port; every other switch elects exactly one per VLAN."),
+Q('access',"What is the default STP path cost for a 100 Mbps link (short method)?",["19","4","2","100"],"Short method: 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2."),
+Q('access',"Which protocol creates the tunnel between a lightweight access point and its WLC?",["CAPWAP","GRE","IPsec","VXLAN"],"CAPWAP carries control and (optionally) data traffic between the AP and the controller."),
+Q('access',"Which statement describes an autonomous access point?",["It is configured and managed individually and operates standalone","It depends on a WLC for its configuration","It only works with cloud management","It cannot broadcast an SSID"],"Autonomous APs have the complete configuration locally and need no controller."),
+Q('access',"Which AP mode lets a branch AP keep switching client traffic locally if the WAN link to the WLC fails?",["FlexConnect","Monitor","Sniffer","Bridge"],"FlexConnect allows local switching and authentication during a WAN outage."),
+Q('access',"How are Cisco Meraki access points managed?",["From a cloud-based dashboard","Only with an on-premises WLC","Only with the CLI of each AP","Through SNMP traps"],"Cloud-based architectures use a vendor cloud dashboard to manage APs."),
+Q('access',"Which switch port mode normally connects a lightweight AP operating in local mode?",["Access port","Trunk port","Routed port with no VLAN","EtherChannel only"],"In local mode all client traffic is tunnelled to the WLC, so the AP only needs a single VLAN (access port)."),
+Q('access',"How is a WLC usually connected to the switch?",["Through a trunk (often a LAG) carrying the WLAN VLANs","Through an access port in VLAN 1","Through a console cable","Through a wireless link"],"The WLC needs multiple VLANs, so a trunk (or LAG of trunks) is used."),
+Q('access',"Which two methods provide secure management access to a WLC? (Choose two.)",["HTTPS","SSH","Telnet","HTTP"],"HTTPS and SSH encrypt the management session; Telnet and HTTP send credentials in clear text.",2),
+Q('access',"When creating a new WLAN in the WLC GUI, which setting maps the WLAN to a VLAN?",["The interface/VLAN selection in the General tab","The QoS profile","The WPA2 passphrase","The AP group name"],"The WLAN is mapped to a WLC dynamic interface that belongs to a VLAN."),
+
+/* ============ IP CONNECTIVITY (42) ============ */
+Q('conn',"Which factor does a router evaluate FIRST when choosing the best route for a packet?",["Longest prefix match","Administrative distance","Metric","Interface bandwidth"],"The most specific (longest) matching prefix always wins; AD and metric only compare routes with the same prefix."),
+Q('conn',"Which routing source has the lowest default administrative distance?",["Directly connected network","Static route","EIGRP","OSPF"],"Connected = 0, static = 1, EIGRP = 90, OSPF = 110, RIP = 120."),
+Q('conn',"What is the purpose of this command: ip route 10.0.0.0 255.0.0.0 192.168.1.2 130 ?",["It creates a floating static backup route","It creates a default route","It creates a host route","It redistributes OSPF"],"An AD of 130 is higher than OSPF's 110, so the static route is used only when the dynamic route disappears."),
+Q('conn',"Which command configures an IPv4 default route toward 203.0.113.1?",["ip route 0.0.0.0 0.0.0.0 203.0.113.1","ip default-gateway 203.0.113.1","ip route 203.0.113.1 0.0.0.0 0.0.0.0","ip classless 203.0.113.1"],"A default route uses network 0.0.0.0 and mask 0.0.0.0 with a next hop."),
+Q('conn',"What does the code S* mean in the routing table?",["A static route that is a candidate default route","A summary route","A subnet route","A static route with a bad next hop"],"S* is a static candidate default; it provides the gateway of last resort."),
+Q('conn',"In the entry O 10.1.1.0/24 [110/20] via 192.168.1.2, what does the number 110 represent?",["The administrative distance","The metric","The OSPF process ID","The hop count"],"The format is [administrative distance / metric]."),
+Q('conn',"What does a route with code L represent?",["The local /32 address assigned to the router's own interface","A learned OSPF route","A loopback network","A link-state advertisement"],"Local (L) routes are /32 host routes for the interface IP addresses."),
+Q('conn',"A router has routes to 10.0.0.0/8, 10.1.0.0/16 and 10.1.1.0/24. Which route is used for a packet to 10.1.1.55?",["10.1.1.0/24","10.1.0.0/16","10.0.0.0/8","The default route"],"The /24 is the longest matching prefix."),
+Q('conn',"Which command enables IPv6 packet forwarding on a router?",["ipv6 unicast-routing","ipv6 enable","ipv6 routing","ip routing ipv6"],"IPv6 routing is disabled by default and is enabled with ipv6 unicast-routing."),
+Q('conn',"Which command creates a static host route to 192.168.5.10?",["ip route 192.168.5.10 255.255.255.255 10.0.0.2","ip route 192.168.5.10 255.255.255.0 10.0.0.2","ip host 192.168.5.10 10.0.0.2","ip route 192.168.5.0 255.255.255.255 10.0.0.2"],"A host route uses the /32 mask 255.255.255.255."),
+Q('conn',"A static route is configured with only a next-hop IP address. What must the router do to forward packets with it?",["Perform a recursive lookup for the next hop","Send an ARP request for the final destination","Use the default route only","Nothing; the route is always valid"],"The next hop must itself be reachable through another route (recursive lookup)."),
+Q('conn',"Which OSPF packet type is used to discover and maintain neighbors?",["Hello","LSU","LSAck","DBD"],"Hello packets discover neighbours and act as keepalives."),
+Q('conn',"What are the default OSPF Hello and Dead intervals on a broadcast network?",["10 and 40 seconds","30 and 120 seconds","5 and 20 seconds","60 and 180 seconds"],"Hello 10 s and Dead 40 s on broadcast and point-to-point links; 30/120 on NBMA."),
+Q('conn',"In which order does a router pick its OSPF router ID?",["Manual router-id, highest loopback IP, highest active interface IP","Highest interface IP, lowest loopback, manual router-id","Lowest loopback, then manual router-id","Process ID, then hostname"],"A configured router-id wins, then the highest loopback address, then the highest up interface address."),
+Q('conn',"On which OSPF network types is a DR/BDR elected?",["Broadcast and non-broadcast multi-access networks","Point-to-point networks","Loopback interfaces","Serial links only"],"DR/BDR elections reduce adjacencies on multi-access networks such as Ethernet LANs."),
+Q('conn',"Which multicast addresses does OSPF use for AllSPFRouters and AllDRouters?",["224.0.0.5 and 224.0.0.6","224.0.0.9 and 224.0.0.10","224.0.0.1 and 224.0.0.2","239.0.0.5 and 239.0.0.6"],"224.0.0.5 = all OSPF routers; 224.0.0.6 = DR/BDR."),
+Q('conn',"How is the OSPF cost of an interface calculated by default?",["Reference bandwidth divided by interface bandwidth","Number of hops","Delay plus bandwidth","The interface MTU"],"Cost = reference bandwidth (100 Mbps by default) ÷ interface bandwidth."),
+Q('conn',"Which command enables OSPF on interfaces in 10.1.1.0/24 in area 0?",["network 10.1.1.0 0.0.0.255 area 0","network 10.1.1.0 255.255.255.0 area 0","ip ospf area 10.1.1.0","router ospf 10.1.1.0 area 0"],"The network statement uses a wildcard mask."),
+Q('conn',"Which command displays OSPF neighbor states?",["show ip ospf neighbor","show ip ospf database summary","show ip protocols neighbors","show ospf adjacency"],"show ip ospf neighbor lists neighbours, states, priority and the interface used."),
+Q('conn',"On an Ethernet segment two OSPF routers stay in the 2-WAY state while other neighbors are FULL. Why?",["They are both DROther routers, which only become FULL with the DR and BDR","The Hello timers do not match","The area IDs are different","The router IDs are identical"],"DROthers form full adjacencies only with the DR and BDR; 2-WAY between them is normal."),
+Q('conn',"Which two conditions prevent OSPF routers from forming a neighbor adjacency? (Choose two.)",["Different Hello/Dead timers","Different area IDs on the connecting link","Different OSPF process IDs","Different router IDs"],"Hello/Dead timers, area ID, subnet and authentication must match. Process IDs are locally significant and router IDs must simply be unique.",2),
+Q('conn',"Which command prevents an OSPF router from ever becoming the DR on an interface?",["ip ospf priority 0","ip ospf cost 0","ip ospf dead-interval 0","passive-interface"],"A priority of 0 makes the router ineligible for DR/BDR election."),
+Q('conn',"What does the passive-interface command do under OSPF?",["Stops sending Hello packets on the interface but still advertises its network","Shuts the interface down","Stops advertising the network","Changes the OSPF cost"],"Passive interfaces form no adjacencies but their networks are still advertised."),
+Q('conn',"Which command sets an OSPF interface to point-to-point so that no DR/BDR election occurs?",["ip ospf network point-to-point","ip ospf priority 1","ospf mode p2p","network point-to-point"],"ip ospf network point-to-point is configured under the interface."),
+Q('conn',"Which command makes an OSPF router advertise a default route to its neighbors?",["default-information originate","ip route 0.0.0.0 0.0.0.0 ospf","redistribute default","network 0.0.0.0 area 0"],"default-information originate injects a default route (it needs one in the routing table unless 'always' is added)."),
+Q('conn',"What is true about area 0 in a multi-area OSPF network?",["All other areas must connect to area 0 (the backbone)","It is optional","It cannot contain routers","It carries only default routes"],"Area 0 is the backbone; inter-area traffic passes through it."),
+Q('conn',"Which FHRP is an open standard?",["VRRP","HSRP","GLBP","FHRP-Cisco"],"VRRP is the IETF standard; HSRP and GLBP are Cisco proprietary."),
+Q('conn',"What is the purpose of a first hop redundancy protocol?",["To provide a redundant default gateway using a virtual IP address","To load balance DNS","To provide a backup DHCP server","To prevent switching loops"],"Hosts point to the virtual IP, which moves to another router if the active one fails."),
+Q('conn',"In HSRP, which router becomes active?",["The one with the highest priority, then the highest IP address","The one with the lowest IP address","The one with the lowest MAC address","The one that boots first only"],"The default HSRP priority is 100; ties are broken by the highest IP address."),
+Q('conn',"A router has 192.168.1.0/24 learned through EIGRP and a static route to the same network. Which route is installed?",["The static route","The EIGRP route","Both are installed","Neither"],"Static (AD 1) beats EIGRP (AD 90)."),
+Q('conn',"What happens when OSPF finds multiple equal-cost paths to a network?",["It installs all of them and load balances (default up to 4)","It only installs the lowest router ID path","It installs one and discards the others","It raises the metric"],"OSPF supports equal-cost multipath (ECMP)."),
+Q('conn',"What does 'Gateway of last resort is not set' mean?",["There is no default route; packets to unknown destinations are dropped","The default route is down","The router has no interfaces","OSPF is not running"],"Without a default route, destinations that do not match a specific route are discarded."),
+Q('conn',"What does a router do when it receives a packet with a TTL of 1 that must be forwarded?",["Discards it and sends an ICMP Time Exceeded message","Forwards it with TTL 0","Resets the TTL to 255","Sends it to the default gateway"],"The TTL is decremented to 0, so the packet is dropped and ICMP Time Exceeded is returned."),
+Q('conn',"What changes in a packet as it is forwarded by a router?",["The source and destination MAC addresses are rewritten; the IP addresses stay the same","The source and destination IP addresses are rewritten","Only the destination IP is rewritten","Nothing changes"],"A new Layer 2 frame is built at each hop; the IP addresses stay the same (unless NAT is used)."),
+Q('conn',"What happens to a static route when its next-hop address becomes unreachable?",["The route is removed from the routing table","The route stays and packets are dropped","The route changes to a default route","The router restarts"],"A static route is installed only while its next hop (or exit interface) is valid."),
+Q('conn',"An IPv6 static route uses a link-local next-hop address. What else is required?",["The exit interface must also be specified","Nothing","The ipv6 route must use /128","An ACL"],"A link-local address is only unique per link, so the outgoing interface must be named."),
+Q('conn',"Which command shows the route a router will use for the destination 10.1.1.1?",["show ip route 10.1.1.1","show ip interface 10.1.1.1","show ip cef summary","show route-map 10.1.1.1"],"show ip route <address> displays the best matching route and how it was learned."),
+Q('conn',"Which command changes the OSPF cost of an interface to 50?",["ip ospf cost 50","ospf cost 50","bandwidth 50","metric 50"],"ip ospf cost is applied in interface configuration mode."),
+Q('conn',"Why would you use auto-cost reference-bandwidth 10000 on an OSPF router?",["So 1 Gbps and 10 Gbps links get different costs","To make cost values smaller","To limit the bandwidth of OSPF","To select the DR"],"With the default 100 Mbps reference, every link of 100 Mbps or faster has a cost of 1."),
+Q('conn',"Which OSPF neighbor state comes immediately after 2-WAY when an adjacency forms?",["ExStart","Loading","Init","Full"],"The order is Down, Init, 2-Way, ExStart, Exchange, Loading, Full."),
+Q('conn',"What must be identical on all routers in the same OSPF area?",["The link-state database","The router ID","The interface cost","The Hello source address"],"OSPF routers in an area synchronise so that they all hold the same LSDB."),
+Q('conn',"How does RIP calculate its metric?",["Hop count","Bandwidth and delay","Cost based on bandwidth","Reliability and load"],"RIP uses hop count, and 16 hops means unreachable."),
+
+/* ============ IP SERVICES (21) ============ */
+Q('svc',"Which NAT type maps many inside local addresses to one inside global address using different port numbers?",["PAT (NAT overload)","Static NAT","Dynamic NAT","NAT64"],"PAT, or NAT overload, tracks sessions with TCP/UDP port numbers."),
+Q('svc',"In NAT terminology, which address is the public address that represents an inside host to the outside world?",["Inside global","Inside local","Outside local","Outside global"],"Inside local = real address on the LAN; inside global = how it appears on the internet."),
+Q('svc',"Which command marks an interface as the inside NAT interface?",["ip nat inside","nat inside","ip nat source inside","ip nat enable inside"],"ip nat inside / ip nat outside are configured under the interfaces."),
+Q('svc',"Which command statically maps inside host 10.1.1.10 to public address 203.0.113.10?",["ip nat inside source static 10.1.1.10 203.0.113.10","ip nat outside source static 10.1.1.10 203.0.113.10","ip nat pool 10.1.1.10 203.0.113.10","nat static 10.1.1.10 203.0.113.10"],"Static NAT uses ip nat inside source static <local> <global>."),
+Q('svc',"Which keyword enables PAT in: ip nat inside source list 1 interface g0/1 ______ ?",["overload","pool","static","extendable"],"overload allows many hosts to share one public address."),
+Q('svc',"Which command displays the current NAT translation table?",["show ip nat translations","show ip nat statistics only","show nat table","show ip route nat"],"show ip nat translations lists inside/outside local and global entries."),
+Q('svc',"What does a stratum 1 NTP server represent?",["A server directly attached to an authoritative (stratum 0) time source","A server with the least accurate clock","A client","A server using the local router clock only"],"Stratum 0 devices are atomic/GPS clocks; stratum 1 servers connect directly to them."),
+Q('svc',"Which command configures a Cisco router as an NTP client of server 10.1.1.1?",["ntp server 10.1.1.1","ntp master 10.1.1.1","ntp peer-only 10.1.1.1","clock source 10.1.1.1"],"ntp server <ip> synchronises the device to that server."),
+Q('svc',"Which UDP ports do a DHCP server and DHCP client use?",["67 (server) and 68 (client)","68 (server) and 67 (client)","53 and 54","161 and 162"],"The DHCP server listens on UDP 67 and the client on UDP 68."),
+Q('svc',"Which command lets a router forward DHCP broadcasts from clients to a DHCP server in another subnet?",["ip helper-address <server-ip>","ip dhcp relay enable","ip forward-protocol dhcp","ip dhcp pool"],"ip helper-address is applied to the interface facing the clients."),
+Q('svc',"Which DNS record type maps a hostname to an IPv6 address?",["AAAA","A","PTR","MX"],"A maps to IPv4, AAAA maps to IPv6, PTR is reverse lookup, MX is mail."),
+Q('svc',"Which SNMP message type does an agent send to the manager without being asked?",["Trap","Get","Set","GetNext"],"Traps (and informs) are unsolicited notifications from the agent."),
+Q('svc',"Which SNMP version provides both authentication and encryption?",["SNMPv3","SNMPv2c","SNMPv1","All versions"],"SNMPv3 adds user authentication and privacy (encryption)."),
+Q('svc',"Which syslog severity level is 3?",["Error","Warning","Critical","Notification"],"0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notification, 6 Informational, 7 Debug."),
+Q('svc',"Which command sends syslog messages to a server at 10.1.1.100?",["logging host 10.1.1.100","syslog server 10.1.1.100","logging buffered 10.1.1.100","snmp-server host 10.1.1.100"],"logging host <ip> sends messages to the syslog server."),
+Q('svc',"Which type of traffic is most sensitive to jitter?",["Voice over IP","Email","File download","Web browsing"],"VoIP needs low delay and consistent packet spacing."),
+Q('svc',"What is the difference between QoS policing and shaping?",["Shaping buffers excess traffic while policing drops or remarks it","Policing buffers excess traffic while shaping drops it","Both only drop traffic","Shaping works only on switches"],"Shaping delays excess packets; policing enforces a rate by dropping or re-marking."),
+Q('svc',"Which field in the IP header is commonly used for QoS marking?",["DSCP","TTL","Protocol","Checksum"],"DSCP in the IP ToS byte marks per-hop behaviour."),
+Q('svc',"Which queuing method gives strict priority to voice traffic?",["LLQ","FIFO","WFQ only","Tail drop"],"Low Latency Queuing adds a strict-priority queue to CBWFQ."),
+Q('svc',"Which command is required (along with a hostname and domain name) before enabling SSH on a Cisco device?",["crypto key generate rsa","ssh enable","ip ssh key auto","enable secret ssh"],"SSH needs RSA keys, which need a hostname and domain name."),
+Q('svc',"Which statement about TFTP is true?",["It uses UDP and does not provide authentication","It uses TCP port 21","It encrypts the transfer","It requires a login"],"TFTP is a simple, unauthenticated protocol on UDP 69, commonly used to copy IOS images and configs."),
+
+/* ============ SECURITY FUNDAMENTALS (28) ============ */
+Q('sec',"Which term describes a weakness in a system that could be used by an attacker?",["Vulnerability","Threat","Exploit","Mitigation"],"A vulnerability is the weakness, an exploit uses it, and a threat is the potential danger."),
+Q('sec',"Which attack tricks users into revealing information by pretending to be a trusted source?",["Phishing","DoS","MAC flooding","Man-in-the-middle"],"Phishing is a social-engineering attack, usually by email."),
+Q('sec',"Which element of a security program is addressed by teaching employees to recognize attacks?",["User awareness and training","Physical access control","Authorization","Encryption"],"Awareness training reduces human risk."),
+Q('sec',"Which two are physical access controls? (Choose two.)",["Badge reader","Locked equipment cabinet","ACL","VPN"],"Physical controls restrict who can reach the equipment.",2),
+Q('sec',"What is the difference between enable password and enable secret?",["enable secret stores a hashed password; enable password is stored in plain text","enable password is more secure","They are identical","enable secret uses type 7 encryption"],"enable secret uses a strong hash and takes priority over enable password."),
+Q('sec',"What does service password-encryption do?",["Applies weak type 7 encryption to plain-text passwords in the configuration","Hashes passwords with SHA-256","Encrypts all traffic","Disables Telnet"],"Type 7 is reversible and only prevents casual viewing."),
+Q('sec',"Which commands allow SSH logins using local user accounts on the VTY lines?",["username admin secret Cisco123 + login local","enable password cisco + login","service password-encryption + login","username admin + no login"],"login local on the VTY lines authenticates against the local user database."),
+Q('sec',"Which is an example of multi-factor authentication?",["A password and a one-time code from a token","Two passwords","A username and password","A long password"],"MFA combines different factor types (knowledge, possession, inherence)."),
+Q('sec',"Which VPN type permanently connects two branch offices?",["Site-to-site VPN","Remote-access VPN","Clientless SSL VPN","DMVPN client mode"],"Site-to-site VPNs connect networks, usually router-to-router or firewall-to-firewall."),
+Q('sec',"What does a remote-access VPN client such as Cisco AnyConnect commonly use?",["SSL/TLS","GRE only","PPP","Frame Relay"],"AnyConnect supports TLS/DTLS and IKEv2/IPsec."),
+Q('sec',"Which IPsec protocol provides confidentiality (encryption)?",["ESP","AH","IKE","GRE"],"ESP encrypts (and can authenticate); AH only authenticates."),
+Q('sec',"Which ACL number belongs to an extended numbered ACL?",["100","10","1","1350"],"Standard: 1–99 and 1300–1999. Extended: 100–199 and 2000–2699."),
+Q('sec',"Where should a standard ACL normally be placed?",["As close as possible to the destination","As close as possible to the source","On the console line","On the core switch only"],"Standard ACLs filter only on source address, so place them near the destination."),
+Q('sec',"What happens at the end of every ACL when no entry matches the packet?",["The packet is denied (implicit deny)","The packet is permitted","The packet is logged only","The ACL is removed"],"Every ACL ends with an invisible deny any."),
+Q('sec',"Which ACE permits only host 10.1.1.5 to reach the web server 192.168.1.10 on TCP port 80?",["access-list 101 permit tcp host 10.1.1.5 host 192.168.1.10 eq 80","access-list 11 permit host 10.1.1.5","access-list 101 permit udp host 10.1.1.5 host 192.168.1.10 eq 80","access-list 101 permit ip any any eq 80"],"Extended ACLs match protocol, source and destination, and port."),
+Q('sec',"Which command applies ACL 10 to the VTY lines to restrict remote management?",["access-class 10 in","ip access-group 10 in","access-list 10 vty","ip access-class 10"],"On VTY lines use access-class; on interfaces use ip access-group."),
+Q('sec',"What is the wildcard mask for the 192.168.1.64/26 network?",["0.0.0.63","0.0.0.64","255.255.255.192","0.0.0.31"],"The wildcard is the inverse of the subnet mask 255.255.255.192."),
+Q('sec',"What is an advantage of a named ACL over a numbered ACL?",["Individual entries can be inserted or removed using sequence numbers","It can filter more protocols","It is processed faster","It does not have an implicit deny"],"Named ACLs allow editing by sequence number."),
+Q('sec',"Which switch ports are configured as trusted for DHCP snooping?",["Ports toward the legitimate DHCP server or uplinks","All access ports","Ports with IP phones only","Unused ports"],"Untrusted ports cannot send DHCP server messages (offers/acks)."),
+Q('sec',"Which table does Dynamic ARP Inspection rely on?",["The DHCP snooping binding table","The MAC address table","The routing table","The ARP cache of the router"],"DAI validates ARP packets against IP-to-MAC bindings learned by DHCP snooping."),
+Q('sec',"What is the default action of port security when a violation occurs?",["Shutdown (err-disable)","Restrict","Protect","Log only"],"The default violation mode is shutdown."),
+Q('sec',"Which command makes a switch port learn MAC addresses dynamically and save them in the running configuration?",["switchport port-security mac-address sticky","switchport port-security violation sticky","switchport mac learning","port-security learn"],"Sticky addresses are learned dynamically and added to the running-config."),
+Q('sec',"In AAA, what does authorization determine?",["What an authenticated user is allowed to do","Who the user is","What the user did","How the data is encrypted"],"Authentication = who, authorization = what, accounting = what was done."),
+Q('sec',"Which statement about TACACS+ is true?",["It uses TCP port 49 and encrypts the whole packet body","It uses UDP 1812","It only encrypts the password","It is an open standard"],"TACACS+ is Cisco-developed, uses TCP 49 and separates authentication, authorization and accounting."),
+Q('sec',"Which WLAN security mode authenticates users with 802.1X and a RADIUS server?",["WPA2-Enterprise","WPA2-Personal","WEP","Open authentication"],"Enterprise modes use 802.1X/EAP with RADIUS instead of a pre-shared key."),
+Q('sec',"Which attack floods a switch with random source MAC addresses to fill its MAC table?",["MAC flooding","DHCP starvation","ARP poisoning","VLAN hopping"],"A full table makes the switch flood traffic like a hub; port security mitigates it."),
+Q('sec',"What is the main difference between DoS and DDoS?",["DDoS uses many distributed sources","DoS uses many sources","DDoS only targets DNS","DoS is encrypted"],"A distributed attack comes from many compromised hosts at once."),
+Q('sec',"Which security goal is addressed by hashing?",["Integrity","Confidentiality","Availability","Accounting"],"A hash lets the receiver verify the data was not altered."),
+
+/* ============ AUTOMATION & PROGRAMMABILITY (14) ============ */
+Q('auto',"In a software-defined network, which plane contains the logic that decides where traffic should be sent?",["Control plane","Data plane","Management plane only","Physical plane"],"The control plane makes decisions; the data plane forwards."),
+Q('auto',"Which API type connects an SDN controller to applications and orchestration tools?",["Northbound API","Southbound API","Eastbound API","Westbound API"],"Northbound APIs face the applications; southbound APIs (OpenFlow, NETCONF) face the devices."),
+Q('auto',"Which two are southbound protocols or APIs used by controllers to configure devices? (Choose two.)",["NETCONF","OpenFlow","HTTP GET to the portal","Python"],"Controllers use NETCONF, RESTCONF, OpenFlow, SNMP or CLI to program network devices.",2),
+Q('auto',"Which HTTP method is used to READ (retrieve) a resource in a REST API?",["GET","POST","PUT","DELETE"],"CRUD maps to POST (create), GET (read), PUT/PATCH (update) and DELETE (delete)."),
+Q('auto',"Which of the following is valid JSON?",["{\"hostname\":\"R1\",\"ports\":[\"g0/0\",\"g0/1\"]}","hostname = R1; ports = g0/0, g0/1","<hostname>R1</hostname>","hostname: R1 - ports: - g0/0"],"JSON uses key-value pairs in braces, arrays in brackets and double quotes."),
+Q('auto',"In {\"interface\":{\"name\":\"Gi0/1\",\"enabled\":true,\"ip\":\"10.1.1.1\"}}, what is the data type of the value of 'enabled'?",["Boolean","String","Integer","Array"],"true and false without quotes are booleans."),
+Q('auto',"Which configuration management tool is agentless and uses SSH with YAML playbooks?",["Ansible","Puppet","Chef","Salt agent"],"Ansible needs no agent on the managed device; Puppet and Chef normally use agents."),
+Q('auto',"Which tool uses 'recipes' and 'cookbooks'?",["Chef","Puppet","Ansible","Terraform"],"Chef describes configuration in Ruby recipes grouped into cookbooks; Puppet uses manifests."),
+Q('auto',"In Cisco SD-Access, what is the underlay?",["The physical network providing IP connectivity between fabric nodes","The VXLAN tunnels that carry user traffic","The wireless controller","The cloud dashboard"],"The underlay is the routed physical network; the overlay is the virtual network built on top (VXLAN)."),
+Q('auto',"What is a benefit of Cisco DNA Center compared with managing each device from its CLI?",["Centralised policy, automation and assurance for many devices","It removes the need for switches","It replaces IP routing","It only works with autonomous APs"],"A controller provides one place to design, provision and monitor the whole network."),
+Q('auto',"Which is a benefit of network automation?",["Fewer configuration errors and more consistent configurations","It removes the need for security","It needs no testing","It increases manual work"],"Automation reduces human error and speeds up changes."),
+Q('auto',"What does the HTTP status code 401 mean?",["Unauthorized","OK","Not found","Created"],"200 = OK, 201 = Created, 401 = Unauthorized, 404 = Not found."),
+Q('auto',"Which part of a REST API request identifies the resource being accessed?",["The URI","The HTTP status code","The response body","The Content-Type"],"The Uniform Resource Identifier names the resource."),
+Q('auto',"In a traditional network, where does the control plane reside?",["Distributed on each device","On a central controller","On the cloud only","On the access points only"],"Each router and switch runs its own control plane; controller-based networks centralise it.")
+];
+/* ================= DOMAINS ================= */
+const DOMAINS = [
+  {id:'fund',  name:'Network Fundamentals',          ico:'🧱', w:20},
+  {id:'access',name:'Network Access',                ico:'🔀', w:20},
+  {id:'conn',  name:'IP Connectivity',               ico:'🧭', w:25},
+  {id:'svc',   name:'IP Services',                   ico:'🛠️', w:10},
+  {id:'sec',   name:'Security Fundamentals',         ico:'🛡️', w:15},
+  {id:'auto',  name:'Automation & Programmability',  ico:'🤖', w:10}
+];
+
+/* ================= REVISION NOTES ================= */
+const NOTES = {
+fund:{
+ points:[
+  "<b>Components:</b> router (L3, IP), L2 switch (MAC), L3 switch (SVI + routed ports), firewall/NGFW (stateful + app + IPS), AP, WLC, endpoints, servers.",
+  "<b>Architectures:</b> 2-tier (collapsed core), 3-tier (access–distribution–core), spine-leaf (every leaf ↔ every spine), WAN, SOHO, on-prem vs cloud (IaaS / PaaS / SaaS).",
+  "<b>Cabling:</b> UTP up to 100 m; multimode fiber = short, LED/VCSEL; single-mode = long, laser. PoE: af 15.4 W, at 30 W, bt 60/90 W.",
+  "<b>Interface problems:</b> admin down = shutdown; down/down = L1; up/down = L2; late collisions + CRC = duplex mismatch; runts/giants/input errors = cable or EMI.",
+  "<b>TCP</b> = connection-oriented, 3-way handshake, windowing, reliable. <b>UDP</b> = connectionless, low overhead (VoIP, DNS, DHCP, TFTP, SNMP).",
+  "<b>IPv4:</b> private 10/8, 172.16/12, 192.168/16; APIPA 169.254/16; loopback 127/8. Hosts = 2ʰ − 2. Block size = 256 − mask octet.",
+  "<b>IPv6:</b> 128-bit; link-local FE80::/10; ULA FC00::/7; global 2000::/3; multicast FF00::/8 (FF02::1 all nodes, FF02::2 all routers); EUI-64 = insert FFFE + flip 7th bit; SLAAC via RA.",
+  "<b>Wireless:</b> 2.4 GHz non-overlapping channels 1/6/11; 5 GHz many channels; SSID/BSSID; WPA2 = AES-CCMP, WPA3 = SAE.",
+  "<b>Switching:</b> learn source MAC, forward on known destination, flood unknown/broadcast, aging 300 s. <b>Virtualization:</b> Type 1 (bare metal) vs Type 2; containers share the kernel."
+ ],
+ cmds:["show interfaces","show ip interface brief","ipconfig /all","show mac address-table","show version"],
+ traps:["172.32.x.x is NOT private.","/27 → 30 hosts (not 32).","Switch learns from the SOURCE MAC.","RSTP/STP 'listening' is not a state in RSTP (Access domain)."]
+},
+access:{
+ points:[
+  "<b>VLAN:</b> normal range 1–1005, extended 1006–4094. Access port = 1 VLAN; voice VLAN allowed in addition (switchport voice vlan).",
+  "<b>Trunk:</b> 802.1Q adds a 4-byte tag; native VLAN is untagged (default VLAN 1) and must match on both ends. DTP: auto+auto = no trunk; desirable/auto/trunk combos.",
+  "<b>Inter-VLAN routing:</b> router-on-a-stick (subinterface + encapsulation dot1Q) or L3 switch (ip routing + SVI).",
+  "<b>CDP</b> (Cisco, 60 s / 180 s) vs <b>LLDP</b> (IEEE 802.1AB, needs lldp run).",
+  "<b>EtherChannel:</b> LACP active/passive, PAgP desirable/auto, 'on' = static. Members must match speed/duplex/VLANs. Needs at least one active/desirable.",
+  "<b>STP:</b> lowest Bridge ID (priority 32768 + VLAN + MAC) = root. Roles: root, designated, alternate/backup. RSTP states: discarding, learning, forwarding. Costs: 10M=100, 100M=19, 1G=4, 10G=2.",
+  "<b>Protection:</b> PortFast (edge ports), BPDU Guard (err-disable on BPDU), Root Guard, Loop Guard.",
+  "<b>Wireless architectures:</b> autonomous AP, lightweight AP + WLC (CAPWAP), cloud-based (Meraki). AP modes: local, FlexConnect, monitor, sniffer, bridge.",
+  "<b>WLC connection:</b> AP on access port (local mode), WLC on trunk/LAG. Management: HTTPS/SSH, console; not Telnet/HTTP."
+ ],
+ cmds:["switchport mode access / trunk","switchport access vlan 20","switchport trunk native vlan 99","channel-group 1 mode active","spanning-tree vlan 10 root primary","spanning-tree portfast","show vlan brief","show interfaces trunk","show etherchannel summary","show spanning-tree"],
+ traps:["Dynamic auto + dynamic auto = NO trunk.","passive–passive LACP never forms.","Native VLAN mismatch → CDP message, not a dead link.","Root = LOWEST priority."]
+},
+conn:{
+ points:[
+  "<b>Route selection order:</b> 1) longest prefix match → 2) lowest administrative distance → 3) lowest metric.",
+  "<b>AD:</b> connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, IS-IS 115, RIP 120, iBGP 200. Floating static = AD higher than the dynamic route.",
+  "<b>Route codes:</b> C connected, L local, S static, S* candidate default, O OSPF. Format [AD/metric] via next-hop, exit interface.",
+  "<b>Static routes:</b> network, host (/32), default 0.0.0.0/0, floating. IPv6 needs ipv6 unicast-routing; link-local next hop needs an exit interface.",
+  "<b>OSPFv2:</b> link-state, Hello 10 / Dead 40 (broadcast). Must match: area, subnet, timers, authentication. States: Down, Init, 2-Way, ExStart, Exchange, Loading, Full.",
+  "<b>OSPF DR/BDR</b> on multi-access; priority 0 = never DR; DROther pairs stay 2-WAY. 224.0.0.5 = all SPF routers, 224.0.0.6 = DR/BDR. Point-to-point = no election.",
+  "<b>Router ID:</b> manual → highest loopback → highest active interface. <b>Cost</b> = 100 Mbps ÷ bandwidth (change with auto-cost reference-bandwidth).",
+  "<b>FHRP:</b> HSRP (Cisco, priority 100, highest IP tiebreak), VRRP (open standard), GLBP (Cisco, load balancing). Hosts use the virtual IP as gateway.",
+  "<b>Forwarding:</b> router rewrites Layer 2 header at each hop, decrements TTL; TTL 0 → ICMP time exceeded."
+ ],
+ cmds:["ip route 0.0.0.0 0.0.0.0 <next-hop>","ip route <net> <mask> <next-hop> 130","router ospf 1","network 10.1.1.0 0.0.0.255 area 0","passive-interface g0/1","ip ospf priority 0","ip ospf cost 50","default-information originate","show ip route","show ip ospf neighbor","show ip protocols"],
+ traps:["Longest prefix beats AD.","Process ID need not match between OSPF routers.","Hello/Dead or area mismatch stops adjacency.","Gateway of last resort not set = no default route."]
+},
+svc:{
+ points:[
+  "<b>NAT:</b> inside local → inside global. Static (1:1), dynamic (pool), PAT/overload (many:1 with ports). ip nat inside / outside + ip nat inside source …",
+  "<b>NTP:</b> stratum 0 = reference clock, stratum 1 directly attached; lower stratum = closer to the source. UDP 123.",
+  "<b>DHCP:</b> DORA; UDP 67 server / 68 client; relay with ip helper-address on the client-facing interface.",
+  "<b>DNS:</b> A, AAAA, MX, PTR, CNAME; UDP/TCP 53.",
+  "<b>SNMP:</b> manager/agent/MIB; get/set/trap/inform; v3 = auth + encryption. Ports 161/162.",
+  "<b>Syslog</b> UDP 514 levels 0–7: Emergency, Alert, Critical, Error, Warning, Notification, Informational, Debug.",
+  "<b>QoS:</b> classification/marking (DSCP, CoS), queuing (CBWFQ, LLQ), congestion avoidance (WRED), policing (drop/remark) vs shaping (buffer).",
+  "<b>Remote access:</b> SSH (needs hostname, domain name, RSA keys) preferred over Telnet. <b>TFTP</b> UDP 69 (no auth), FTP TCP 20/21."
+ ],
+ cmds:["ip nat inside source list 1 interface g0/1 overload","ip nat inside source static 10.1.1.10 203.0.113.10","show ip nat translations","ntp server 10.1.1.1","ip helper-address 10.1.1.100","logging host 10.1.1.100","snmp-server community … ro","crypto key generate rsa"],
+ traps:["PAT = overload keyword.","Stratum 1 is more accurate than 3.","Shaping buffers; policing drops.","SNMP traps are unsolicited."]
+},
+sec:{
+ points:[
+  "<b>Concepts:</b> threat, vulnerability, exploit, mitigation; CIA triad; attacks (DoS/DDoS, spoofing, MITM, phishing, malware, MAC flooding).",
+  "<b>Program elements:</b> user awareness, training, physical access control (badges, locks).",
+  "<b>Passwords:</b> enable secret (hash) beats enable password (clear); service password-encryption = weak type 7; MFA, certificates, biometrics.",
+  "<b>VPN:</b> site-to-site (IPsec between devices), remote access (SSL/TLS or IPsec client). IPsec: ESP encrypts, AH authenticates, IKE negotiates.",
+  "<b>ACL:</b> standard 1–99 (source only, near destination), extended 100–199 (protocol, src, dst, ports, near source). Top-down, implicit deny, wildcard masks. VTY = access-class; interface = ip access-group.",
+  "<b>Layer 2 security:</b> port security (violation modes shutdown/restrict/protect, sticky), DHCP snooping (trusted ports), DAI (uses snooping table).",
+  "<b>AAA:</b> authentication (who), authorization (what), accounting (what was done). RADIUS UDP 1812/1813; TACACS+ TCP 49 (full encryption).",
+  "<b>Wireless security:</b> WEP (broken), WPA (TKIP), WPA2 (AES-CCMP; Personal PSK / Enterprise 802.1X), WPA3 (SAE)."
+ ],
+ cmds:["enable secret <pw>","username admin secret <pw>","line vty 0 15 / login local / transport input ssh","access-list 101 permit tcp host … host … eq 80","ip access-group 101 in","access-class 10 in","switchport port-security","switchport port-security mac-address sticky","ip dhcp snooping","ip arp inspection vlan 10"],
+ traps:["Standard ACL → close to destination.","Wildcard is the inverse of the mask.","Port-security default = shutdown.","Hashing = integrity, encryption = confidentiality."]
+},
+auto:{
+ points:[
+  "<b>Why automate:</b> speed, consistency, fewer errors, easier scaling.",
+  "<b>Traditional vs controller-based:</b> distributed control plane on each device vs centralised controller. SDN: control plane separated from data plane.",
+  "<b>APIs:</b> northbound (controller ↔ apps), southbound (controller ↔ devices: OpenFlow, NETCONF, RESTCONF, SNMP, CLI).",
+  "<b>Fabric:</b> underlay = physical IP network; overlay = virtual tunnels (VXLAN) – Cisco SD-Access. Cisco DNA Center = design, policy, provisioning, assurance.",
+  "<b>REST:</b> CRUD → POST/GET/PUT-PATCH/DELETE; stateless; URI identifies the resource; status codes 200 OK, 201 Created, 401 Unauthorized, 404 Not Found.",
+  "<b>Data formats:</b> JSON {key:value, [arrays]}, XML (tags), YAML (indentation).",
+  "<b>Config management:</b> Ansible (agentless, SSH, YAML playbooks, push), Puppet (agent, manifests, pull), Chef (agent, recipes/cookbooks, pull)."
+ ],
+ cmds:["GET /restconf/data/ietf-interfaces:interfaces","ansible-playbook site.yml"],
+ traps:["Ansible = agentless.","Controller holds the control plane.","JSON booleans are true/false without quotes."]
+}
+};
+
+/* ================= FLASHCARDS ================= */
+const CARDS = [
+['fund',"TCP port numbers: HTTP / HTTPS / SSH / Telnet / SMTP","80 / 443 / 22 / 23 / 25"],
+['fund',"UDP vs TCP ports: DNS, DHCP, TFTP, NTP, SNMP, Syslog","DNS 53, DHCP 67/68, TFTP 69, NTP 123, SNMP 161/162, Syslog 514"],
+['fund',"OSI layers (7→1)","Application, Presentation, Session, Transport, Network, Data Link, Physical"],
+['fund',"PDU names (L4→L1)","Segment, Packet, Frame, Bits"],
+['fund',"Private IPv4 ranges","10.0.0.0/8, 172.16.0.0/12 (172.16–172.31), 192.168.0.0/16"],
+['fund',"APIPA range","169.254.0.0/16 – no DHCP server reachable"],
+['fund',"IPv6 link-local / ULA / multicast prefixes","FE80::/10, FC00::/7, FF00::/8"],
+['fund',"EUI-64 steps","Split MAC, insert FFFE in the middle, flip the 7th bit of the first byte"],
+['fund',"Spine-leaf rule","Every leaf connects to every spine; leaves never connect to each other"],
+['fund',"PoE standards","802.3af 15.4 W · 802.3at 30 W · 802.3bt 60/90 W"],
+['fund',"Duplex mismatch symptoms","Late collisions, CRC errors, slow performance with the link up"],
+['fund',"Cloud models","IaaS (infrastructure), PaaS (platform), SaaS (software)"],
+['access',"Normal / extended VLAN range","1–1005 / 1006–4094"],
+['access',"802.1Q tag size · default native VLAN","4 bytes · VLAN 1 (untagged)"],
+['access',"DTP result: auto + auto","No trunk (stays access)"],
+['access',"LACP vs PAgP modes","LACP: active/passive · PAgP: desirable/auto"],
+['access',"STP root election","Lowest Bridge ID = priority (32768 default) then MAC"],
+['access',"STP path costs","10M = 100 · 100M = 19 · 1G = 4 · 10G = 2"],
+['access',"RSTP port states","Discarding, Learning, Forwarding"],
+['access',"PortFast + BPDU Guard","Edge port goes forwarding immediately; err-disabled if a BPDU arrives"],
+['access',"Tunnel between AP and WLC","CAPWAP"],
+['access',"AP mode that survives WAN failure","FlexConnect"],
+['conn',"Route selection order","Longest prefix → lowest AD → lowest metric"],
+['conn',"Administrative distances","Connected 0 · Static 1 · eBGP 20 · EIGRP 90 · OSPF 110 · RIP 120 · iBGP 200"],
+['conn',"OSPF timers (broadcast)","Hello 10 s · Dead 40 s"],
+['conn',"OSPF multicast addresses","224.0.0.5 all SPF routers · 224.0.0.6 DR/BDR"],
+['conn',"OSPF neighbor states","Down, Init, 2-Way, ExStart, Exchange, Loading, Full"],
+['conn',"OSPF router-ID order","Manual → highest loopback → highest active interface IP"],
+['conn',"Adjacency must match","Area ID, subnet, Hello/Dead timers, authentication, MTU (process ID need not match)"],
+['conn',"OSPF cost formula","Reference bandwidth (100 Mbps) ÷ interface bandwidth"],
+['conn',"FHRP protocols","HSRP (Cisco), VRRP (open), GLBP (Cisco, load balancing)"],
+['conn',"Floating static route","Static route with AD higher than the dynamic route (e.g. 130 vs OSPF 110)"],
+['svc',"PAT keyword","overload – many inside locals share one inside global using ports"],
+['svc',"NAT terms","Inside local → Inside global (how the inside host looks from outside)"],
+['svc',"DHCP DORA","Discover, Offer, Request, Acknowledge · UDP 67/68"],
+['svc',"Syslog levels","0 Emerg, 1 Alert, 2 Crit, 3 Err, 4 Warn, 5 Notice, 6 Info, 7 Debug"],
+['svc',"SNMP versions","v1/v2c = community strings · v3 = authentication + encryption"],
+['svc',"Policing vs shaping","Policing drops/remarks excess · Shaping buffers excess"],
+['svc',"SSH prerequisites","Hostname, domain name, RSA key pair, VTY login local, transport input ssh"],
+['sec',"Standard vs extended ACL","Standard 1–99 source only (near destination) · Extended 100–199 full match (near source)"],
+['sec',"ACL ending","Implicit deny any"],
+['sec',"Port-security violation modes","Shutdown (default) · Restrict (drop + log) · Protect (drop silently)"],
+['sec',"DHCP snooping trusted ports","Uplinks and the port toward the legitimate DHCP server"],
+['sec',"RADIUS vs TACACS+","RADIUS UDP 1812/1813 · TACACS+ TCP 49, full-packet encryption"],
+['sec',"WPA versions","WEP broken · WPA TKIP · WPA2 AES-CCMP · WPA3 SAE"],
+['sec',"IPsec protocols","ESP encrypts · AH authenticates only · IKE negotiates keys"],
+['auto',"REST CRUD","POST create · GET read · PUT/PATCH update · DELETE delete"],
+['auto',"HTTP status codes","200 OK · 201 Created · 401 Unauthorized · 404 Not Found"],
+['auto',"Northbound vs southbound","North = controller ↔ apps · South = controller ↔ devices (OpenFlow, NETCONF)"],
+['auto',"Underlay vs overlay","Underlay = physical IP network · Overlay = virtual (VXLAN) fabric"],
+['auto',"Agentless config tool","Ansible (SSH + YAML playbooks)"]
+];
+
+/* ================= MATCH POOLS ================= */
+const MATCH = {
+ ports:{title:'Protocol ↔ Port', pairs:[["HTTP","TCP 80"],["HTTPS","TCP 443"],["SSH","TCP 22"],["Telnet","TCP 23"],["SMTP","TCP 25"],["DNS","UDP/TCP 53"],["DHCP server","UDP 67"],["DHCP client","UDP 68"],["TFTP","UDP 69"],["NTP","UDP 123"],["SNMP agent","UDP 161"],["SNMP trap","UDP 162"],["Syslog","UDP 514"],["TACACS+","TCP 49"],["RADIUS auth","UDP 1812"],["FTP control","TCP 21"]]},
+ ad:{title:'Route source ↔ Admin distance', pairs:[["Connected","0"],["Static","1"],["eBGP","20"],["EIGRP internal","90"],["OSPF","110"],["IS-IS","115"],["RIP","120"],["iBGP","200"]]},
+ pdu:{title:'OSI layer ↔ PDU / address', pairs:[["Layer 1","Bits"],["Layer 2","Frame · MAC address"],["Layer 3","Packet · IP address"],["Layer 4","Segment · Port number"],["Layer 7","HTTP, DNS, FTP data"],["Layer 6","Encryption / formatting"],["Layer 5","Session setup/teardown"]]},
+ dev:{title:'Device ↔ Layer', pairs:[["Hub","Layer 1"],["Repeater","Layer 1"],["Layer 2 switch","Layer 2"],["Bridge","Layer 2"],["Router","Layer 3"],["Layer 3 switch","Layer 2 + 3"],["NGFW","Layer 3–7"],["Access point","Layer 1–2 (wireless)"]]},
+ cidr:{title:'CIDR ↔ Subnet mask', pairs:[["/16","255.255.0.0"],["/20","255.255.240.0"],["/22","255.255.252.0"],["/24","255.255.255.0"],["/25","255.255.255.128"],["/26","255.255.255.192"],["/27","255.255.255.224"],["/28","255.255.255.240"],["/29","255.255.255.248"],["/30","255.255.255.252"]]},
+ ipv6:{title:'IPv6 address ↔ Type', pairs:[["FE80::/10","Link-local"],["FC00::/7","Unique local"],["FF00::/8","Multicast"],["2000::/3","Global unicast"],["::1","Loopback"],["FF02::1","All nodes"],["FF02::2","All routers"],["::/0","Default route"]]},
+ syslog:{title:'Syslog level ↔ Name', pairs:[["0","Emergency"],["1","Alert"],["2","Critical"],["3","Error"],["4","Warning"],["5","Notification"],["6","Informational"],["7","Debug"]]}
+};
+
+/* ================= ORDER SEQUENCES ================= */
+const ORDERS = [
+ {title:'DHCP process (DORA)', steps:['Discover','Offer','Request','Acknowledge']},
+ {title:'Data encapsulation (top → bottom)', steps:['Data','Segment','Packet','Frame','Bits']},
+ {title:'OSPF neighbor states', steps:['Down','Init','2-Way','ExStart','Exchange','Loading','Full']},
+ {title:'Bottom-up troubleshooting of "no internet"', steps:['Check cable / link lights (Layer 1)','Check IP configuration (ipconfig)','Ping the default gateway','Ping a remote public IP (8.8.8.8)','Check DNS (nslookup)','Run traceroute to find the failing hop']},
+ {title:'STP convergence', steps:['Switches exchange BPDUs','Lowest Bridge ID becomes root bridge','Non-root switches choose a root port','Each segment elects a designated port','Remaining ports go to blocking/discarding']},
+ {title:'Router forwarding a packet', steps:['Receive frame and check destination MAC','Strip the Layer 2 header, read the destination IP','Longest-prefix match in the routing table','Decrement TTL','Find the next-hop MAC (ARP)','Build a new frame and send it out the exit interface']},
+ {title:'TCP session life', steps:['SYN','SYN-ACK','ACK','Data transfer','FIN / ACK (teardown)']}
+];
+
+/* ================= CLI CHALLENGES ================= */
+const CLI = [
+ {t:"Enter privileged EXEC mode from user EXEC mode.", p:"Router>", a:["enable","en"]},
+ {t:"Enter global configuration mode.", p:"Router#", a:["configure terminal","conf t","config t","configure t"]},
+ {t:"Set the device hostname to SW1.", p:"Switch(config)#", a:["hostname sw1"]},
+ {t:"Enter interface configuration mode for GigabitEthernet0/1.", p:"Router(config)#", a:["re:^int(erface)? (g|gi|gig|gigabitethernet) ?0/1$"]},
+ {t:"Assign IP address 192.168.1.1 with a /24 mask to the interface.", p:"Router(config-if)#", a:["ip address 192.168.1.1 255.255.255.0"]},
+ {t:"Enable (bring up) the interface.", p:"Router(config-if)#", a:["no shutdown","no shut"]},
+ {t:"Create VLAN 20.", p:"Switch(config)#", a:["vlan 20"]},
+ {t:"Name the VLAN SALES.", p:"Switch(config-vlan)#", a:["name sales"]},
+ {t:"Make the port an access port.", p:"Switch(config-if)#", a:["switchport mode access"]},
+ {t:"Put the access port into VLAN 20.", p:"Switch(config-if)#", a:["switchport access vlan 20"]},
+ {t:"Make the port a trunk.", p:"Switch(config-if)#", a:["switchport mode trunk"]},
+ {t:"Set the trunk native VLAN to 99.", p:"Switch(config-if)#", a:["switchport trunk native vlan 99"]},
+ {t:"Add the interface to port-channel 1 using LACP active mode.", p:"Switch(config-if)#", a:["channel-group 1 mode active"]},
+ {t:"Make this switch the root bridge for VLAN 10.", p:"Switch(config)#", a:["spanning-tree vlan 10 root primary"]},
+ {t:"Enable PortFast on the access interface.", p:"Switch(config-if)#", a:["spanning-tree portfast"]},
+ {t:"Enable port security on the interface.", p:"Switch(config-if)#", a:["switchport port-security"]},
+ {t:"Create a default route via next hop 10.0.0.1.", p:"Router(config)#", a:["ip route 0.0.0.0 0.0.0.0 10.0.0.1"]},
+ {t:"Start OSPF process 1.", p:"Router(config)#", a:["router ospf 1"]},
+ {t:"Advertise 10.1.1.0/24 in OSPF area 0.", p:"Router(config-router)#", a:["network 10.1.1.0 0.0.0.255 area 0"]},
+ {t:"Stop OSPF Hellos on GigabitEthernet0/2.", p:"Router(config-router)#", a:["re:^passive-interface (g|gi|gig|gigabitethernet) ?0/2$"]},
+ {t:"Mark the interface as the inside NAT interface.", p:"Router(config-if)#", a:["ip nat inside"]},
+ {t:"Configure the DHCP relay (helper) toward 10.1.1.100.", p:"Router(config-if)#", a:["ip helper-address 10.1.1.100"]},
+ {t:"Enable IPv6 routing globally.", p:"Router(config)#", a:["ipv6 unicast-routing"]},
+ {t:"Create an encrypted (hashed) privileged password: cisco123.", p:"Router(config)#", a:["enable secret cisco123"]},
+ {t:"Generate the RSA keys required for SSH.", p:"Router(config)#", a:["crypto key generate rsa"]},
+ {t:"Create standard ACL 10 that permits host 10.1.1.5.", p:"Router(config)#", a:["access-list 10 permit host 10.1.1.5","access-list 10 permit 10.1.1.5","access-list 10 permit 10.1.1.5 0.0.0.0"]},
+ {t:"Save the running configuration to NVRAM.", p:"Router#", a:["copy running-config startup-config","copy run start","write memory","write","wr"]},
+ {t:"Show a brief summary of interface status and IP addresses.", p:"Router#", a:["show ip interface brief","sh ip int br","show ip int brief","sh ip int brief"]},
+ {t:"Display the IPv4 routing table.", p:"Router#", a:["show ip route","sh ip route"]},
+ {t:"Display OSPF neighbors.", p:"Router#", a:["show ip ospf neighbor","sh ip ospf neighbor","show ip ospf nei"]},
+ {t:"Display the switch MAC address table.", p:"Switch#", a:["show mac address-table","sh mac address-table","show mac-address-table"]},
+ {t:"Display VLANs in brief.", p:"Switch#", a:["show vlan brief","sh vlan brief","show vlan br"]},
+ {t:"Display trunk interfaces.", p:"Switch#", a:["show interfaces trunk","sh interfaces trunk","show int trunk","sh int trunk"]}
+];
+
+/* ================= SETUP ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const store = {get(k){try{return localStorage.getItem(k)}catch(_){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+const jget = (k,d)=>{ try{ return JSON.parse(store.get(k)) ?? d; }catch(_){ return d; } };
+const DNAME = Object.fromEntries(DOMAINS.map(d=>[d.id,d.name]));
+const DICO  = Object.fromEntries(DOMAINS.map(d=>[d.id,d.ico]));
+const BY = {}; DOMAINS.forEach(d=>BY[d.id]=QB.filter(q=>q.d===d.id));
+const SET_COUNTS = {fund:5, access:5, conn:6, svc:3, sec:4, auto:2};
+const EXAM_COUNTS = {fund:20, access:20, conn:25, svc:10, sec:15, auto:10};
+const EXAM_MIN = 120, PASS_PCT = 0.75;
+const fmtT = s => { s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0'); };
+
+function buildSet(i){ const qs=[]; DOMAINS.forEach(d=>{ const n=SET_COUNTS[d.id]; qs.push(...BY[d.id].slice(i*n,(i+1)*n)); }); return shuffle(qs); }
+function buildExam(){ const qs=[]; DOMAINS.forEach(d=>qs.push(...shuffle(BY[d.id]).slice(0,EXAM_COUNTS[d.id]))); return shuffle(qs); }
+const mk = q => ({q, order:shuffle(q.opts.map((_,i)=>i)), sel:[], checked:false});
+const isRight = it => it.sel.length===it.q.k && it.sel.every(i=>i<it.q.k);
+
+/* ================= DASHBOARD ================= */
+$('stQ').textContent = QB.length;
+function showMain(tab){
+  ['main','runner','result'].forEach(id=>$(id).classList.add('hidden')); $('main').classList.remove('hidden');
+  if(tab) setTab(tab); refreshDash(); window.scrollTo({top:0});
+}
+function setTab(t){
+  document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  ['revise','act','sets','exam'].forEach(x=>$('p-'+x).classList.toggle('hidden',x!==t));
+}
+document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+
+function refreshDash(){
+  const best=jget('ccnaSetBest',{}), hist=jget('ccnaExamHist',[]);
+  $('setGrid').innerHTML = Array.from({length:7},(_,i)=>{
+    const b=best['s'+i];
+    return `<div class="setcard"><h3>Set ${i+1}</h3><div class="muted" style="font-size:.85rem">25 questions · all 6 domains</div>
+      <div class="best">${b!=null?`Best: <b>${b}%</b>`:'Not attempted yet'}</div>
+      <button class="btn sm" data-set="${i}">${b!=null?'Retake':'Start'} set →</button></div>`;
+  }).join('');
+  $('stBest').textContent = hist.length ? Math.max(...hist.map(h=>h.scaled)) : '–';
+  $('examHist').innerHTML = hist.length ? `<h3 style="margin-bottom:8px">Previous real-exam attempts</h3><table><thead><tr><th>Date</th><th>Score</th><th>Result</th><th>Correct</th></tr></thead><tbody>`+hist.slice().reverse().map(h=>`<tr><td>${esc(h.date)}</td><td><b>${h.scaled}</b></td><td>${h.scaled>=825?'✅ Pass':'❌ Fail'}</td><td>${h.correct}/${h.total}</td></tr>`).join('')+`</tbody></table>` : '<span class="muted">Innum real exam attempt pannala. All the best! 🍀</span>';
+}
+$('setGrid').onclick=e=>{ const b=e.target.closest('[data-set]'); if(!b) return; const i=+b.dataset.set; startRun({type:'set',idx:i,title:`Practice Set ${i+1}`,qs:buildSet(i),instant:$('instant').checked,minutes:0}); };
+$('examMix').innerHTML = DOMAINS.map(d=>`<span class="chip t">${d.ico} ${esc(d.name)} · ${EXAM_COUNTS[d.id]}</span>`).join('');
+$('startExam').onclick=()=>startRun({type:'exam',title:'CCNA Real Exam Simulation',qs:buildExam(),instant:false,minutes:EXAM_MIN});
+
+/* ================= REVISE ================= */
+$('reviseList').innerHTML = DOMAINS.map((d,i)=>{ const n=NOTES[d.id]; return `<details class="dom" ${i===0?'open':''}><summary><span style="font-size:1.4rem">${d.ico}</span>${esc(d.name)}<span class="wbadge">${d.w}% of exam · ${BY[d.id].length} Qs</span></summary>
+ <div class="dbody"><div class="h4">Key points</div><ul>${n.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+ <div class="h4">Must-know commands</div><div class="chips">${n.cmds.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
+ <div class="h4">Exam traps</div><div class="box tip" style="margin-top:4px"><ul style="margin:0">${n.traps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+ <div style="margin-top:12px"><button class="btn sm" data-drill="${d.id}">Drill this domain (10 Qs) →</button></div></div></details>`; }).join('');
+$('reviseList').onclick=e=>{ const b=e.target.closest('[data-drill]'); if(!b) return; const id=b.dataset.drill; startRun({type:'drill',title:'Drill · '+DNAME[id],qs:shuffle(BY[id]).slice(0,10),instant:true,minutes:0}); };
+
+/* ================= ACTIVITIES ================= */
+document.querySelectorAll('#actTabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#actTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['flash','match','order','cli'].forEach(a=>$('a-'+a).classList.toggle('hidden',a!==b.dataset.a));
+});
+
+/* ---- flashcards ---- */
+const FC = {dom:'all', deck:[], i:0, known:new Set()};
+function fcBuild(){ FC.deck = shuffle(CARDS.filter(c=>FC.dom==='all'||c[0]===FC.dom)); FC.i=0; FC.known=new Set(); fcDraw(); }
+function fcDraw(){
+  const el=$('a-flash'); const done=FC.i>=FC.deck.length;
+  const sel=`<select id="fcDom" style="max-width:320px"><option value="all">All domains (${CARDS.length} cards)</option>${DOMAINS.map(d=>`<option value="${d.id}" ${FC.dom===d.id?'selected':''}>${d.ico} ${esc(d.name)}</option>`).join('')}</select>`;
+  if(done){ el.innerHTML=`${sel}<div style="text-align:center;padding:26px 0"><h3>🎉 Deck complete</h3><p class="muted">Therinjadhu ${FC.known.size} / ${FC.deck.length} cards.</p><button class="btn" id="fcAgain">Shuffle &amp; restart</button></div>`; }
+  else { const c=FC.deck[FC.i]; el.innerHTML=`${sel}<div class="row" style="margin:10px 0 0;justify-content:space-between"><span class="pill">Card ${FC.i+1} / ${FC.deck.length}</span><span class="pill">Known: ${FC.known.size}</span></div>
+   <div class="fc" id="fcCard"><div class="in"><div class="f"><small>${esc(DNAME[c[0]])}</small>${esc(c[1])}<small style="margin-top:14px">click to flip</small></div><div class="b"><small>Answer</small>${esc(c[2])}</div></div></div>
+   <div class="row" style="justify-content:center"><button class="btn ghost" id="fcNo">↻ Again</button><button class="btn" id="fcYes">✓ I knew it</button></div>`;
+    $('fcCard').onclick=()=>$('fcCard').classList.toggle('flip');
+    $('fcYes').onclick=()=>{ FC.known.add(FC.i); FC.i++; fcDraw(); };
+    $('fcNo').onclick=()=>{ FC.deck.push(FC.deck[FC.i]); FC.i++; fcDraw(); };
+  }
+  $('fcDom').onchange=e=>{ FC.dom=e.target.value; fcBuild(); };
+  const ag=$('fcAgain'); if(ag) ag.onclick=fcBuild;
+}
+fcBuild();
+
+/* ---- match ---- */
+const MT = {key:'ports', pairs:[], left:null, tries:0, matched:0};
+function mtBuild(){
+  const pool=shuffle(MATCH[MT.key].pairs).slice(0,6); MT.pairs=pool.map((p,i)=>({id:i,l:p[0],r:p[1]})); MT.left=null; MT.tries=0; MT.matched=0; mtDraw();
+}
+function mtDraw(){
+  const rights=shuffle(MT.pairs);
+  $('a-match').innerHTML=`<div class="row" style="margin-bottom:12px"><select id="mtSel" style="max-width:320px">${Object.entries(MATCH).map(([k,v])=>`<option value="${k}" ${k===MT.key?'selected':''}>${esc(v.title)}</option>`).join('')}</select><button class="btn ghost sm" id="mtNew">New round</button><span class="pill" id="mtInfo">Tries: 0 · Matched 0/${MT.pairs.length}</span></div>
+   <p class="muted" style="margin:0 0 10px">Left-la oru item click pannunga, apram right-la adhukku sariyaana match click pannunga.</p>
+   <div class="mgrid"><div id="mtL">${MT.pairs.map(p=>`<button class="mi" data-id="${p.id}" data-s="l">${esc(p.l)}</button>`).join('')}</div><div id="mtR">${rights.map(p=>`<button class="mi" data-id="${p.id}" data-s="r">${esc(p.r)}</button>`).join('')}</div></div><div id="mtDone"></div>`;
+  $('mtSel').onchange=e=>{ MT.key=e.target.value; mtBuild(); };
+  $('mtNew').onclick=mtBuild;
+  $('a-match').querySelector('.mgrid').onclick=e=>{
+    const b=e.target.closest('.mi'); if(!b||b.classList.contains('ok')) return;
+    if(b.dataset.s==='l'){ document.querySelectorAll('#mtL .mi').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); MT.left=b.dataset.id; return; }
+    if(MT.left==null) return; MT.tries++;
+    const l=document.querySelector(`#mtL [data-id="${MT.left}"]`);
+    if(b.dataset.id===MT.left){ b.classList.add('ok'); l.classList.remove('sel'); l.classList.add('ok'); MT.matched++; MT.left=null; }
+    else { b.classList.add('no'); setTimeout(()=>b.classList.remove('no'),400); }
+    $('mtInfo').textContent=`Tries: ${MT.tries} · Matched ${MT.matched}/${MT.pairs.length}`;
+    if(MT.matched===MT.pairs.length) $('mtDone').innerHTML=`<div class="box good">🎉 Round complete in <b>${MT.tries}</b> tries ${MT.tries===MT.pairs.length?'– perfect!':''}</div>`;
+  };
+}
+mtBuild();
+
+/* ---- order ---- */
+const OR = {i:0, shuffled:[], chosen:[], checked:false};
+function orBuild(i){ OR.i=i; OR.shuffled=shuffle(ORDERS[i].steps.map((s,k)=>({s,k}))); OR.chosen=[]; OR.checked=false; orDraw(); }
+function orDraw(){
+  const o=ORDERS[OR.i];
+  $('a-order').innerHTML=`<div class="row" style="margin-bottom:10px"><select id="orSel" style="max-width:420px">${ORDERS.map((x,i)=>`<option value="${i}" ${i===OR.i?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div>
+   <p class="muted" style="margin:0 0 8px">Steps-ah sariyaana order-la click pannunga (first → last). Thappa click panninaa, answer list-la click panni remove pannalam.</p>
+   <div class="mgrid"><div><div class="h4" style="margin-top:0;font-size:.75rem;color:var(--muted);font-weight:800;text-transform:uppercase">Steps</div><div class="ord" id="orPool">${OR.shuffled.map(x=>`<button class="ostep ${OR.chosen.includes(x.k)?'used':''}" data-k="${x.k}">${esc(x.s)}</button>`).join('')}</div></div>
+   <div><div class="h4" style="margin-top:0;font-size:.75rem;color:var(--muted);font-weight:800;text-transform:uppercase">Your order</div><div class="ord ans" id="orAns">${OR.chosen.map((k,pos)=>`<button class="ostep ${OR.checked?(k===pos?'ok':'no'):''}" data-pos="${pos}">${pos+1}. ${esc(o.steps[k])}</button>`).join('')||'<span class="muted">– empty –</span>'}</div></div></div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="orCheck" ${OR.chosen.length!==o.steps.length?'disabled':''}>Check</button><button class="btn ghost" id="orReset">Reset</button><button class="btn ghost" id="orNext">Next sequence →</button></div><div id="orMsg"></div>`;
+  $('orSel').onchange=e=>orBuild(+e.target.value);
+  $('orPool').onclick=e=>{ const b=e.target.closest('.ostep'); if(!b||OR.checked) return; OR.chosen.push(+b.dataset.k); orDraw(); };
+  $('orAns').onclick=e=>{ const b=e.target.closest('.ostep'); if(!b||OR.checked) return; OR.chosen.splice(+b.dataset.pos,1); orDraw(); };
+  $('orReset').onclick=()=>orBuild(OR.i);
+  $('orNext').onclick=()=>orBuild((OR.i+1)%ORDERS.length);
+  $('orCheck').onclick=()=>{ OR.checked=true; orDraw(); const ok=OR.chosen.every((k,p)=>k===p); $('orMsg').innerHTML= ok?'<div class="box good">✅ Perfect order!</div>':`<div class="box bad">❌ Correct order:<ol style="margin:6px 0 0">${o.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`; };
+}
+orBuild(0);
+
+/* ---- CLI lab ---- */
+const CL = {order:shuffle(CLI.map((_,i)=>i)), n:0, ok:0, done:0, shown:false};
+const cliNorm = s => s.trim().toLowerCase().replace(/\s+/g,' ');
+function cliMatch(task,input){ const v=cliNorm(input); return task.a.some(a=>a.startsWith('re:')?new RegExp(a.slice(3),'i').test(v):cliNorm(a)===v); }
+function cliDraw(){
+  const el=$('a-cli');
+  if(CL.n>=CL.order.length){ el.innerHTML=`<div style="text-align:center;padding:24px"><h3>🎉 CLI lab complete</h3><p class="muted">Correct: ${CL.ok} / ${CL.done}</p><button class="btn" id="clRestart">Restart</button></div>`; $('clRestart').onclick=()=>{ CL.order=shuffle(CLI.map((_,i)=>i)); CL.n=0; CL.ok=0; CL.done=0; cliDraw(); }; return; }
+  const t=CLI[CL.order[CL.n]];
+  el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="pill">Task ${CL.n+1} / ${CLI.length}</span><span class="pill">Correct ${CL.ok}/${CL.done}</span></div>
+   <div class="term"><div class="task">📌 ${esc(t.t)}</div><span class="p">${esc(t.p)}</span> <input id="clIn" autocomplete="off" spellcheck="false" autofocus placeholder="type the command…"></div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="clCheck">Check (Enter)</button><button class="btn ghost" id="clShow">Show answer</button><button class="btn ghost" id="clSkip">Skip →</button></div><div id="clMsg" style="margin-top:8px"></div>`;
+  const inp=$('clIn'); inp.focus();
+  const next=()=>{ CL.n++; cliDraw(); };
+  let answered=false;
+  const check=()=>{ if(answered){ next(); return; } if(!inp.value.trim()) return; answered=true; CL.done++; const ok=cliMatch(t,inp.value);
+    if(ok) CL.ok++; const ex=t.a.find(a=>!a.startsWith('re:'))||t.a[0].replace(/^re:/,'');
+    $('clMsg').innerHTML= ok?`<div class="box good">✅ Correct! <span class="mono">${esc(ex)}</span><br><span class="muted">Enter press pannaa next task.</span></div>`:`<div class="box bad">❌ Not quite. Expected: <span class="mono">${esc(ex)}</span><br><span class="muted">Enter press pannaa next task.</span></div>`; };
+  $('clCheck').onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
+  $('clShow').onclick=()=>{ const ex=t.a.find(a=>!a.startsWith('re:'))||t.a[0].replace(/^re:/,''); $('clMsg').innerHTML=`<div class="box info">Answer: <span class="mono">${esc(ex)}</span></div>`; };
+  $('clSkip').onclick=next;
+}
+cliDraw();
+
+/* ================= RUNNER ================= */
+let R=null, timerId=null;
+function startRun(cfg){
+  R={...cfg, items:cfg.qs.map(mk), cur:0, flags:new Set(), start:Date.now(), left:(cfg.minutes||0)*60};
+  ['main','result'].forEach(id=>$(id).classList.add('hidden')); $('runner').classList.remove('hidden');
+  $('rTitle').textContent=R.title; $('rTimer').classList.toggle('hidden',!R.minutes);
+  $('legend').innerHTML = R.instant ? '<span><i style="background:var(--good-l)"></i>correct</span><span><i style="background:var(--bad-l)"></i>wrong</span><span><i style="background:var(--warn-l)"></i>flagged</span>' : '<span><i style="background:var(--indigo-l)"></i>answered</span><span><i style="background:var(--warn-l)"></i>flagged</span><span><i></i>unanswered</span>';
+  clearInterval(timerId);
+  if(R.minutes){ tickTimer(); timerId=setInterval(()=>{ R.left--; tickTimer(); if(R.left<=0){ clearInterval(timerId); finish(true); } },1000); }
+  drawQ(); window.scrollTo({top:0});
+}
+function tickTimer(){ const t=$('rTimer'); t.textContent='⏱ '+fmtT(R.left); t.classList.toggle('low',R.left<=600); }
+function drawPal(){
+  $('pal').innerHTML=R.items.map((it,i)=>{ let c=''; if(R.instant&&it.checked) c=isRight(it)?'ok':'no'; else if(it.sel.length) c='ans'; if(R.flags.has(i)) c+=' flag'; if(i===R.cur) c+=' cur'; return `<button class="${c}" data-i="${i}">${i+1}</button>`; }).join('');
+  $('rProg').textContent=`Question ${R.cur+1} / ${R.items.length} · answered ${R.items.filter(x=>x.sel.length).length}`;
+  $('rFlag').textContent = R.flags.has(R.cur) ? '🚩 Flagged' : '🏳️ Flag for review';
+}
+function drawQ(){
+  const it=R.items[R.cur], q=it.q, multi=q.k>1, locked=R.instant&&it.checked;
+  const letters='ABCDEFG';
+  const opts=it.order.map((oi,pos)=>{ let cls='opt'+(multi?' multi':'')+(locked?' locked':''); const chosen=it.sel.includes(oi), right=oi<q.k;
+    if(locked){ if(right) cls+=' good'; else if(chosen) cls+=' bad'; } else if(chosen) cls+=' sel';
+    return `<div class="${cls}" data-o="${oi}"><span class="k">${letters[pos]}</span><span>${esc(q.opts[oi])}</span></div>`; }).join('');
+  let fb='';
+  if(locked){ fb=`<div class="box ${isRight(it)?'good':'bad'}"><b>${isRight(it)?'✅ Correct!':'❌ Not correct.'}</b><br>${esc(q.why)}</div>`; }
+  const last=R.cur===R.items.length-1;
+  $('rCard').innerHTML=`<div class="qmeta"><span class="pill">${DICO[q.d]} ${esc(DNAME[q.d])}</span>${multi?`<span class="pill" style="background:var(--warn-l);border-color:#f3dc92;color:#8a5a00">Choose ${q.k}</span>`:''}</div>
+   <div class="qtext">${esc(q.text)}</div>${opts}${fb}
+   <div class="nav"><button class="btn ghost" id="rPrev" ${R.cur===0?'disabled':''}>← Previous</button>
+   <div class="row">${R.instant&&!locked?`<button class="btn coral" id="rCheck">Check answer</button>`:''}<button class="btn" id="rNext">${last?'Finish ✓':'Next →'}</button></div></div>`;
+  $('rPrev').onclick=()=>{ R.cur--; drawQ(); };
+  $('rNext').onclick=()=>{ if(last) askFinish(); else { R.cur++; drawQ(); window.scrollTo({top:0}); } };
+  const ck=$('rCheck'); if(ck) ck.onclick=()=>{ if(!it.sel.length) return; it.checked=true; drawQ(); };
+  drawPal();
+}
+$('rCard').onclick=e=>{
+  const o=e.target.closest('.opt'); if(!o||!R) return; const it=R.items[R.cur]; if(R.instant&&it.checked) return;
+  const oi=+o.dataset.o;
+  if(it.q.k===1) it.sel=[oi]; else { const p=it.sel.indexOf(oi); if(p>=0) it.sel.splice(p,1); else if(it.sel.length<it.q.k) it.sel.push(oi); }
+  drawQ();
+};
+$('pal').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; R.cur=+b.dataset.i; drawQ(); window.scrollTo({top:0}); };
+$('rFlag').onclick=()=>{ if(R.flags.has(R.cur)) R.flags.delete(R.cur); else R.flags.add(R.cur); drawPal(); };
+$('rEnd').onclick=askFinish;
+document.addEventListener('keydown',e=>{ if($('runner').classList.contains('hidden')||!R||e.target.tagName==='INPUT') return; if(e.key==='ArrowRight'&&R.cur<R.items.length-1){R.cur++;drawQ();} if(e.key==='ArrowLeft'&&R.cur>0){R.cur--;drawQ();} });
+function modal(html){ $('modalHost').innerHTML=`<div class="modal"><div class="card">${html}</div></div>`; }
+function closeModal(){ $('modalHost').innerHTML=''; }
+function askFinish(){
+  const un=R.items.filter(x=>!x.sel.length).length, fl=R.flags.size;
+  modal(`<h3 style="margin-bottom:8px">Submit ${R.type==='exam'?'exam':'this set'}?</h3><p>${un?`<b>${un}</b> question(s) unanswered. `:'Ella questions-um answer pannitteenga. '}${fl?`<b>${fl}</b> flagged. `:''}Submit pannina apram answer maatha mudiyaadhu.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">Continue</button><button class="btn coral" id="mYes">Submit now</button></div>`);
+  $('mNo').onclick=closeModal; $('mYes').onclick=()=>{ closeModal(); finish(false); };
+}
+
+/* ================= RESULT ================= */
+let LAST=null, revFilter='all';
+function ringSVG(p,size,stroke,col){ const Rr=(size-stroke)/2,C=2*Math.PI*Rr; return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${Rr}" fill="none" stroke="#ece5d4" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${Rr}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`; }
+function finish(auto){
+  clearInterval(timerId); closeModal();
+  const total=R.items.length, correct=R.items.filter(isRight).length, pct=correct/total, secs=Math.round((Date.now()-R.start)/1000);
+  const dom={}; DOMAINS.forEach(d=>dom[d.id]={n:0,c:0}); R.items.forEach(it=>{ dom[it.q.d].n++; if(isRight(it)) dom[it.q.d].c++; });
+  LAST={cfg:R,items:R.items,flags:new Set(R.flags),correct,total,pct,secs,dom,auto};
+  const scaled=Math.round(300+700*pct), pass=pct>=PASS_PCT;
+  if(R.type==='set'){ const b=jget('ccnaSetBest',{}); const p=Math.round(pct*100); b['s'+R.idx]=Math.max(b['s'+R.idx]||0,p); store.set('ccnaSetBest',JSON.stringify(b)); }
+  if(R.type==='exam'){ const h=jget('ccnaExamHist',[]); h.push({date:new Date().toLocaleDateString(),scaled,correct,total}); store.set('ccnaExamHist',JSON.stringify(h.slice(-10))); }
+  ['main','runner'].forEach(id=>$(id).classList.add('hidden')); $('result').classList.remove('hidden');
+  $('resTitle').textContent=R.title;
+  const col=pass?'#12a37f':pct>=.5?'#e8a200':'#e5484d';
+  if(R.type==='exam'){ $('resLabel').textContent='Scaled score (300–1000)'; $('resRing').innerHTML=ringSVG(pct,190,16,col)+`<b>${scaled}<small>pass mark 825</small></b>`; $('resVerdict').textContent=pass?'✅ PASS (simulation)':'❌ NOT YET'; }
+  else { $('resLabel').textContent='Your score'; $('resRing').innerHTML=ringSVG(pct,190,16,col)+`<b>${correct}/${total}<small>${Math.round(pct*100)}%</small></b>`; $('resVerdict').textContent=pass?'✅ Exam-ready level (≥75%)':pct>=.5?'📚 Keep revising':'🌱 Start with revision notes'; }
+  $('resVerdict').style.background=col;
+  $('resMsg').textContent = pass ? 'Super! Indha level maintain pannunga – next set / real exam try pannunga.' : 'Weak domains-ah Revise tab-la padichitu retry pannunga.';
+  $('resTime').textContent=`Time taken: ${fmtT(secs)}${auto?' (time up – auto submitted)':''} · Unanswered: ${R.items.filter(x=>!x.sel.length).length} · Flagged: ${R.flags.size}`;
+  const rows=DOMAINS.map(d=>({d,...dom[d.id]})).filter(r=>r.n);
+  $('resDom').innerHTML=rows.map(r=>{ const p=Math.round(r.c/r.n*100), c=p>=75?'#12a37f':p>=50?'#e8a200':'#e5484d'; return `<tr><td>${r.d.ico} ${esc(r.d.name)}</td><td>${r.c}/${r.n}</td><td><b>${p}%</b></td><td><div class="bar"><i style="width:${p}%;background:${c}"></i></div></td></tr>`; }).join('');
+  revFilter='all'; document.querySelectorAll('#revFilter button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all')); drawReview(); window.scrollTo({top:0});
+}
+function drawReview(){
+  const L=LAST, letters='ABCDEFG';
+  $('revList').innerHTML=L.items.map((it,i)=>({it,i})).filter(({it,i})=>revFilter==='all'||(revFilter==='wrong'&&it.sel.length&&!isRight(it))||(revFilter==='skip'&&!it.sel.length)||(revFilter==='flag'&&L.flags.has(i))).map(({it,i})=>{
+    const q=it.q, ok=isRight(it), skip=!it.sel.length, cls=ok?'ok':skip?'skip':'no';
+    const mine=it.sel.length?it.sel.map(o=>q.opts[o]).join(' · '):'(not answered)', right=q.opts.slice(0,q.k).join(' · ');
+    return `<div class="rev ${cls}"><div class="muted" style="font-size:.8rem">Q${i+1} · ${esc(DNAME[q.d])} ${L.flags.has(i)?'· 🚩':''}</div><p><b>${esc(q.text)}</b></p>
+      <p>${ok?'✅':skip?'⚪':'❌'} Your answer: <b>${esc(mine)}</b></p>${ok?'':`<p>✔ Correct answer: <b>${esc(right)}</b></p>`}<p class="muted">${esc(q.why)}</p></div>`; }).join('') || '<p class="muted">Nothing to show for this filter.</p>';
+}
+$('revFilter').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; revFilter=b.dataset.f; document.querySelectorAll('#revFilter button').forEach(x=>x.classList.toggle('on',x===b)); drawReview(); };
+$('resHome').onclick=()=>showMain();
+$('resRetry').onclick=()=>{ const c=LAST.cfg; if(c.type==='set') startRun({type:'set',idx:c.idx,title:c.title,qs:buildSet(c.idx),instant:c.instant,minutes:0}); else if(c.type==='exam') startRun({type:'exam',title:c.title,qs:buildExam(),instant:false,minutes:EXAM_MIN}); else startRun({...c,qs:shuffle(c.qs)}); };
+if(location.hash==='#exam') setTab('exam');
+refreshDash();
+</script>
+</body>
+</html>
