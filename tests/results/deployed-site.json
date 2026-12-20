@@ -1,0 +1,84 @@
+{
+  "suite": "deployed-site",
+  "results": [
+    {
+      "name": "GET / → 200 text/html",
+      "ok": true
+    },
+    {
+      "name": "GET / body is identical to local index.html (deployed = committed)",
+      "ok": false,
+      "err": "deployed 161631B ≠ local 161676B (host may be serving an older commit, or local changes are not pushed yet)"
+    },
+    {
+      "name": "GET / contains page marker \"NetPrep\" and a <title>",
+      "ok": true
+    },
+    {
+      "name": "GET /index.html → 200 text/html",
+      "ok": true
+    },
+    {
+      "name": "GET /index.html body is identical to local index.html (deployed = committed)",
+      "ok": false,
+      "err": "deployed 161631B ≠ local 161676B (host may be serving an older commit, or local changes are not pushed yet)"
+    },
+    {
+      "name": "GET /index.html contains page marker \"NetPrep\" and a <title>",
+      "ok": true
+    },
+    {
+      "name": "GET /subnetting.html → 200 text/html",
+      "ok": true
+    },
+    {
+      "name": "GET /subnetting.html body is identical to local subnetting.html (deployed = committed)",
+      "ok": true
+    },
+    {
+      "name": "GET /subnetting.html contains page marker \"Subnetting\" and a <title>",
+      "ok": true
+    },
+    {
+      "name": "GET /ccna-exam.html → 200 text/html",
+      "ok": true
+    },
+    {
+      "name": "GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed)",
+      "ok": false,
+      "err": "deployed 109382B ≠ local 109545B (host may be serving an older commit, or local changes are not pushed yet)"
+    },
+    {
+      "name": "GET /ccna-exam.html contains page marker \"CCNA\" and a <title>",
+      "ok": true
+    },
+    {
+      "name": "unknown path returns 404 (not a soft 200)",
+      "ok": true
+    },
+    {
+      "name": "HEAD request works",
+      "ok": true
+    },
+    {
+      "name": "served over HTTPS",
+      "ok": true
+    },
+    {
+      "name": "response time under 5 s for each page (warm)",
+      "ok": true
+    },
+    {
+      "name": "every relative link between pages resolves to a 200",
+      "ok": true
+    },
+    {
+      "name": "no server API exists: /api, /api/questions return 404 (documented as static-only)",
+      "ok": true
+    },
+    {
+      "name": "only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs",
+      "ok": true
+    }
+  ]
+}

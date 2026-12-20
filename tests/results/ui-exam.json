@@ -1,0 +1,187 @@
+{
+  "suite": "ui-exam",
+  "chrome": "Google Chrome 159.0.8154.108",
+  "seconds": 1,
+  "results": [
+    {
+      "name": "dashboard: header stats, 4 tabs, Revise shown first",
+      "ok": true
+    },
+    {
+      "name": "tabs switch panels (revise / act / sets / exam)",
+      "ok": true
+    },
+    {
+      "name": "Revise: 6 domain sections with weights, 1st open, each has points/commands/traps",
+      "ok": true
+    },
+    {
+      "name": "Practice sets: 7 cards, none attempted yet",
+      "ok": true
+    },
+    {
+      "name": "Set 1 (practice mode): 25 questions, no timer, 6 domains",
+      "ok": true
+    },
+    {
+      "name": "instant mode: option click selects, Check shows green correct + explanation + palette green",
+      "ok": true
+    },
+    {
+      "name": "after checking, options are locked (clicking does nothing)",
+      "ok": true
+    },
+    {
+      "name": "wrong answer in instant mode: red option, green correct option, explanation",
+      "ok": true
+    },
+    {
+      "name": "Check without selecting anything does nothing",
+      "ok": true
+    },
+    {
+      "name": "Previous / Next / palette navigation and arrow keys",
+      "ok": true
+    },
+    {
+      "name": "Flag for review toggles and shows on the palette",
+      "ok": true
+    },
+    {
+      "name": "multi-answer question: can pick at most N options",
+      "ok": true
+    },
+    {
+      "name": "multi-answer scoring is all-or-nothing",
+      "ok": true
+    },
+    {
+      "name": "Set 1 answered 100% correct through the UI → 25/25, exam-ready, best saved",
+      "ok": true
+    },
+    {
+      "name": "result review: All=25 entries, Wrong=0, Unanswered=0",
+      "ok": true
+    },
+    {
+      "name": "Set 1 answered 0% → 0/25 with review of all 25 mistakes and correct answers",
+      "ok": true
+    },
+    {
+      "name": "best score keeps the higher value (100 stays after a 0% retry)",
+      "ok": true
+    },
+    {
+      "name": "Practice mode OFF: no feedback during the set, palette shows \"answered\"",
+      "ok": true
+    },
+    {
+      "name": "unanswered + flagged questions are reported in the submit dialog",
+      "ok": true
+    },
+    {
+      "name": "domain drill from Revise: 10 questions of one domain, instant feedback",
+      "ok": true
+    },
+    {
+      "name": "Real exam: 100 questions drawn by domain weights, 2:00:00 timer, no feedback",
+      "ok": true
+    },
+    {
+      "name": "exam timer counts down (virtual 5 s)",
+      "ok": true
+    },
+    {
+      "name": "timer turns red in the last 10 minutes",
+      "ok": true
+    },
+    {
+      "name": "exam palette: jump to Q50, flag it, answered state, navigation",
+      "ok": true
+    },
+    {
+      "name": "exam boundary: exactly 75/100 correct → scaled 825 = PASS",
+      "ok": true
+    },
+    {
+      "name": "exam boundary: 74/100 correct → scaled 818 = NOT YET",
+      "ok": true
+    },
+    {
+      "name": "exam 100/100 → 1000; 0/100 → 300",
+      "ok": true
+    },
+    {
+      "name": "exam result: domain table, flagged filter, history row, best score on dashboard",
+      "ok": true
+    },
+    {
+      "name": "exam: time up auto-submits with a notice",
+      "ok": true
+    },
+    {
+      "name": "exam: Retry gives a fresh 100-question paper",
+      "ok": true
+    },
+    {
+      "name": "exam: options are shuffled (correct answer not always option A)",
+      "ok": true
+    },
+    {
+      "name": "Flashcards: 51 cards, flip on click, Known/Again, domain filter",
+      "ok": true
+    },
+    {
+      "name": "Flashcards: finishing the deck shows completion and restart works",
+      "ok": true
+    },
+    {
+      "name": "Match pairs: all 7 pools produce 6 unique pairs that can be solved",
+      "ok": true
+    },
+    {
+      "name": "Match pairs: a wrong pair is rejected, counted as a try, and not locked",
+      "ok": true
+    },
+    {
+      "name": "Match pairs: clicking a right item with no left item selected does nothing",
+      "ok": true
+    },
+    {
+      "name": "Order: Check is disabled until all steps chosen; correct order passes for all 7 sequences",
+      "ok": true
+    },
+    {
+      "name": "Order: reversed order fails and shows the correct sequence",
+      "ok": true
+    },
+    {
+      "name": "Order: clicking a chosen step removes it; Reset and Next sequence work",
+      "ok": true
+    },
+    {
+      "name": "CLI lab: 33 tasks; each accepted answer matches, case/space-insensitive; garbage never matches",
+      "ok": true
+    },
+    {
+      "name": "CLI lab: abbreviations accepted (conf t, sh ip int br, int g0/1, wr)",
+      "ok": true
+    },
+    {
+      "name": "CLI lab UI: correct answer → green box; Enter advances; wrong → red with expected command",
+      "ok": true
+    },
+    {
+      "name": "CLI lab UI: skip, show answer, and complete all 33 tasks",
+      "ok": true
+    },
+    {
+      "name": "navigation links point to existing pages",
+      "ok": true
+    },
+    {
+      "name": "no uncaught JavaScript errors during the run",
+      "ok": true
+    }
+  ]
+}

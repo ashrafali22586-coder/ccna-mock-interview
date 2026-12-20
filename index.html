@@ -1304,6 +1304,7 @@ function buildFromJD(){
 function plan(){
   const ids=[...S.sel].filter(t=>capOf(t)>0);
   const cnt={}; let used=0; const extra=[];
+  if(!ids.length) return {cnt,used:0,extra};
   if(ids.length){
     const w=t=>S.W[t]||1; const sumW=ids.reduce((a,t)=>a+w(t),0);
     ids.forEach(t=>{ cnt[t]=Math.min(capOf(t),Math.floor(w(t)/sumW*TOTAL)); used+=cnt[t]; });

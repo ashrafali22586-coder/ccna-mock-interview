@@ -1,0 +1,91 @@
+{
+  "suite": "ui-subnetting",
+  "chrome": "Google Chrome 159.0.8154.108",
+  "seconds": 2,
+  "results": [
+    {
+      "name": "learn tab visible first; practice hidden",
+      "ok": true
+    },
+    {
+      "name": "binary toggles: click 128 and 1 → 129",
+      "ok": true
+    },
+    {
+      "name": "typing a decimal sets the right bits (192 → 11000000, 255, 0)",
+      "ok": true
+    },
+    {
+      "name": "decimal input is clamped to 0–255",
+      "ok": true
+    },
+    {
+      "name": "CIDR slider /8–/30: mask, host bits, usable hosts, block size are right for every value",
+      "ok": true
+    },
+    {
+      "name": "practice tab opens and shows the first sum",
+      "ok": true
+    },
+    {
+      "name": "level buttons filter sum types (6 / 5 / 6 / all 17)",
+      "ok": true
+    },
+    {
+      "name": "every one of the 17 sum types: correct answers are accepted (10 sums each, all fields green)",
+      "ok": true
+    },
+    {
+      "name": "score counters: attempted/correct/streak updated correctly",
+      "ok": true
+    },
+    {
+      "name": "wrong answers are rejected, show the correct answer, and reset the streak",
+      "ok": true
+    },
+    {
+      "name": "partially correct answer: only the right fields turn green",
+      "ok": true
+    },
+    {
+      "name": "answer formats: \"/27\" or \"27\", spaces in IPs, binary without leading zeros",
+      "ok": true
+    },
+    {
+      "name": "choice fields (class, same subnet, type) are selects with a placeholder",
+      "ok": true
+    },
+    {
+      "name": "empty check shows a prompt and does NOT count as an attempt",
+      "ok": true
+    },
+    {
+      "name": "Hint reveals a hint box",
+      "ok": true
+    },
+    {
+      "name": "Show solution counts as an attempt (streak reset), reveals Next",
+      "ok": true
+    },
+    {
+      "name": "Next sum gives a fresh question and hides the old solution",
+      "ok": true
+    },
+    {
+      "name": "keyboard: Enter checks, Enter again moves to next sum",
+      "ok": true
+    },
+    {
+      "name": "lifetime \"Solved\" counter is persisted in localStorage",
+      "ok": true
+    },
+    {
+      "name": "1,000 random sums of the Mixed level generate without problems and are solvable by their own answers",
+      "ok": true
+    },
+    {
+      "name": "no uncaught JavaScript errors during the run",
+      "ok": true
+    }
+  ]
+}

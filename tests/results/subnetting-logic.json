@@ -1,0 +1,53 @@
+{
+  "suite": "subnetting-logic",
+  "results": [
+    {
+      "name": "17 generator types exist",
+      "ok": true
+    },
+    {
+      "name": "level split: 6 basic, 5 easy-medium, 6 medium",
+      "ok": true
+    },
+    {
+      "name": "20,000 sums per generator type: no exceptions, no NaN/undefined",
+      "ok": true
+    },
+    {
+      "name": "cross-check: sub() == independent binary implementation (50,000 random IP/CIDR)",
+      "ok": true
+    },
+    {
+      "name": "subnet24 & subnetWide answers verified by independent code (3,000 sums each)",
+      "ok": true
+    },
+    {
+      "name": "hostsNeed: CIDR is the smallest subnet that fits the host requirement (all 11 cases)",
+      "ok": true
+    },
+    {
+      "name": "subnetsNeed: borrowed bits satisfy 2^b >= S and are minimal",
+      "ok": true
+    },
+    {
+      "name": "vlsm: allocations are aligned, non-overlapping, largest-first and fit the /24",
+      "ok": true
+    },
+    {
+      "name": "summary: summary route covers all and only the listed /24 networks",
+      "ok": true
+    },
+    {
+      "name": "nthSubnet: N-th subnet network = (N-1) x block size",
+      "ok": true
+    },
+    {
+      "name": "binary / decimal converters are exact (all 256 values)",
+      "ok": true
+    },
+    {
+      "name": "mask helpers: /0../32 masks round-trip",
+      "ok": true
+    }
+  ]
+}

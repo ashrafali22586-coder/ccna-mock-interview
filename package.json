@@ -1,0 +1,14 @@
+{
+  "name": "netprep-ccna",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NetPrep: CCNA mock interview, subnetting lab and exam prep (static site)",
+  "scripts": {
+    "test": "node tests/run-all.js",
+    "test:logic": "node tests/data.test.js",
+    "test:ui": "node tests/ui/run.js",
+    "test:deploy": "node tests/deploy.test.js",
+    "report": "node tests/make-report.js"
+  },
+  "engines": { "node": ">=18" }
+}

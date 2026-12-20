@@ -1,0 +1,131 @@
+{
+  "suite": "ui-index",
+  "chrome": "Google Chrome 159.0.8154.108",
+  "seconds": 2,
+  "results": [
+    {
+      "name": "home visible; interview & result hidden",
+      "ok": true
+    },
+    {
+      "name": "3 interviewer dolls are rendered (home, interview, result)",
+      "ok": true
+    },
+    {
+      "name": "doll bubble greets on the home page",
+      "ok": true
+    },
+    {
+      "name": "12 topic cards, default selection of 8",
+      "ok": true
+    },
+    {
+      "name": "default mix totals exactly 25 questions",
+      "ok": true
+    },
+    {
+      "name": "start button reads \"Start 25-question interview\"",
+      "ok": true
+    },
+    {
+      "name": "toggling a topic card updates selection and mix",
+      "ok": true
+    },
+    {
+      "name": "Clear disables Start; Select all gives 12 topics and 25 questions",
+      "ok": true
+    },
+    {
+      "name": "Basics pack selects 5 topics",
+      "ok": true
+    },
+    {
+      "name": "single small topic is topped up to 25 and a note explains it",
+      "ok": true
+    },
+    {
+      "name": "tabs: \"Choose topics\" shows the grid, \"Auto from JD\" shows the textarea",
+      "ok": true
+    },
+    {
+      "name": "JD + company (Airtel, NOC role): detects telecom style, keywords, routing-heavy plan",
+      "ok": true
+    },
+    {
+      "name": "JD for a security company (Palo Alto) makes Security the biggest topic",
+      "ok": true
+    },
+    {
+      "name": "building with an empty JD still works (company/role only)",
+      "ok": true
+    },
+    {
+      "name": "Start interview: switches to interview screen with 25 progress segments",
+      "ok": true
+    },
+    {
+      "name": "session starts with the HR intro question",
+      "ok": true
+    },
+    {
+      "name": "doll types the question into its speech bubble",
+      "ok": true
+    },
+    {
+      "name": "company name appears on the doll badge",
+      "ok": true
+    },
+    {
+      "name": "empty submit is blocked with a message",
+      "ok": true
+    },
+    {
+      "name": "short answer → feedback panel with low score, red chips, model answer",
+      "ok": true
+    },
+    {
+      "name": "Retry returns to the same question with an empty answer box",
+      "ok": true
+    },
+    {
+      "name": "full run: answer all 25 questions with model answers → result screen",
+      "ok": true
+    },
+    {
+      "name": "result: ring shows points, grade shows percentage, 25 review entries",
+      "ok": true
+    },
+    {
+      "name": "best score is stored and shown in the header pill",
+      "ok": true
+    },
+    {
+      "name": "\"New interview\" returns to the home screen",
+      "ok": true
+    },
+    {
+      "name": "skip flow: 3 skips score 0 and are listed",
+      "ok": true
+    },
+    {
+      "name": "\"End interview\" needs a second click, then shows the result for answered questions",
+      "ok": true
+    },
+    {
+      "name": "\"Practice weak topics\" starts a new interview limited to the weak topics",
+      "ok": true
+    },
+    {
+      "name": "ending with no answers goes back home",
+      "ok": true
+    },
+    {
+      "name": "mic button without speech support shows a typed fallback hint (no crash)",
+      "ok": true
+    },
+    {
+      "name": "no uncaught JavaScript errors during the run",
+      "ok": true
+    }
+  ]
+}

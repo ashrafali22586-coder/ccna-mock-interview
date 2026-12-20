@@ -1,0 +1,65 @@
+{
+  "suite": "interview-logic",
+  "results": [
+    {
+      "name": "bank has 92 questions across 12 topics",
+      "ok": true
+    },
+    {
+      "name": "every question has >=3 concepts and a model answer",
+      "ok": true
+    },
+    {
+      "name": "all concept regexes compile",
+      "ok": true
+    },
+    {
+      "name": "model answers score >= 8/10 for at least 98% of questions",
+      "ok": true
+    },
+    {
+      "name": "irrelevant 20-word answer never scores above 5/10",
+      "ok": true
+    },
+    {
+      "name": "very short answers are capped at 2/10",
+      "ok": true
+    },
+    {
+      "name": "empty answer scores 0",
+      "ok": true
+    },
+    {
+      "name": "pitfall (wrong statement) deducts 1 mark",
+      "ok": true
+    },
+    {
+      "name": "speech normaliser: \"v lan\", \"o s p f\", \"d h c p\"",
+      "ok": true
+    },
+    {
+      "name": "plan(): any selection of topics gives exactly 25 questions (all 4095 subsets)",
+      "ok": true
+    },
+    {
+      "name": "plan(): empty selection gives 0 questions (Start must be disabled)",
+      "ok": true
+    },
+    {
+      "name": "buildSession(): 25 unique questions, HR intro first, \"why hire\" last",
+      "ok": true
+    },
+    {
+      "name": "buildSession(): without HR topic, no HR questions asked",
+      "ok": true
+    },
+    {
+      "name": "company profiles detect style",
+      "ok": true
+    },
+    {
+      "name": "company placeholder is replaced in question text",
+      "ok": true
+    }
+  ]
+}

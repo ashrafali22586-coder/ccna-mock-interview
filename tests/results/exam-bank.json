@@ -1,0 +1,97 @@
+{
+  "suite": "exam-bank",
+  "results": [
+    {
+      "name": "175 questions in total",
+      "ok": true
+    },
+    {
+      "name": "domain fund has 35 questions",
+      "ok": true
+    },
+    {
+      "name": "domain access has 35 questions",
+      "ok": true
+    },
+    {
+      "name": "domain conn has 42 questions",
+      "ok": true
+    },
+    {
+      "name": "domain svc has 21 questions",
+      "ok": true
+    },
+    {
+      "name": "domain sec has 28 questions",
+      "ok": true
+    },
+    {
+      "name": "domain auto has 14 questions",
+      "ok": true
+    },
+    {
+      "name": "every question has >=4 unique options",
+      "ok": true
+    },
+    {
+      "name": "k (number of correct) is valid and < options",
+      "ok": true
+    },
+    {
+      "name": "multi-answer questions say \"Choose N\"",
+      "ok": true
+    },
+    {
+      "name": "single-answer questions do not say \"Choose two\"",
+      "ok": true
+    },
+    {
+      "name": "every question has an explanation",
+      "ok": true
+    },
+    {
+      "name": "no duplicate question text",
+      "ok": true
+    },
+    {
+      "name": "no \"all of the above\" style options",
+      "ok": true
+    },
+    {
+      "name": "7 sets x 25 cover all 175 questions exactly once",
+      "ok": true
+    },
+    {
+      "name": "real exam: 100 questions fit domain weights (20/20/25/10/15/10)",
+      "ok": true
+    },
+    {
+      "name": "domain weights sum to 100%",
+      "ok": true
+    },
+    {
+      "name": "revision notes exist for every domain",
+      "ok": true
+    },
+    {
+      "name": "flashcards: 51 cards, each with 3 fields",
+      "ok": true
+    },
+    {
+      "name": "match pools: each has >=6 pairs and unique left/right values",
+      "ok": true
+    },
+    {
+      "name": "order sequences have >=4 unique steps",
+      "ok": true
+    },
+    {
+      "name": "CLI tasks: regex answers compile; every task has an answer",
+      "ok": true
+    },
+    {
+      "name": "CLI tasks: plain answers are unique across tasks of the same prompt",
+      "ok": true
+    }
+  ]
+}
