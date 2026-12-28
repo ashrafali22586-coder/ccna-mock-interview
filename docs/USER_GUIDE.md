@@ -56,3 +56,12 @@ Not simulated: routing protocol adjacencies/traffic, `ping` only replies for you
 | 7–9 | Services + Security; CLI lab; Practice sets 3–5; Mock Interview (topic mode) |
 | 10–12 | Automation; Subnetting Medium; Scenario Lab scenarios (aim ≥ 85 %); Practice sets 6–7; interview from a real JD |
 | 13–14 | Real Exam ×2 → review every wrong answer; Mock Interview "weak topics" |
+
+
+## Mock Interview: skills, resume and voice (index.html)
+
+- **Four ways to plan:** Auto from JD, From my resume (upload PDF/TXT or paste), Type my skills (e.g. `Python, SQL, AWS`), or Choose topics (12 networking + 16 tech-skill cards).
+- Skills are found by keyword and weighted by how often they appear. A non-network resume/JD gets only its own skills + HR; skills with no question bank yet are listed honestly.
+- **Voice engine** (setup card): Whisper Base (~80 MB) or Small (~250 MB) is downloaded once and cached by the browser; "Browser built-in" needs no download but is less accurate. If the model cannot load, switch the engine or type the answer.
+- Your resume never leaves the browser.
+- Optional end-to-end checks (need internet): `node tests/voice.e2e.js` (fake mic + real Whisper) and `node tests/resume.e2e.js` (real PDF).

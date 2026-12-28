@@ -2,7 +2,7 @@
   "suite": "interview-logic",
   "results": [
     {
-      "name": "bank has 92 questions across 12 topics",
+      "name": "bank: 92 networking Qs in 12 topics + 16 skill packs x 12 + 2 generic HR",
       "ok": true
     },
     {
@@ -39,6 +39,22 @@
     },
     {
       "name": "plan(): any selection of topics gives exactly 25 questions (all 4095 subsets)",
+      "ok": true
+    },
+    {
+      "name": "plan(): any mix of networking + skill topics (6000 random subsets) never exceeds capacity and always fills 25 when enough questions exist",
+      "ok": true
+    },
+    {
+      "name": "skill-only interview: only the chosen skills + HR are asked, and no networking-specific HR question",
+      "ok": true
+    },
+    {
+      "name": "network-only interview never asks the generic (skill-flavoured) HR questions",
+      "ok": true
+    },
+    {
+      "name": "skill detection from resume / JD / typed text finds the right topics",
       "ok": true
     },
     {

@@ -1,8 +1,8 @@
 # Test Report — NetPrep CCNA Practice Suite
 
-Generated: 2026-12-28 14:53 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
+Generated: 2026-12-28 15:26 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
 
-**Overall: 430/442 checks passed** ❌
+**Overall: 443/455 checks passed** ❌
 
 ## Summary
 
@@ -10,14 +10,14 @@ Generated: 2026-12-28 14:53 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
 |---|---|---|---|
 | Deployment / "backend" (HTTP) | deployed-site | 16/28 | ❌ 12 failing |
 | Logic & data (Node) | exam-bank | 23/23 | ✅ pass |
-| Logic & data (Node) | interview-logic | 15/15 | ✅ pass |
+| Logic & data (Node) | interview-logic | 19/19 | ✅ pass |
 | Logic & data (Node) | lab-logic | 13/13 | ✅ pass |
 | Logic & data (Node) | subnetting-logic | 12/12 | ✅ pass |
 | Logic & data (Node) | terminal-engine | 104/104 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-exam | 55/55 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-flashcards-dark | 21/21 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-flashcards | 21/21 | ✅ pass |
-| Frontend UI (headless Chrome) | ui-index | 32/32 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-index | 41/41 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-notes-html-dark | 14/14 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-notes-html | 14/14 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-scenarios | 26/26 | ✅ pass |
@@ -105,11 +105,11 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 22 | CLI tasks: regex answers compile; every task has an answer | ✅ |
 | 23 | CLI tasks: plain answers are unique across tasks of the same prompt | ✅ |
 
-### interview-logic — 15/15
+### interview-logic — 19/19
 
 | # | Test | Result |
 |---|---|---|
-| 1 | bank has 92 questions across 12 topics | ✅ |
+| 1 | bank: 92 networking Qs in 12 topics + 16 skill packs x 12 + 2 generic HR | ✅ |
 | 2 | every question has >=3 concepts and a model answer | ✅ |
 | 3 | all concept regexes compile | ✅ |
 | 4 | model answers score >= 8/10 for at least 98% of questions | ✅ |
@@ -119,11 +119,15 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 8 | pitfall (wrong statement) deducts 1 mark | ✅ |
 | 9 | speech normaliser: "v lan", "o s p f", "d h c p" | ✅ |
 | 10 | plan(): any selection of topics gives exactly 25 questions (all 4095 subsets) | ✅ |
-| 11 | plan(): empty selection gives 0 questions (Start must be disabled) | ✅ |
-| 12 | buildSession(): 25 unique questions, HR intro first, "why hire" last | ✅ |
-| 13 | buildSession(): without HR topic, no HR questions asked | ✅ |
-| 14 | company profiles detect style | ✅ |
-| 15 | company placeholder is replaced in question text | ✅ |
+| 11 | plan(): any mix of networking + skill topics (6000 random subsets) never exceeds capacity and always fills 25 when enough questions exist | ✅ |
+| 12 | skill-only interview: only the chosen skills + HR are asked, and no networking-specific HR question | ✅ |
+| 13 | network-only interview never asks the generic (skill-flavoured) HR questions | ✅ |
+| 14 | skill detection from resume / JD / typed text finds the right topics | ✅ |
+| 15 | plan(): empty selection gives 0 questions (Start must be disabled) | ✅ |
+| 16 | buildSession(): 25 unique questions, HR intro first, "why hire" last | ✅ |
+| 17 | buildSession(): without HR topic, no HR questions asked | ✅ |
+| 18 | company profiles detect style | ✅ |
+| 19 | company placeholder is replaced in question text | ✅ |
 
 ### lab-logic — 13/13
 
@@ -381,18 +385,18 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 20 | colour scheme under test is really applied (page is dark in the dark run, light in the light run) | ✅ |
 | 21 | no uncaught JavaScript errors during the run | ✅ |
 
-### ui-index — 32/32
+### ui-index — 41/41
 
 | # | Test | Result |
 |---|---|---|
 | 1 | home visible; interview & result hidden | ✅ |
 | 2 | 3 interviewer dolls are rendered (home, interview, result) | ✅ |
 | 3 | doll bubble greets on the home page | ✅ |
-| 4 | 12 topic cards, default selection of 8 | ✅ |
+| 4 | 28 topic cards (12 networking + 16 tech skills), default selection of 8 networking topics | ✅ |
 | 5 | default mix totals exactly 25 questions | ✅ |
 | 6 | start button reads "Start 25-question interview" | ✅ |
 | 7 | toggling a topic card updates selection and mix | ✅ |
-| 8 | Clear disables Start; Select all gives 12 topics and 25 questions | ✅ |
+| 8 | Clear disables Start; Select all gives all 28 topics and 25 questions | ✅ |
 | 9 | Basics pack selects 5 topics | ✅ |
 | 10 | single small topic is topped up to 25 and a note explains it | ✅ |
 | 11 | tabs: "Choose topics" shows the grid, "Auto from JD" shows the textarea | ✅ |
@@ -415,8 +419,17 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 28 | "Practice weak topics" starts a new interview limited to the weak topics | ✅ |
 | 29 | ending with no answers goes back home | ✅ |
 | 30 | mic button without speech support shows a typed fallback hint (no crash) | ✅ |
-| 31 | top menu bar lists all 6 tools (Mock Interview first) and marks this page as current | ✅ |
-| 32 | no uncaught JavaScript errors during the run | ✅ |
+| 31 | 4 input modes: JD, resume, type skills, choose topics – only the active pane is visible | ✅ |
+| 32 | typing skills "Python, SQL, AWS" selects those 3 topics + HR and builds a skill-only mix | ✅ |
+| 33 | unknown skill in the list is reported honestly (no question bank yet) | ✅ |
+| 34 | empty / unrecognised skills selects nothing and explains | ✅ |
+| 35 | resume text → skills detected by frequency, networking topics not forced in | ✅ |
+| 36 | too-short resume is rejected with a message | ✅ |
+| 37 | non-network JD (Python/SQL/AWS) builds a skill interview, a network JD still builds a network one | ✅ |
+| 38 | skill-only interview starts, asks only chosen skills, and the doll shows the topic name | ✅ |
+| 39 | voice engine selector: Whisper Base / Small / Browser, saved choice | ✅ |
+| 40 | top menu bar lists all 6 tools (Mock Interview first) and marks this page as current | ✅ |
+| 41 | no uncaught JavaScript errors during the run | ✅ |
 
 ### ui-notes-html-dark — 14/14
 

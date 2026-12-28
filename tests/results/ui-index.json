@@ -16,7 +16,7 @@
       "ok": true
     },
     {
-      "name": "12 topic cards, default selection of 8",
+      "name": "28 topic cards (12 networking + 16 tech skills), default selection of 8 networking topics",
       "ok": true
     },
     {
@@ -32,7 +32,7 @@
       "ok": true
     },
     {
-      "name": "Clear disables Start; Select all gives 12 topics and 25 questions",
+      "name": "Clear disables Start; Select all gives all 28 topics and 25 questions",
       "ok": true
     },
     {
@@ -121,6 +121,42 @@
     },
     {
       "name": "mic button without speech support shows a typed fallback hint (no crash)",
+      "ok": true
+    },
+    {
+      "name": "4 input modes: JD, resume, type skills, choose topics – only the active pane is visible",
+      "ok": true
+    },
+    {
+      "name": "typing skills \"Python, SQL, AWS\" selects those 3 topics + HR and builds a skill-only mix",
+      "ok": true
+    },
+    {
+      "name": "unknown skill in the list is reported honestly (no question bank yet)",
+      "ok": true
+    },
+    {
+      "name": "empty / unrecognised skills selects nothing and explains",
+      "ok": true
+    },
+    {
+      "name": "resume text → skills detected by frequency, networking topics not forced in",
+      "ok": true
+    },
+    {
+      "name": "too-short resume is rejected with a message",
+      "ok": true
+    },
+    {
+      "name": "non-network JD (Python/SQL/AWS) builds a skill interview, a network JD still builds a network one",
+      "ok": true
+    },
+    {
+      "name": "skill-only interview starts, asks only chosen skills, and the doll shows the topic name",
+      "ok": true
+    },
+    {
+      "name": "voice engine selector: Whisper Base / Small / Browser, saved choice",
       "ok": true
     },
     {
