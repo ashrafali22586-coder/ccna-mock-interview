@@ -1,6 +1,6 @@
 # Test Report — NetPrep CCNA Practice Suite
 
-Generated: 2026-12-28 14:23 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
+Generated: 2026-12-28 14:27 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
 
 **Overall: 424/433 checks passed** ❌
 
@@ -49,22 +49,22 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | # | Test | Result |
 |---|---|---|
 | 1 | GET / → 200 text/html | ✅ |
-| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162027B (host may be serving an older commit, or local changes are not pushed yet) |
+| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162881B (host may be serving an older commit, or local changes are not pushed yet) |
 | 3 | GET / contains page marker "NetPrep" and a <title> | ✅ |
 | 4 | GET /index.html → 200 text/html | ✅ |
-| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162027B (host may be serving an older commit, or local changes are not pushed yet) |
+| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162881B (host may be serving an older commit, or local changes are not pushed yet) |
 | 6 | GET /index.html contains page marker "NetPrep" and a <title> | ✅ |
 | 7 | GET /subnetting.html → 200 text/html | ✅ |
-| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ❌ deployed 38631B ≠ local 38693B (host may be serving an older commit, or local changes are not pushed yet) |
+| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ❌ deployed 38631B ≠ local 39547B (host may be serving an older commit, or local changes are not pushed yet) |
 | 9 | GET /subnetting.html contains page marker "Subnetting" and a <title> | ✅ |
 | 10 | GET /ccna-exam.html → 200 text/html | ✅ |
-| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 122163B ≠ local 122225B (host may be serving an older commit, or local changes are not pushed yet) |
+| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 122163B ≠ local 123079B (host may be serving an older commit, or local changes are not pushed yet) |
 | 12 | GET /ccna-exam.html contains page marker "CCNA" and a <title> | ✅ |
 | 13 | GET /scenarios.html → 200 text/html | ✅ |
-| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ❌ deployed 52430B ≠ local 52492B (host may be serving an older commit, or local changes are not pushed yet) |
+| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ❌ deployed 52430B ≠ local 53346B (host may be serving an older commit, or local changes are not pushed yet) |
 | 15 | GET /scenarios.html contains page marker "Scenario Lab" and a <title> | ✅ |
 | 16 | GET /terminal-lab.html → 200 text/html | ❌ status 404 |
-| 17 | GET /terminal-lab.html body is identical to local terminal-lab.html (deployed = committed) | ❌ deployed 10B ≠ local 84730B (host may be serving an older commit, or local changes are not pushed yet) |
+| 17 | GET /terminal-lab.html body is identical to local terminal-lab.html (deployed = committed) | ❌ deployed 10B ≠ local 85584B (host may be serving an older commit, or local changes are not pushed yet) |
 | 18 | GET /terminal-lab.html contains page marker "Terminal Lab" and a <title> | ❌ marker/title missing |
 | 19 | unknown path returns 404 (not a soft 200) | ✅ |
 | 20 | HEAD request works | ✅ |
