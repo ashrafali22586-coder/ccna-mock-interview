@@ -7,7 +7,8 @@
     },
     {
       "name": "GET / body is identical to local index.html (deployed = committed)",
-      "ok": true
+      "ok": false,
+      "err": "deployed 161850B ≠ local 162027B (host may be serving an older commit, or local changes are not pushed yet)"
     },
     {
       "name": "GET / contains page marker \"NetPrep\" and a <title>",
@@ -19,7 +20,8 @@
     },
     {
       "name": "GET /index.html body is identical to local index.html (deployed = committed)",
-      "ok": true
+      "ok": false,
+      "err": "deployed 161850B ≠ local 162027B (host may be serving an older commit, or local changes are not pushed yet)"
     },
     {
       "name": "GET /index.html contains page marker \"NetPrep\" and a <title>",
@@ -31,7 +33,8 @@
     },
     {
       "name": "GET /subnetting.html body is identical to local subnetting.html (deployed = committed)",
-      "ok": true
+      "ok": false,
+      "err": "deployed 38631B ≠ local 38693B (host may be serving an older commit, or local changes are not pushed yet)"
     },
     {
       "name": "GET /subnetting.html contains page marker \"Subnetting\" and a <title>",
@@ -44,7 +47,7 @@
     {
       "name": "GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed)",
       "ok": false,
-      "err": "deployed 109604B ≠ local 122163B (host may be serving an older commit, or local changes are not pushed yet)"
+      "err": "deployed 122163B ≠ local 122225B (host may be serving an older commit, or local changes are not pushed yet)"
     },
     {
       "name": "GET /ccna-exam.html contains page marker \"CCNA\" and a <title>",
@@ -56,11 +59,27 @@
     },
     {
       "name": "GET /scenarios.html body is identical to local scenarios.html (deployed = committed)",
-      "ok": true
+      "ok": false,
+      "err": "deployed 52430B ≠ local 52492B (host may be serving an older commit, or local changes are not pushed yet)"
     },
     {
       "name": "GET /scenarios.html contains page marker \"Scenario Lab\" and a <title>",
       "ok": true
+    },
+    {
+      "name": "GET /terminal-lab.html → 200 text/html",
+      "ok": false,
+      "err": "status 404"
+    },
+    {
+      "name": "GET /terminal-lab.html body is identical to local terminal-lab.html (deployed = committed)",
+      "ok": false,
+      "err": "deployed 10B ≠ local 84730B (host may be serving an older commit, or local changes are not pushed yet)"
+    },
+    {
+      "name": "GET /terminal-lab.html contains page marker \"Terminal Lab\" and a <title>",
+      "ok": false,
+      "err": "marker/title missing"
     },
     {
       "name": "unknown path returns 404 (not a soft 200)",
@@ -80,7 +99,8 @@
     },
     {
       "name": "every relative link between pages resolves to a 200",
-      "ok": true
+      "ok": false,
+      "err": "terminal-lab.html → 404"
     },
     {
       "name": "no server API exists: /api, /api/questions return 404 (documented as static-only)",

@@ -1,0 +1,421 @@
+{
+  "suite": "terminal-engine",
+  "results": [
+    {
+      "name": "18 scenarios in 3 levels, unique ids, every one has story, topology, checks, 2 hints and a solution",
+      "ok": true
+    },
+    {
+      "name": "[hostname] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[hostname] the written solution passes ALL 4 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[hostname] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[lines] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[lines] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[lines] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[svi] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[svi] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[svi] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[vlans] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[vlans] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[vlans] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[access] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[access] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[access] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[router-ip] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[router-ip] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[router-ip] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[save] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[save] the written solution passes ALL 2 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[save] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[trunk] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[trunk] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[trunk] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[portsec] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[portsec] the written solution passes ALL 5 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[portsec] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[static] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[static] the written solution passes ALL 2 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[static] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[ssh] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[ssh] the written solution passes ALL 5 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[ssh] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[dhcp] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[dhcp] the written solution passes ALL 4 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[dhcp] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[roas] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[roas] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[roas] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[acl-std] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[acl-std] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[acl-std] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[acl-ext] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[acl-ext] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[acl-ext] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[ospf] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[ospf] the written solution passes ALL 4 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[ospf] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[fix-sw] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[fix-sw] the written solution passes ALL 4 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[fix-sw] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "[fix-rt] fresh device fails at least one check (tests are not vacuous)",
+      "ok": true
+    },
+    {
+      "name": "[fix-rt] the written solution passes ALL 3 checks with no error line",
+      "ok": true
+    },
+    {
+      "name": "[fix-rt] a wrong answer is detected: skipping the last config line fails a check",
+      "ok": true
+    },
+    {
+      "name": "prompt changes with the mode: > # (config)# (config-if)# (config-line)# (config-vlan)# (config-router)# (dhcp-config)# (config-std-nacl)#",
+      "ok": true
+    },
+    {
+      "name": "hostname change updates the prompt",
+      "ok": true
+    },
+    {
+      "name": "exit/end: exit goes one level up, end jumps to #; Ctrl-Z style \"end\" works from deep modes",
+      "ok": true
+    },
+    {
+      "name": "\"do\" runs privileged commands from config mode without leaving the mode",
+      "ok": true
+    },
+    {
+      "name": "abbreviations work: conf t, int fa0/1, sh ip int br, sw mo acc, no sh",
+      "ok": true
+    },
+    {
+      "name": "interface name forms: fa0/1, fastethernet0/1, Fa 0/1 style, gi0/1, g0/1, vlan 10, vlan10, lo0",
+      "ok": true
+    },
+    {
+      "name": "invalid command: caret under the first bad token + \"% Invalid input detected\"",
+      "ok": true
+    },
+    {
+      "name": "incomplete command: \"hostname\", \"ip route 10.0.0.0\" and \"show ip\" say % Incomplete command.",
+      "ok": true
+    },
+    {
+      "name": "ambiguous command is reported (e.g. \"s\" + \"c\" collisions in config-if)",
+      "ok": true
+    },
+    {
+      "name": "commands from the wrong mode are rejected: show run in user mode, conf t in user mode, ip address in config mode",
+      "ok": true
+    },
+    {
+      "name": "\"no\" prefix: no shutdown, no ip domain-lookup, no vlan, no ip route",
+      "ok": true
+    },
+    {
+      "name": "blank line does nothing; unknown \"no\" target is invalid",
+      "ok": true
+    },
+    {
+      "name": "\"?\" lists next keywords; \"sh?\" lists completions; \"ip ?\" shows route/ssh/dhcp",
+      "ok": true
+    },
+    {
+      "name": "Tab completes unique prefixes and common prefixes",
+      "ok": true
+    },
+    {
+      "name": "switchport access vlan auto-creates a missing VLAN with a message (like real IOS)",
+      "ok": true
+    },
+    {
+      "name": "interface range: fa0/1 - 4, fa0/1-4, \"fa0/1 , fa0/3\" and out-of-range rejected",
+      "ok": true
+    },
+    {
+      "name": "trunk allowed vlan: set, add, remove, all, none and compressed ranges in running-config",
+      "ok": true
+    },
+    {
+      "name": "port-security needs access/trunk mode first: \"Command rejected … dynamic port\"",
+      "ok": true
+    },
+    {
+      "name": "physical switch port refuses \"ip address\" (L2 port) but SVI accepts it",
+      "ok": true
+    },
+    {
+      "name": "router port refuses switchport commands",
+      "ok": true
+    },
+    {
+      "name": "show vlan brief lists VLANs with their ports; trunk ports are not listed under access VLANs",
+      "ok": true
+    },
+    {
+      "name": "show interfaces trunk prints mode, native VLAN and allowed list",
+      "ok": true
+    },
+    {
+      "name": "router interfaces start administratively down; no shutdown brings them up/up and prints %LINK / %LINEPROTO",
+      "ok": true
+    },
+    {
+      "name": "ip address validation: bad mask, network/broadcast address (\"Bad mask /24 for address …\"), garbage",
+      "ok": true
+    },
+    {
+      "name": "/30 and /31 and /32 style masks are accepted for host addresses",
+      "ok": true
+    },
+    {
+      "name": "show ip interface brief reflects IP, method and status; Vlan1 is administratively down by default",
+      "ok": true
+    },
+    {
+      "name": "an uncabled switch port shows down/down; a cabled port up/up; shutdown makes it administratively down",
+      "ok": true
+    },
+    {
+      "name": "SVI comes up only when its VLAN exists and has an up port",
+      "ok": true
+    },
+    {
+      "name": "subinterfaces: created only on routers with an existing parent; encapsulation only on subinterfaces",
+      "ok": true
+    },
+    {
+      "name": "enable secret is stored hashed in running-config; enable password shows plain until service password-encryption",
+      "ok": true
+    },
+    {
+      "name": "login before password prints the real IOS warning; with a password it does not",
+      "ok": true
+    },
+    {
+      "name": "line vty ranges: 0 4 and 5 15 are separate blocks; invalid range rejected",
+      "ok": true
+    },
+    {
+      "name": "banner motd: one-line form and multi-line form with delimiter",
+      "ok": true
+    },
+    {
+      "name": "crypto key generate rsa needs a domain name; asks for modulus bits; SSH v2 needs >= 768 bits",
+      "ok": true
+    },
+    {
+      "name": "usernames: secret is hashed, password plain; \"no username\" removes it",
+      "ok": true
+    },
+    {
+      "name": "static routes appear in show ip route only when the next hop is reachable; default route sets the gateway of last resort",
+      "ok": true
+    },
+    {
+      "name": "ip route validation: bad mask / next hop rejected; \"no ip route\" removes it",
+      "ok": true
+    },
+    {
+      "name": "ping: replies for own interface IP and for scenario hosts that are routable; times out otherwise",
+      "ok": true
+    },
+    {
+      "name": "DHCP: excluded-address (one and two arguments), pool sub-mode, show ip dhcp pool",
+      "ok": true
+    },
+    {
+      "name": "ACLs: named standard/extended, numbered, rule normalisation (eq www = eq 80), sequence numbers, show access-lists",
+      "ok": true
+    },
+    {
+      "name": "ACL errors: rule must start with permit/deny; extended rule needs a protocol; bad ACL number",
+      "ok": true
+    },
+    {
+      "name": "ip access-group on an interface (in/out) shows in running-config",
+      "ok": true
+    },
+    {
+      "name": "OSPF: router-id, network statements (wildcard validated), passive-interface, show ip protocols",
+      "ok": true
+    },
+    {
+      "name": "startup-config: not present until saved; write memory / copy run start (with filename prompt) save it; later changes make it differ",
+      "ok": true
+    },
+    {
+      "name": "output filters: | include, | exclude, | begin, | section work on show run",
+      "ok": true
+    },
+    {
+      "name": "show running-config interface fa0/1 prints only that interface block",
+      "ok": true
+    },
+    {
+      "name": "running-config shows non-default values only and ends with \"end\"",
+      "ok": true
+    },
+    {
+      "name": "pending prompts: Ctrl-C style cancel is handled by the UI (engine keeps a pending prompt object), blank answers use defaults",
+      "ok": true
+    },
+    {
+      "name": "engine robustness: 3000 random garbage/command-fragment lines never throw",
+      "ok": true
+    }
+  ]
+}

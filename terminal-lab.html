@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetPrep – Terminal Lab (practise Cisco commands like LeetCode)</title>
+<meta name="description" content="A simulated Cisco IOS terminal. Read a scenario, type real commands, press Run checks and see which requirements pass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#17203d;--muted:#4f5777;--line:#e6dfcf;--indigo:#3b2fcf;--indigo-d:#2a20a6;--indigo-l:#ecebff;--coral:#c8381d;--good:#0b7a5c;--good-l:#dcf6ee;--bad:#b3261e;--bad-l:#fde7e5;--warn:#8a5a00;--warn-l:#fff2cc;--r:18px;--shadow:0 12px 30px -16px rgba(23,32,61,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;background-image:radial-gradient(circle at 12% 8%,#ffe9d6 0,transparent 32%),radial-gradient(circle at 92% 2%,#e3e0ff 0,transparent 30%);background-attachment:fixed}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 10px}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:1.3rem;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand i{font-style:normal;background:var(--indigo);color:#fff;border-radius:10px;padding:2px 9px;font-size:1rem}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;font-size:.85rem;color:var(--muted);text-decoration:none;display:inline-block}
+a.pill:hover{background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--indigo);color:#fff;font-weight:700;border-radius:12px;padding:10px 18px}
+.btn:hover{background:var(--indigo-d)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #cfc7b3}.btn.ghost:hover{background:#fff}
+.btn.sm{padding:7px 12px;font-size:.88rem;border-radius:10px}
+.muted{color:var(--muted)}.hidden{display:none!important}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.1;font-weight:800;margin:4px 0 6px}.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{margin:0 0 10px;color:#38405f;max-width:760px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.83rem;white-space:nowrap}
+.chip.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.chip .st{margin-left:5px}
+.lvl{flex:none;align-self:center;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.lv{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--indigo-l);color:var(--indigo-d)}
+.lv.Intermediate{background:var(--warn-l);color:var(--warn)}.lv.Advanced{background:var(--bad-l);color:var(--bad)}
+.story{margin:8px 0}.topo{font-family:"JetBrains Mono",monospace;font-size:.78rem;background:#f1ecdf;border-radius:10px;padding:8px 10px;white-space:pre;overflow-x:auto;margin:8px 0;color:#2b3350}
+#chk{list-style:none;margin:8px 0 0;padding:0}
+#chk li{display:flex;gap:8px;padding:6px 8px;border-radius:9px;margin:4px 0;background:#faf6ea;font-size:.92rem}
+#chk li .ic{flex:none;width:1.3em;text-align:center}
+#chk li.ok{background:var(--good-l)}#chk li.no{background:var(--bad-l)}
+#chk li small{display:block;color:var(--bad);font-size:.8rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg{padding:10px 12px;border-radius:11px;margin-top:10px;font-weight:600}
+.msg.good{background:var(--good-l);color:#075c45}.msg.bad{background:var(--bad-l);color:#8c1d17}.msg.info{background:var(--indigo-l);color:#2a20a6}.msg.warn{background:var(--warn-l);color:#6b4600}
+.sol{background:#10162b;color:#d8e1ff;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.84rem;white-space:pre-wrap}
+/* terminal */
+#term{background:#0d1117;color:#e6edf3;border-radius:14px;box-shadow:var(--shadow);border:1px solid #243044;display:flex;flex-direction:column;height:min(72vh,640px);min-height:380px}
+.tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid #243044;color:#9fb0c8;font-size:.8rem}
+.tbar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#scroll{flex:1;overflow-y:auto;padding:10px 12px;font:13.5px/1.45 "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+#scroll .p{color:#7ee787}#scroll .e{color:#ff9b93}#scroll .n{color:#9fb0c8}
+.inl{display:flex;gap:0;padding:6px 12px 10px;font:13.5px/1.45 "JetBrains Mono",ui-monospace,Menlo,monospace;align-items:center;border-top:1px solid #1b2535}
+#pr{color:#7ee787;white-space:pre}
+#inp{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e6edf3;font:inherit;caret-color:#7ee787}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.help{font-size:.85rem;color:var(--muted);margin-top:8px}
+kbd{background:#efe9da;border:1px solid #d9d0b9;border-radius:5px;padding:0 5px;font-family:"JetBrains Mono",monospace;font-size:.8em}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><i>Net</i>Prep</a>
+    <div class="row">
+      <a class="pill" href="index.html">🎤 Mock interview</a><a class="pill" href="ccna-exam.html">🎓 CCNA Exam Prep</a><a class="pill" href="scenarios.html">🛠 Scenario Lab</a><a class="pill" href="subnetting.html">🔢 Subnetting Lab</a>
+      <span class="pill" id="who">Guest</span><span class="pill" id="prog">Solved 0 / 0</span>
+    </div>
+  </div>
+  <div class="hero">
+    <h1>Terminal <em>Lab</em></h1>
+    <p>Oru scenario padinga, real Cisco maadhiri terminal-la commands type pannunga, apram <b>Run checks</b> press pannunga. LeetCode maadhiri ovvoru requirement-um pass / fail aagum. <code>?</code> help, <kbd>Tab</kbd> auto-complete, <kbd>↑</kbd> history, <code>conf t</code> maadhiri short commands ellam work aagum.</p>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid">
+    <div class="card" id="left">
+      <span class="lv" id="lv"></span>
+      <h2 id="ttl" style="margin-top:6px"></h2>
+      <div class="story" id="story"></div>
+      <div class="topo" id="topo"></div>
+      <b>Requirements</b>
+      <ul id="chk"></ul>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="run">▶ Run checks</button>
+        <button class="btn ghost sm" id="hint">💡 Hint</button>
+        <button class="btn ghost sm" id="sol">👁 Solution</button>
+        <button class="btn ghost sm" id="reset">↺ Reset lab</button>
+      </div>
+      <div id="hintBox"></div><div id="result"></div><div id="solBox"></div>
+    </div>
+    <div>
+      <div id="term" aria-label="Simulated Cisco terminal">
+        <div class="tbar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span id="devname" style="margin-left:8px"></span></div>
+        <div id="scroll" aria-live="polite"></div>
+        <div class="inl"><span id="pr"></span><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type a Cisco command"></div>
+      </div>
+      <div class="tools"><button class="btn ghost sm" id="bTab">⇥ Tab</button><button class="btn ghost sm" id="bQ">? Help</button><button class="btn ghost sm" id="bUp">↑ Prev</button><button class="btn ghost sm" id="bCls">🧹 Clear</button></div>
+      <div class="help">Try: <code>enable</code> → <code>configure terminal</code> → <code>show running-config</code>. Type <code>exit</code> to go one level back, <code>end</code> to return to <code>#</code>.</div>
+      <div class="note">Simulator note: idhu real Cisco device illa. Interview-ku thevaiyaana common commands mattum support pannum (VLAN, trunk, SVI, static route, SSH, DHCP, ACL, OSPF, port-security). <code>ping</code> own IP-kum, scenario-la sollirukkira hosts-kum mattum reply pannum. Progress indha browser-la mattum save aagum.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== ENGINE ===== */
+const IOS = (function () {
+  const isIp = s => /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.test(s) && s.split('.').every(x => +x <= 255);
+  const ipNum = s => s.split('.').reduce((a, b) => a * 256 + +b, 0);
+  const isMask = s => { if (!isIp(s)) return false; const inv = (~ipNum(s)) >>> 0; return ((inv & (inv + 1)) >>> 0) === 0; };
+  const isWild = s => { if (!isIp(s)) return false; const n = ipNum(s) >>> 0; return ((n & (n + 1)) >>> 0) === 0; };
+  const maskLen = m => ipNum(m).toString(2).replace(/0/g, '').length;
+  const numIp = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+  const netOf = (ip, m) => numIp((ipNum(ip) & ipNum(m)) >>> 0);
+  const bcOf = (ip, m) => numIp(((ipNum(ip) & ipNum(m)) | (~ipNum(m))) >>> 0);
+  const inNet = (ip, net, m) => netOf(ip, m) === netOf(net, m);
+
+  const KINDS = [['FastEthernet', 'Fa', 2], ['GigabitEthernet', 'Gi', 1], ['Serial', 'Se', 2], ['Loopback', 'Lo', 2], ['Vlan', 'Vlan', 2]];
+  function ifName(str) {
+    const m = String(str).toLowerCase().replace(/\s+/g, '').match(/^([a-z]+)(\d[\d\/\.]*)$/); if (!m) return null;
+    for (const [full, short, min] of KINDS) if (m[1].length >= min && full.toLowerCase().startsWith(m[1])) return short + m[2];
+    return null;
+  }
+  const longName = n => { for (const [full, short] of KINDS) if (n.startsWith(short)) return full + n.slice(short.length); return n; };
+  const isPhys = n => /^(Fa|Gi|Se)\d+\/\d+(\/\d+)?$/.test(n);
+  const rangeIfs = (str, all) => { // "fa0/1-5", "fa0/1 - 5", "gi0/1 , gi0/3", "fa0/1 - fa0/4"
+    const s = String(str).toLowerCase().replace(/\s+/g, ''); const out = [];
+    for (const seg of s.split(',')) {
+      const m = seg.match(/^([a-z]+)(\d+)\/(\d+)-(?:[a-z]*\d*\/)?(\d+)$/);
+      if (m) { const base = ifName(m[1] + m[2] + '/' + m[3]); if (!base) return null; const pre = base.slice(0, base.lastIndexOf('/') + 1); for (let i = +m[3]; i <= +m[4]; i++) { if (!all.includes(pre + i)) return null; out.push(pre + i); } }
+      else { const n = ifName(seg); if (!n || !all.includes(n)) return null; out.push(n); }
+    }
+    return out.length ? out : null;
+  };
+  const parseVlist = s => { const set = new Set(); for (const p of s.split(',')) { const m = p.match(/^(\d+)(?:-(\d+))?$/); if (!m) return null; const a = +m[1], b = m[2] ? +m[2] : a; if (a < 1 || b > 4094 || a > b) return null; for (let i = a; i <= b; i++) set.add(i); } return [...set].sort((x, y) => x - y); };
+  const fmtVlist = arr => { const out = []; for (let i = 0; i < arr.length;) { let j = i; while (j + 1 < arr.length && arr[j + 1] === arr[j] + 1) j++; out.push(j > i ? arr[i] + '-' + arr[j] : '' + arr[i]); i = j + 1; } return out.join(','); };
+  const PORTNAMES = { www: '80', telnet: '23', ssh: '22', ftp: '21', 'ftp-data': '20', domain: '53', smtp: '25', pop3: '110', https: '443' };
+  const normRule = toks => { const t = toks.map(x => x.toLowerCase()); return t.map((x, i) => (i > 0 && /^(eq|gt|lt|neq)$/.test(t[i - 1]) && PORTNAMES[x]) ? PORTNAMES[x] : x).join(' '); };
+  const FAKE = { secret: '$1$mERr$9cTjUIEqNGurQiFU.ZeCi1', pw7: '0822455D0A16' };
+
+  /* ---------- device ---------- */
+  function makeDevice(spec) {
+    const cfg = { hostname: spec.host || (spec.type === 'router' ? 'Router' : 'Switch'), enableSecret: '', enablePassword: '', pwEnc: false, banner: '', domainLookup: true, domainName: '', defaultGw: '', users: {}, rsa: 0, sshVer: 1,
+      vlans: { 1: { name: 'default' } }, ifaces: {}, lines: { con: { password: '', login: '', timeout: '', logsync: false }, vty: {} }, routes: [], dhcp: { excluded: [], pools: {} }, acls: {}, ospf: {} };
+    const d = { spec, cfg, mode: spec.start || 'user', ctx: null, pending: null, startup: null };
+    for (const p of spec.ports) cfg.ifaces[p] = newIf(spec.type, p);
+    if (spec.type === 'switch') cfg.ifaces.Vlan1 = Object.assign(newIf('switch', 'Vlan1'), { shut: true });
+    if (spec.init) spec.init(d);
+    if (spec.saved) d.startup = JSON.stringify(d.cfg);
+    return d;
+  }
+  function newIf(type, name) {
+    const i = { desc: '', shut: false, ip: '', mask: '', swMode: '', accessVlan: 1, trunkAllowed: null, trunkNative: 1, encap: '', ps: { on: false, max: 1, violation: 'shutdown', sticky: false, macs: [] }, speed: 'auto', duplex: 'auto', aclIn: '', aclOut: '', helper: [] };
+    if (type === 'router' && isPhys(name)) i.shut = true;
+    return i;
+  }
+  const isSwPort = (d, n) => d.spec.type === 'switch' && isPhys(n);
+  const cabled = (d, n) => d.spec.cabled === 'all' || (d.spec.cabled || []).includes(n);
+  function vlanActive(d, v) {
+    if (!d.cfg.vlans[v]) return false;
+    return Object.keys(d.cfg.ifaces).some(n => { if (!isSwPort(d, n)) return false; const i = d.cfg.ifaces[n]; if (i.shut || !cabled(d, n)) return false; return i.swMode === 'trunk' ? (!i.trunkAllowed || i.trunkAllowed.includes(v)) : i.accessVlan === v; });
+  }
+  function linkState(d, n) {
+    const i = d.cfg.ifaces[n]; if (i.shut) return ['administratively down', 'down'];
+    if (/^Vlan/.test(n)) return vlanActive(d, +n.slice(4)) ? ['up', 'up'] : ['down', 'down'];
+    if (/^Lo/.test(n)) return ['up', 'up'];
+    if (n.includes('.')) return linkState(d, n.split('.')[0])[0] === 'up' ? ['up', 'up'] : ['down', 'down'];
+    return cabled(d, n) ? ['up', 'up'] : ['down', 'down'];
+  }
+  const isUp = (d, n) => linkState(d, n)[1] === 'up';
+  const saved = d => d.startup === JSON.stringify(d.cfg);
+  const vtyCovers = (d, last) => Object.entries(d.cfg.lines.vty).filter(([k]) => +k.split(' ')[1] >= last).map(([, v]) => v);
+
+  /* ---------- command table ---------- */
+  const ALLCFG = ['config', 'if', 'line', 'vlan', 'ospf', 'dhcp', 'nacl'], ALL = ['user', 'priv'].concat(ALLCFG);
+  const T = []; const E = (modes, pat, f, no = 0) => T.push({ m: modes.split(' '), p: pat.split(' '), f, no });
+  const fail = at => { throw { ios: 'invalid', at }; };
+  const PV = { '<ip>': isIp, '<mask>': isMask, '<wild>': isWild, '<vlan>': s => /^\d+$/.test(s) && +s >= 1 && +s <= 4094, '<n>': s => /^\d+$/.test(s), '<w>': () => true, '<vlist>': s => /^(all|none|\d[\d,\-]*)$/i.test(s), '<mac>': s => /^[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}$/i.test(s) };
+  const PDESC = { '<ip>': 'A.B.C.D', '<mask>': 'A.B.C.D', '<wild>': 'A.B.C.D', '<vlan>': '<1-4094>', '<n>': '<number>', '<w>': 'WORD', '<vlist>': 'WORD', '<mac>': 'H.H.H', '<*>': 'LINE' };
+
+  function matchEntry(e, ts) {
+    const P = e.p, args = []; let exact = 0;
+    for (let i = 0; i < P.length; i++) {
+      const p = P[i];
+      if (i >= ts.length) return { ok: false, inc: true };
+      if (p === '<*>') { args.push(ts.slice(i).join(' ')); return { ok: true, exact, args, e }; }
+      if (p[0] === '<') { if (!PV[p](ts[i])) return { ok: false, at: i }; args.push(ts[i]); continue; }
+      const t = ts[i].toLowerCase(); if (!p.startsWith(t)) return { ok: false, at: i };
+      if (p === t) exact++;
+    }
+    if (ts.length > P.length) return { ok: false, at: P.length };
+    return { ok: true, exact, args, e };
+  }
+  function tablesFor(d, neg) {
+    const own = T.filter(e => e.m.includes(d.mode)), fb = (d.mode !== 'config' && ALLCFG.includes(d.mode)) ? T.filter(e => e.m.includes('config') && !e.m.includes(d.mode)) : [];
+    const f = l => l.filter(e => neg ? e.no >= 1 : e.no !== 2);
+    return [f(own), f(fb)];
+  }
+  function pick(list, ts) {
+    const oks = []; let prog = 0, inc = false;
+    for (const e of list) { const r = matchEntry(e, ts); if (r.ok) oks.push(r); else if (r.inc) { inc = true; prog = Math.max(prog, ts.length); } else prog = Math.max(prog, r.at); }
+    if (oks.length) { const mx = Math.max(...oks.map(r => r.exact)); const top = oks.filter(r => r.exact === mx); return top.length > 1 ? { amb: true } : top[0]; }
+    return inc && prog >= ts.length ? { inc: true } : { bad: prog };
+  }
+  const tokenize = line => { const re = /\S+/g, toks = [], pos = []; let m; while ((m = re.exec(line))) { toks.push(m[0]); pos.push(m.index); } return { toks, pos }; };
+
+  function prompt(d) {
+    if (d.pending) return d.pending.prompt || '';
+    const h = d.cfg.hostname;
+    switch (d.mode) {
+      case 'user': return h + '>'; case 'priv': return h + '#'; case 'config': return h + '(config)#';
+      case 'if': return h + (d.ctx.range ? '(config-if-range)#' : '(config-subif)#'.replace('subif', d.ctx.names[0].includes('.') ? 'subif' : 'if'));
+      case 'line': return h + '(config-line)#'; case 'vlan': return h + '(config-vlan)#'; case 'ospf': return h + '(config-router)#';
+      case 'dhcp': return h + '(dhcp-config)#'; case 'nacl': return h + (d.ctx.kind === 'standard' ? '(config-std-nacl)#' : '(config-ext-nacl)#');
+    }
+  }
+
+  function exec(d, line) {
+    const out = [];
+    if (d.pending) { const p = d.pending; d.pending = null; p.cb(d, line, out); return out; }
+    if (!line.trim()) return out;
+    if (/(^|\s|[a-z])\?\s*$/i.test(line) && !/^banner/i.test(line.trim())) { helpFor(d, line, out); return out; }
+    const pm = line.match(/^(.*\S)\s*\|\s*([a-z]+)\s+(.+?)\s*$/i);
+    if (pm && !/^banner/i.test(line.trim())) {
+      const kind = ['include', 'exclude', 'begin', 'section'].find(k => k.startsWith(pm[2].toLowerCase()));
+      if (!kind) { out.push('% Invalid input detected at \'^\' marker.'); return out; }
+      let re; try { re = new RegExp(pm[3]); } catch (_) { out.push('% Invalid regular expression'); return out; }
+      const base = exec(d, pm[1]).join('\n').split('\n'); let r = [];
+      if (kind === 'include') r = base.filter(l => re.test(l)); else if (kind === 'exclude') r = base.filter(l => !re.test(l));
+      else if (kind === 'begin') { const k = base.findIndex(l => re.test(l)); r = k < 0 ? [] : base.slice(k); }
+      else { let on = false; for (const l of base) { if (re.test(l)) on = true; else if (!/^\s/.test(l)) on = false; if (on) r.push(l); } }
+      return r;
+    }
+    const { toks, pos } = tokenize(line); const plen = prompt(d).length;
+    const neg = toks[0].toLowerCase() === 'no' && toks.length > 0; const ts = neg ? toks.slice(1) : toks; const off = neg ? 1 : 0;
+    const caret = at => { out.push(' '.repeat(plen + (pos[Math.min(at + off, pos.length - 1)] || 0)) + '^'); out.push("% Invalid input detected at '^' marker."); };
+    if (neg && !ts.length) { out.push('% Incomplete command.'); return out; }
+    const [own, fb] = tablesFor(d, neg);
+    let r = pick(own, ts), r2 = null;
+    if (!r.e) { r2 = pick(fb, ts); if (r2.e) r = r2; else if (r.bad !== undefined && r2.bad !== undefined) r = { bad: Math.max(r.bad, r2.bad) }; else if (r2.amb) r = r2; else if (r2.inc) r = r2; else if (!r.inc && !r.amb) r = r2; }
+    if (r.amb) { out.push('% Ambiguous command:  "' + line.trim() + '"'); return out; }
+    if (r.inc) { out.push('% Incomplete command.'); return out; }
+    if (r.bad !== undefined) { caret(r.bad); return out; }
+    try { r.e.f({ d, a: r.args, neg, out, toks: ts, line }); }
+    catch (x) { if (x && x.ios === 'invalid') caret(x.at); else throw x; }
+    return out;
+  }
+
+  /* ---------- help and tab ---------- */
+  function consistent(e, ts) {
+    for (let i = 0; i < ts.length; i++) { const p = e.p[i]; if (p === undefined) return false; if (p === '<*>') return true; if (p[0] === '<') { if (!PV[p](ts[i])) return false; continue; } if (!p.startsWith(ts[i].toLowerCase())) return false; }
+    return true;
+  }
+  function options(d, ts) { // [{kw, desc}] possible tokens after ts
+    let neg = false; if (ts.length && ts[0].toLowerCase() === 'no') { neg = true; ts = ts.slice(1); }
+    const [own, fb] = tablesFor(d, neg); const seen = new Map();
+    for (const e of own.concat(fb)) {
+      if (!consistent(e, ts)) continue;
+      const lastStar = e.p.indexOf('<*>'); if (lastStar >= 0 && ts.length > lastStar) { seen.set('<cr>', ''); continue; }
+      if (e.p.length === ts.length) { seen.set('<cr>', ''); continue; }
+      const p = e.p[ts.length]; if (p[0] === '<') seen.set(PDESC[p] || p, ''); else seen.set(p, '');
+    }
+    if (!neg && !ts.length && ALLCFG.includes(d.mode)) seen.set('no', '');
+    return [...seen.keys()];
+  }
+  function helpFor(d, line, out) {
+    const body = line.replace(/\?\s*$/, ''), sp = /\s$/.test(body) || body === '', { toks } = tokenize(body);
+    if (sp) { const o = options(d, toks); if (!o.length) out.push('% Unrecognized command'); else o.sort().forEach(k => out.push('  ' + k)); }
+    else { const part = toks.pop().toLowerCase(); const o = options(d, toks).filter(k => k[0] !== '<' && k.toLowerCase().startsWith(part)); out.push(o.length ? o.sort().join('  ') : '% Unrecognized command'); }
+  }
+  function tab(d, line) {
+    if (d.pending || !line.trim() || /\s$/.test(line)) return null;
+    const { toks } = tokenize(line), part = toks.pop(), o = options(d, toks).filter(k => k[0] !== '<' && k.toLowerCase().startsWith(part.toLowerCase()));
+    if (!o.length) return null;
+    let pre = o[0]; for (const k of o) { while (!k.toLowerCase().startsWith(pre.toLowerCase())) pre = pre.slice(0, -1); }
+    if (pre.length <= part.length && o.length > 1) return null;
+    return (toks.length ? toks.join(' ') + ' ' : '') + pre + (o.length === 1 ? ' ' : '');
+  }
+
+  /* ---------- helpers for handlers ---------- */
+  const cur = c => c.d.ctx.names.map(n => [n, c.d.cfg.ifaces[n]]);
+  const eachIf = (c, fn) => cur(c).forEach(([n, i]) => fn(i, n));
+  const needSw = c => { if (!c.d.ctx.names.every(n => isSwPort(c.d, n))) fail(0); };
+  const needL3 = c => { if (c.d.ctx.names.some(n => isSwPort(c.d, n))) fail(0); };
+  const ensureVlan = (c, v) => { if (!c.d.cfg.vlans[v]) { c.d.cfg.vlans[v] = { name: 'VLAN' + String(v).padStart(4, '0') }; return true; } return false; };
+  const goto = (d, mode, ctx) => { d.mode = mode; d.ctx = ctx || null; };
+
+  /* exec: navigation */
+  E(ALL.join(' '), 'exit', c => { const d = c.d; if (['if', 'line', 'vlan', 'ospf', 'dhcp', 'nacl'].includes(d.mode)) goto(d, 'config'); else if (d.mode === 'config') goto(d, 'priv'); else if (d.mode === 'priv') goto(d, 'user'); else c.out.push('(already at the top – nothing to exit)'); });
+  E(ALLCFG.join(' '), 'end', c => goto(c.d, 'priv'));
+  E('user', 'enable', c => goto(c.d, 'priv'));
+  E('priv', 'disable', c => goto(c.d, 'user'));
+  E('priv', 'configure terminal', c => { c.out.push('Enter configuration commands, one per line.  End with CNTL/Z.'); goto(c.d, 'config'); });
+  E('priv', 'configure', c => { c.d.pending = { prompt: 'Configuring from terminal, memory, or network [terminal]? ', cb: (d, l, o) => { o.push('Enter configuration commands, one per line.  End with CNTL/Z.'); goto(d, 'config'); } }; });
+  E(ALLCFG.join(' '), 'do <*>', c => { const d = c.d, m = d.mode, x = d.ctx; d.mode = 'priv'; const o = exec(d, c.a[0]); d.mode = m; d.ctx = x; o.forEach(l => c.out.push(l)); });
+  const doSave = c => { c.d.startup = JSON.stringify(c.d.cfg); c.out.push('Building configuration...', '[OK]'); };
+  E('priv', 'write memory', doSave); E('priv', 'write', doSave);
+  E('priv', 'copy running-config startup-config', c => { c.d.pending = { prompt: 'Destination filename [startup-config]? ', cb: (d, l, o) => { d.startup = JSON.stringify(d.cfg); o.push('Building configuration...', '[OK]'); } }; });
+  E('priv user', 'terminal length <n>', () => { });
+  E('priv user', 'ping <ip>', c => {
+    const d = c.d, ip = c.a[0], mine = Object.entries(d.cfg.ifaces).some(([n, i]) => i.ip === ip && isUp(d, n));
+    const upIfs = Object.entries(d.cfg.ifaces).filter(([n, i]) => i.ip && isUp(d, n));
+    const direct = upIfs.some(([, i]) => inNet(ip, i.ip, i.mask)), viaRoute = d.cfg.routes.some(r => inNet(ip, r.net, r.mask) && upIfs.some(([, i]) => isIp(r.nh) && inNet(r.nh, i.ip, i.mask)));
+    const ok = mine || ((d.spec.reach || []).includes(ip) && (direct || viaRoute));
+    c.out.push('Type escape sequence to abort.', 'Sending 5, 100-byte ICMP Echos to ' + ip + ', timeout is 2 seconds:', ok ? '!!!!!' : '.....', ok ? 'Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms' : 'Success rate is 0 percent (0/5)');
+  });
+
+  /* show commands */
+  function runCfg(d, cfg) {
+    cfg = cfg || d.cfg; const L = [], pw = x => cfg.pwEnc ? '7 ' + FAKE.pw7 : x;
+    L.push('Building configuration...', '', 'Current configuration : 1342 bytes', '!', 'version 15.0');
+    if (cfg.pwEnc) L.push('service password-encryption'); L.push('!', 'hostname ' + cfg.hostname, '!');
+    if (cfg.enableSecret) L.push('enable secret 5 ' + FAKE.secret); if (cfg.enablePassword) L.push('enable password ' + pw(cfg.enablePassword)); L.push('!');
+    if (!cfg.domainLookup) L.push('no ip domain-lookup'); if (cfg.domainName) L.push('ip domain-name ' + cfg.domainName); if (cfg.sshVer === 2) L.push('ip ssh version 2');
+    for (const [n, u] of Object.entries(cfg.users)) L.push('username ' + n + (u.kind === 'secret' ? ' secret 5 ' + FAKE.secret : ' password ' + pw(u.pw)));
+    L.push('!');
+    const isSw = d.spec.type === 'switch';
+    for (const [n, i] of Object.entries(cfg.ifaces)) {
+      L.push('interface ' + longName(n)); if (i.desc) L.push(' description ' + i.desc);
+      if (i.encap) L.push(' encapsulation dot1q ' + i.encap);
+      if (isSw && isPhys(n)) {
+        if (i.swMode === 'trunk') { if (i.trunkNative !== 1) L.push(' switchport trunk native vlan ' + i.trunkNative); if (i.trunkAllowed) L.push(' switchport trunk allowed vlan ' + fmtVlist(i.trunkAllowed)); }
+        if (i.accessVlan !== 1) L.push(' switchport access vlan ' + i.accessVlan); if (i.swMode) L.push(' switchport mode ' + i.swMode);
+        if (i.ps.on) { L.push(' switchport port-security'); if (i.ps.max !== 1) L.push(' switchport port-security maximum ' + i.ps.max); if (i.ps.violation !== 'shutdown') L.push(' switchport port-security violation ' + i.ps.violation); if (i.ps.sticky) L.push(' switchport port-security mac-address sticky'); i.ps.macs.forEach(m => L.push(' switchport port-security mac-address ' + m)); }
+      } else { if (i.ip) L.push(' ip address ' + i.ip + ' ' + i.mask); else L.push(' no ip address'); }
+      if (i.aclIn) L.push(' ip access-group ' + i.aclIn + ' in'); if (i.aclOut) L.push(' ip access-group ' + i.aclOut + ' out'); i.helper.forEach(h => L.push(' ip helper-address ' + h));
+      if (i.speed !== 'auto') L.push(' speed ' + i.speed); if (i.duplex !== 'auto') L.push(' duplex ' + i.duplex);
+      if (i.shut) L.push(' shutdown'); L.push('!');
+    }
+    for (const [pid, o] of Object.entries(cfg.ospf)) { L.push('router ospf ' + pid); if (o.rid) L.push(' router-id ' + o.rid); if (o.passiveDefault) L.push(' passive-interface default'); o.passive.forEach(p => L.push(' passive-interface ' + longName(p))); o.networks.forEach(n => L.push(' network ' + n.ip + ' ' + n.wild + ' area ' + n.area)); L.push('!'); }
+    for (const [n, p] of Object.entries(cfg.dhcp.pools)) { L.push('ip dhcp pool ' + n); if (p.network) L.push(' network ' + p.network + ' ' + p.mask); if (p.router) L.push(' default-router ' + p.router); if (p.dns.length) L.push(' dns-server ' + p.dns.join(' ')); if (p.domain) L.push(' domain-name ' + p.domain); L.push('!'); }
+    cfg.dhcp.excluded.forEach(([a, b]) => L.push('ip dhcp excluded-address ' + a + (b !== a ? ' ' + b : '')));
+    if (cfg.defaultGw) L.push('ip default-gateway ' + cfg.defaultGw); cfg.routes.forEach(r => L.push('ip route ' + r.net + ' ' + r.mask + ' ' + r.nh));
+    for (const [n, a] of Object.entries(cfg.acls)) { if (a.num) a.rules.forEach(r => L.push('access-list ' + n + ' ' + r)); else { L.push('ip access-list ' + a.kind + ' ' + n); a.rules.forEach(r => L.push(' ' + r)); } }
+    L.push('!'); if (cfg.banner) L.push('banner motd ^C' + cfg.banner + '^C', '!');
+    const lineBlock = (h, o) => { L.push(h); if (o.password) L.push(' password ' + pw(o.password)); if (o.timeout) L.push(' exec-timeout ' + o.timeout); if (o.logsync) L.push(' logging synchronous'); if (o.login) L.push(o.login === 'local' ? ' login local' : ' login'); if (o.transport) L.push(' transport input ' + o.transport); };
+    lineBlock('line con 0', cfg.lines.con); for (const [k, o] of Object.entries(cfg.lines.vty)) lineBlock('line vty ' + k, o);
+    L.push('!', 'end'); return L;
+  }
+  const showOnly = 'priv';
+  E(showOnly, 'show running-config', c => runCfg(c.d).forEach(l => c.out.push(l)));
+  E(showOnly, 'show running-config interface <*>', c => { const n = ifName(c.a[0]); if (!n || !c.d.cfg.ifaces[n]) fail(3); const all = runCfg(c.d), k = all.indexOf('interface ' + longName(n)); c.out.push('Building configuration...', '', 'Current configuration : 120 bytes', '!'); for (let j = k; j < all.length && all[j] !== '!'; j++) c.out.push(all[j]); c.out.push('!', 'end'); });
+  E(showOnly, 'show startup-config', c => { if (!c.d.startup) c.out.push('startup-config is not present'); else runCfg(c.d, JSON.parse(c.d.startup)).forEach(l => c.out.push(l)); });
+  E('user priv', 'show version', c => c.out.push('Cisco IOS Software, ' + (c.d.spec.type === 'router' ? 'C2900' : 'C2960') + ' Software (simulated), Version 15.0(2)SE', 'ROM: Bootstrap program is simulated', c.d.cfg.hostname + ' uptime is 1 hour, 2 minutes', 'Configuration register is 0x2102'));
+  const vlanBrief = c => {
+    const d = c.d, rows = ['VLAN Name                             Status    Ports', '---- -------------------------------- --------- -------------------------------'];
+    const short = n => n.replace('FastEthernet', 'Fa').replace('GigabitEthernet', 'Gi');
+    for (const v of Object.keys(d.cfg.vlans).map(Number).sort((a, b) => a - b)) {
+      const ports = Object.entries(d.cfg.ifaces).filter(([n, i]) => isSwPort(d, n) && i.swMode !== 'trunk' && i.accessVlan === v).map(([n]) => short(n));
+      const chunks = []; for (let k = 0; k < ports.length; k += 4) chunks.push(ports.slice(k, k + 4).join(', '));
+      rows.push(String(v).padEnd(5) + d.cfg.vlans[v].name.padEnd(33) + 'active    ' + (chunks[0] || '')); chunks.slice(1).forEach(ch => rows.push(' '.repeat(48) + ch));
+    }
+    [['1002', 'fddi-default'], ['1003', 'token-ring-default'], ['1004', 'fddinet-default'], ['1005', 'trnet-default']].forEach(([n, nm]) => rows.push(n.padEnd(5) + nm.padEnd(33) + 'act/unsup'));
+    rows.forEach(r => c.out.push(r));
+  };
+  E('user priv', 'show vlan brief', c => { if (c.d.spec.type !== 'switch') fail(1); vlanBrief(c); });
+  E('user priv', 'show vlan', c => { if (c.d.spec.type !== 'switch') fail(1); vlanBrief(c); });
+  E('user priv', 'show ip interface brief', c => {
+    c.out.push('Interface              IP-Address      OK? Method Status                Protocol');
+    for (const [n, i] of Object.entries(c.d.cfg.ifaces)) { const [st, pr] = linkState(c.d, n); c.out.push(longName(n).padEnd(23) + (i.ip || 'unassigned').padEnd(16) + 'YES ' + (i.ip ? 'manual' : 'unset').padEnd(7) + st.padEnd(22) + pr); }
+  });
+  E('user priv', 'show interfaces status', c => {
+    if (c.d.spec.type !== 'switch') fail(2);
+    c.out.push('Port      Name               Status       Vlan       Duplex  Speed Type');
+    for (const [n, i] of Object.entries(c.d.cfg.ifaces)) if (isPhys(n)) { const st = i.shut ? 'disabled' : isUp(c.d, n) ? 'connected' : 'notconnect'; c.out.push(n.padEnd(10) + i.desc.slice(0, 18).padEnd(19) + st.padEnd(13) + (i.swMode === 'trunk' ? 'trunk' : String(i.accessVlan)).padEnd(11) + 'auto    auto  10/100BaseTX'); }
+  });
+  E('user priv', 'show interfaces trunk', c => {
+    const d = c.d, tr = Object.entries(d.cfg.ifaces).filter(([n, i]) => isSwPort(d, n) && i.swMode === 'trunk');
+    if (!tr.length) return;
+    c.out.push('Port        Mode         Encapsulation  Status        Native vlan'); tr.forEach(([n, i]) => c.out.push(n.padEnd(12) + 'on           802.1q         ' + (isUp(d, n) ? 'trunking' : 'not-trunking').padEnd(14) + i.trunkNative));
+    c.out.push('', 'Port        Vlans allowed on trunk'); tr.forEach(([n, i]) => c.out.push(n.padEnd(12) + (i.trunkAllowed ? fmtVlist(i.trunkAllowed) : '1-4094')));
+  });
+  E('user priv', 'show interfaces', c => { for (const n of Object.keys(c.d.cfg.ifaces)) showIf(c, n); });
+  E('user priv', 'show interfaces <*>', c => { const n = ifName(c.a[0]); if (!n || !c.d.cfg.ifaces[n]) fail(2); showIf(c, n); });
+  function showIf(c, n) { const i = c.d.cfg.ifaces[n], [st, pr] = linkState(c.d, n); c.out.push(longName(n) + ' is ' + st + ', line protocol is ' + pr); if (i.desc) c.out.push('  Description: ' + i.desc); if (i.ip) c.out.push('  Internet address is ' + i.ip + '/' + maskLen(i.mask)); c.out.push('  MTU 1500 bytes, BW 100000 Kbit/sec'); if (isSwPort(c.d, n)) c.out.push('  Port mode: ' + (i.swMode || 'dynamic auto') + (i.swMode === 'trunk' ? ', native vlan ' + i.trunkNative : ', access vlan ' + i.accessVlan)); }
+  E('user priv', 'show ip route', c => {
+    const d = c.d, L = [], ups = Object.entries(d.cfg.ifaces).filter(([n, i]) => i.ip && isUp(d, n));
+    c.out.push('Codes: C - connected, S - static, O - OSPF, L - local, * - candidate default', '');
+    const dflt = d.cfg.routes.find(r => r.net === '0.0.0.0' && r.mask === '0.0.0.0');
+    c.out.push(dflt ? 'Gateway of last resort is ' + dflt.nh + ' to network 0.0.0.0' : 'Gateway of last resort is not set', '');
+    ups.forEach(([n, i]) => { L.push('C    ' + netOf(i.ip, i.mask) + '/' + maskLen(i.mask) + ' is directly connected, ' + longName(n)); L.push('L    ' + i.ip + '/32 is directly connected, ' + longName(n)); });
+    d.cfg.routes.forEach(r => { const reach = ups.some(([, i]) => isIp(r.nh) ? inNet(r.nh, i.ip, i.mask) : false) || (!isIp(r.nh) && d.cfg.ifaces[ifName(r.nh)] && isUp(d, ifName(r.nh))); if (reach) L.push((r.net === '0.0.0.0' ? 'S*   ' : 'S    ') + r.net + '/' + maskLen(r.mask) + ' [1/0] via ' + r.nh); });
+    L.sort((a, b) => a.slice(5).localeCompare(b.slice(5), undefined, { numeric: true })).forEach(l => c.out.push(l));
+  });
+  const showAcl = c => { for (const [n, a] of Object.entries(c.d.cfg.acls)) { c.out.push((a.kind === 'standard' ? 'Standard' : 'Extended') + ' IP access list ' + n); a.rules.forEach((r, k) => c.out.push('    ' + (k + 1) * 10 + ' ' + r)); } };
+  E('user priv', 'show access-lists', showAcl); E('user priv', 'show ip access-lists', showAcl);
+  E('user priv', 'show port-security', c => { c.out.push('Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action', '                (Count)       (Count)          (Count)', '--------------------------------------------------------------------'); Object.entries(c.d.cfg.ifaces).filter(([, i]) => i.ps.on).forEach(([n, i]) => c.out.push(n.padEnd(13) + String(i.ps.max).padEnd(14) + String(i.ps.macs.length).padEnd(13) + '0'.padEnd(19) + i.ps.violation[0].toUpperCase() + i.ps.violation.slice(1))); });
+  E('user priv', 'show port-security interface <*>', c => { const n = ifName(c.a[0]); if (!n || !c.d.cfg.ifaces[n]) fail(3); const p = c.d.cfg.ifaces[n].ps; c.out.push('Port Security              : ' + (p.on ? 'Enabled' : 'Disabled'), 'Violation Mode             : ' + p.violation[0].toUpperCase() + p.violation.slice(1), 'Maximum MAC Addresses      : ' + p.max, 'Sticky MAC Addresses       : ' + (p.sticky ? p.macs.length : 0)); });
+  E('user priv', 'show ip dhcp pool', c => { for (const [n, p] of Object.entries(c.d.cfg.dhcp.pools)) c.out.push('Pool ' + n + ' :', ' Network ' + (p.network ? p.network + ' ' + p.mask : '(none)'), ' Default router ' + (p.router || '(none)')); });
+  E('user priv', 'show ip protocols', c => { for (const [pid, o] of Object.entries(c.d.cfg.ospf)) { c.out.push('Routing Protocol is "ospf ' + pid + '"', '  Router ID ' + (o.rid || '(auto)'), '  Routing for Networks:'); o.networks.forEach(n => c.out.push('    ' + n.ip + ' ' + n.wild + ' area ' + n.area)); if (o.passive.length || o.passiveDefault) { c.out.push('  Passive Interface(s):'); o.passive.forEach(p => c.out.push('    ' + longName(p))); } } });
+  E('user priv', 'show ip ssh', c => c.out.push(c.d.cfg.rsa ? 'SSH Enabled - version ' + (c.d.cfg.sshVer === 2 ? '2.0' : '1.99') : 'SSH Disabled - version 1.99'));
+  E('user priv', 'show mac address-table', c => c.out.push('          Mac Address Table', '-------------------------------------------', 'Vlan    Mac Address       Type        Ports', '----    -----------       --------    -----'));
+
+  /* global config */
+  E('config', 'hostname <w>', c => { if (!/^[A-Za-z][\w\-\.]*$/.test(c.a[0])) fail(1); c.d.cfg.hostname = c.a[0]; });
+  E('config', 'enable secret <*>', c => { if (c.neg) c.d.cfg.enableSecret = ''; else c.d.cfg.enableSecret = c.a[0].replace(/^[05]\s+/, ''); }, 1);
+  E('config', 'enable password <*>', c => { c.d.cfg.enablePassword = c.neg ? '' : c.a[0]; }, 1);
+  E('config', 'service password-encryption', c => { c.d.cfg.pwEnc = !c.neg; }, 1);
+  E('config', 'ip domain-lookup', c => { c.d.cfg.domainLookup = !c.neg; }, 1);
+  E('config', 'ip domain-name <w>', c => { c.d.cfg.domainName = c.neg ? '' : c.a[0]; }, 1);
+  E('config', 'ip domain name <w>', c => { c.d.cfg.domainName = c.neg ? '' : c.a[0]; }, 1);
+  E('config', 'ip default-gateway <ip>', c => { c.d.cfg.defaultGw = c.neg ? '' : c.a[0]; }, 1);
+  E('config', 'ip ssh version <n>', c => { const v = +c.a[0]; if (v !== 1 && v !== 2) fail(3); if (v === 2 && c.d.cfg.rsa < 768) { c.out.push('Please create RSA keys (of at least 768 bits size) to enable SSH v2.'); return; } c.d.cfg.sshVer = v; });
+  E('config', 'username <w> secret <*>', c => { if (c.neg) delete c.d.cfg.users[c.a[0]]; else c.d.cfg.users[c.a[0]] = { kind: 'secret', pw: c.a[1] }; }, 1);
+  E('config', 'username <w> password <*>', c => { if (c.neg) delete c.d.cfg.users[c.a[0]]; else c.d.cfg.users[c.a[0]] = { kind: 'password', pw: c.a[1] }; }, 1);
+  const rsaGen = (d, bits, out) => { out.push('% Generating ' + bits + ' bit RSA keys, keys will be non-exportable...[OK]'); d.cfg.rsa = bits; };
+  const rsaStart = c => { const cfg = c.d.cfg; if (!cfg.domainName) { c.out.push('% Please define a domain-name first.'); return false; } c.out.push('The name for the keys will be: ' + cfg.hostname + '.' + cfg.domainName); return true; };
+  E('config', 'crypto key generate rsa', c => { if (!rsaStart(c)) return; c.d.pending = { prompt: 'How many bits in the modulus [512]: ', cb: (d, l, o) => { const b = l.trim() === '' ? 512 : +l.trim(); if (!(b >= 360 && b <= 4096)) { o.push('% Invalid modulus size'); return; } rsaGen(d, b, o); } }; });
+  E('config', 'crypto key generate rsa modulus <n>', c => { if (!rsaStart(c)) return; const b = +c.a[0]; if (!(b >= 360 && b <= 4096)) { c.out.push('% Invalid modulus size'); return; } rsaGen(c.d, b, c.out); });
+  E('config', 'banner motd <*>', c => {
+    const t = c.a[0], dl = t[0], end = t.lastIndexOf(dl);
+    if (end > 0) { c.d.cfg.banner = t.slice(1, end); return; }
+    const buf = [t.slice(1)]; c.out.push("Enter TEXT message.  End with the character '" + dl + "'.");
+    const more = () => ({ prompt: '', cb: (d, l, o) => { const k = l.indexOf(dl); if (k >= 0) { buf.push(l.slice(0, k)); d.cfg.banner = buf.join('\n').replace(/^\n+/, ''); } else { buf.push(l); d.pending = more(); } } }); c.d.pending = more();
+  }, 1);
+  E('config', 'ip route <ip> <mask> <w>', c => {
+    const [net, mask, nh] = c.a; if (!isIp(nh) && !ifName(nh)) fail(4); const r = c.d.cfg.routes, k = r.findIndex(x => x.net === net && x.mask === mask && x.nh === nh);
+    if (c.neg) { if (k >= 0) r.splice(k, 1); } else if (k < 0) r.push({ net, mask, nh });
+  }, 1);
+  E('config', 'ip dhcp excluded-address <ip> <ip>', c => { if (!c.neg) c.d.cfg.dhcp.excluded.push([c.a[0], c.a[1]]); }, 1);
+  E('config', 'ip dhcp excluded-address <ip>', c => { if (!c.neg) c.d.cfg.dhcp.excluded.push([c.a[0], c.a[0]]); }, 1);
+  E('config', 'ip dhcp pool <w>', c => { const P = c.d.cfg.dhcp.pools; if (c.neg) { delete P[c.a[0]]; return; } if (!P[c.a[0]]) P[c.a[0]] = { network: '', mask: '', router: '', dns: [], domain: '' }; goto(c.d, 'dhcp', { name: c.a[0] }); }, 1);
+  E('config', 'access-list <n> <*>', c => {
+    const num = +c.a[0], toks = c.a[1].split(/\s+/); if (!((num >= 1 && num <= 99) || (num >= 100 && num <= 199))) fail(1);
+    if (!/^(permit|deny|remark)$/i.test(toks[0])) fail(2); const A = c.d.cfg.acls, k = String(num);
+    if (c.neg) { delete A[k]; return; }
+    if (!A[k]) A[k] = { kind: num < 100 ? 'standard' : 'extended', num: true, rules: [] };
+    if (A[k].kind === 'extended' && !/^(ip|tcp|udp|icmp|remark)$/i.test(toks[1] || '')) fail(3);
+    A[k].rules.push(normRule(toks));
+  }, 1);
+  const aclMode = kind => c => { const A = c.d.cfg.acls, n = c.a[0]; if (c.neg) { delete A[n]; return; } if (!A[n]) A[n] = { kind, num: false, rules: [] }; goto(c.d, 'nacl', { name: n, kind }); };
+  E('config', 'ip access-list standard <w>', aclMode('standard'), 1); E('config', 'ip access-list extended <w>', aclMode('extended'), 1);
+  const aclRule = c => { const A = c.d.cfg.acls[c.d.ctx.name]; let toks = c.line.trim().split(/\s+/); if (/^\d+$/.test(toks[0])) toks = toks.slice(1); if (c.d.ctx.kind === 'extended' && !/^(ip|tcp|udp|icmp)$/i.test(toks[1] || '') && !/^remark$/i.test(toks[0])) fail(1); if (c.neg) { const k = A.rules.indexOf(normRule(toks)); if (k >= 0) A.rules.splice(k, 1); } else A.rules.push(normRule(toks)); };
+  E('nacl', 'permit <*>', aclRule, 1); E('nacl', 'deny <*>', aclRule, 1); E('nacl', 'remark <*>', c => { }, 1);
+  E('nacl', '<n> permit <*>', aclRule, 1); E('nacl', '<n> deny <*>', aclRule, 1);
+  E('config', 'router ospf <n>', c => { const O = c.d.cfg.ospf, p = c.a[0]; if (c.neg) { delete O[p]; return; } if (!O[p]) O[p] = { rid: '', networks: [], passive: [], passiveDefault: false }; goto(c.d, 'ospf', { pid: p }); }, 1);
+  E('config', 'vlan <vlan>', c => { const v = +c.a[0], V = c.d.cfg.vlans; if (c.d.spec.type !== 'switch') fail(0); if (c.neg) { if (v === 1) { c.out.push('%Default VLAN 1 may not be deleted.'); return; } delete V[v]; return; } ensureVlan(c, v); goto(c.d, 'vlan', { id: v }); }, 1);
+  E('config', 'interface <*>', c => {
+    const t = c.a[0].split(/\s+/), d = c.d, I = d.cfg.ifaces;
+    if (t[0].toLowerCase() === 'range'.slice(0, t[0].length) && t.length > 1 && t[0].length >= 1 && 'range'.startsWith(t[0].toLowerCase())) {
+      const names = rangeIfs(t.slice(1).join(' '), Object.keys(I).filter(isPhys)); if (!names) fail(2); goto(d, 'if', { names, range: true }); return;
+    }
+    const n = ifName(t.join('')); if (!n) fail(1);
+    if (!I[n]) {
+      if (/^Vlan\d+$/.test(n) && d.spec.type === 'switch') { const v = +n.slice(4); if (v < 1 || v > 4094) fail(1); I[n] = newIf('switch', n); }
+      else if (/^Lo\d+$/.test(n)) I[n] = newIf(d.spec.type, n);
+      else if (n.includes('.') && d.spec.type === 'router' && I[n.split('.')[0]]) I[n] = newIf('router', n);
+      else fail(1);
+    }
+    goto(d, 'if', { names: [n], range: false });
+  }, 1);
+  E('config', 'line console <n>', c => goto(c.d, 'line', { which: 'con' }));
+  E('config', 'line vty <n> <n>', c => { const V = c.d.cfg.lines.vty, k = c.a[0] + ' ' + c.a[1]; if (+c.a[1] < +c.a[0] || +c.a[1] > 15) fail(3); if (!V[k]) V[k] = { password: '', login: '', timeout: '', logsync: false, transport: '' }; goto(c.d, 'line', { which: 'vty', key: k }); });
+
+  /* vlan mode */
+  E('vlan', 'name <w>', c => { c.d.cfg.vlans[c.d.ctx.id].name = c.a[0]; });
+
+  /* line mode */
+  const L = c => c.d.ctx.which === 'con' ? c.d.cfg.lines.con : c.d.cfg.lines.vty[c.d.ctx.key];
+  E('line', 'password <*>', c => { L(c).password = c.neg ? '' : c.a[0]; }, 1);
+  E('line', 'login', c => { const l = L(c); l.login = c.neg ? '' : 'login'; if (!c.neg && !l.password) c.out.push("% Login disabled on line " + (c.d.ctx.which === 'con' ? 0 : 1) + ", until 'password' is set"); }, 1);
+  E('line', 'login local', c => { L(c).login = c.neg ? '' : 'local'; }, 1);
+  E('line', 'transport input <w>', c => { const w = c.a[0].toLowerCase(); if (!['ssh', 'telnet', 'all', 'none'].some(x => x.startsWith(w) && w.length >= 1)) fail(2); L(c).transport = c.neg ? '' : ['ssh', 'telnet', 'all', 'none'].find(x => x.startsWith(w)); }, 1);
+  E('line', 'exec-timeout <n> <n>', c => { L(c).timeout = c.neg ? '' : c.a[0] + ' ' + c.a[1]; }, 1);
+  E('line', 'exec-timeout <n>', c => { L(c).timeout = c.neg ? '' : c.a[0] + ' 0'; }, 1);
+  E('line', 'logging synchronous', c => { L(c).logsync = !c.neg; }, 1);
+
+  /* interface mode */
+  E('if', 'description <*>', c => eachIf(c, i => { i.desc = c.neg ? '' : c.a[0]; }), 1);
+  E('if', 'shutdown', c => eachIf(c, (i, n) => {
+    const was = linkState(c.d, n)[1], was_shut = i.shut; i.shut = !c.neg; if (was_shut === i.shut) return;
+    const now = linkState(c.d, n)[1];
+    if (cabled(c.d, n) || !isPhys(n)) { c.out.push('%LINK-5-CHANGED: Interface ' + longName(n) + ', changed state to ' + (i.shut ? 'administratively down' : 'up')); if (was !== now) c.out.push('%LINEPROTO-5-UPDOWN: Line protocol on Interface ' + longName(n) + ', changed state to ' + now); }
+  }), 1);
+  E('if', 'ip address <ip> <mask>', c => { needL3(c); if (c.d.spec.type === 'switch' && c.d.ctx.names.some(n => !/^(Vlan|Lo)/.test(n))) fail(0); eachIf(c, i => { const [ip, mask] = c.a, len = maskLen(mask); if (len < 31 && (ip === netOf(ip, mask) || ip === bcOf(ip, mask))) { c.out.push('Bad mask /' + len + ' for address ' + ip); return; } i.ip = ip; i.mask = mask; }); });
+  E('if', 'ip address', c => eachIf(c, i => { i.ip = ''; i.mask = ''; }), 2);
+  E('if', 'ip helper-address <ip>', c => eachIf(c, i => { if (c.neg) i.helper = i.helper.filter(x => x !== c.a[0]); else if (!i.helper.includes(c.a[0])) i.helper.push(c.a[0]); }), 1);
+  const ag = dir => c => eachIf(c, i => { i[dir === 'in' ? 'aclIn' : 'aclOut'] = c.neg ? '' : c.a[0]; });
+  E('if', 'ip access-group <w> in', ag('in'), 1); E('if', 'ip access-group <w> out', ag('out'), 1);
+  E('if', 'speed <w>', c => eachIf(c, i => { if (!/^(10|100|1000|auto)$/.test(c.a[0])) fail(1); i.speed = c.neg ? 'auto' : c.a[0]; }), 1);
+  E('if', 'duplex <w>', c => eachIf(c, i => { if (!/^(full|half|auto)$/.test(c.a[0])) fail(1); i.duplex = c.neg ? 'auto' : c.a[0]; }), 1);
+  E('if', 'encapsulation dot1q <vlan>', c => { if (!c.d.ctx.names.every(n => n.includes('.'))) fail(0); eachIf(c, i => { i.encap = c.a[0]; }); });
+  E('if', 'encapsulation dot1q <vlan> native', c => { if (!c.d.ctx.names.every(n => n.includes('.'))) fail(0); eachIf(c, i => { i.encap = c.a[0] + ' native'; }); });
+  E('if', 'switchport mode access', c => { needSw(c); eachIf(c, i => { i.swMode = 'access'; }); });
+  E('if', 'switchport mode trunk', c => { needSw(c); eachIf(c, i => { i.swMode = 'trunk'; }); });
+  E('if', 'switchport mode', c => { needSw(c); eachIf(c, i => { i.swMode = ''; }); }, 2);
+  E('if', 'switchport nonegotiate', c => { needSw(c); });
+  E('if', 'switchport trunk encapsulation dot1q', c => { needSw(c); });
+  E('if', 'switchport access vlan <vlan>', c => { needSw(c); const v = +c.a[0]; if (ensureVlan(c, v)) c.out.push('% Access VLAN does not exist. Creating vlan ' + v); eachIf(c, i => { i.accessVlan = c.neg ? 1 : v; }); }, 1);
+  E('if', 'switchport trunk native vlan <vlan>', c => { needSw(c); eachIf(c, i => { i.trunkNative = c.neg ? 1 : +c.a[0]; }); }, 1);
+  const allowed = mode => c => { needSw(c); eachIf(c, i => {
+    const s = c.a[0].toLowerCase();
+    if (mode === 'set') { if (s === 'all') i.trunkAllowed = null; else if (s === 'none') i.trunkAllowed = []; else { const l = parseVlist(s); if (!l) fail(4); i.trunkAllowed = l; } return; }
+    const l = parseVlist(s); if (!l) fail(5); const base = i.trunkAllowed || Array.from({ length: 4094 }, (_, k) => k + 1);
+    i.trunkAllowed = mode === 'add' ? [...new Set(base.concat(l))].sort((a, b) => a - b) : base.filter(x => !l.includes(x));
+    if (i.trunkAllowed.length === 4094) i.trunkAllowed = null;
+  }); };
+  E('if', 'switchport trunk allowed vlan <vlist>', allowed('set'), 1);
+  E('if', 'switchport trunk allowed vlan add <vlist>', allowed('add')); E('if', 'switchport trunk allowed vlan remove <vlist>', allowed('remove'));
+  const psOn = c => { needSw(c); let ok = true; eachIf(c, (i, n) => { if (c.neg) { i.ps.on = false; return; } if (i.swMode !== 'access' && i.swMode !== 'trunk') { c.out.push('Command rejected: ' + longName(n) + ' is a dynamic port.'); ok = false; return; } i.ps.on = true; }); return ok; };
+  E('if', 'switchport port-security', psOn, 1);
+  E('if', 'switchport port-security maximum <n>', c => { needSw(c); const m = +c.a[0]; if (m < 1 || m > 132) fail(3); eachIf(c, i => { i.ps.max = c.neg ? 1 : m; }); }, 1);
+  ['protect', 'restrict', 'shutdown'].forEach(v => E('if', 'switchport port-security violation ' + v, c => { needSw(c); eachIf(c, i => { i.ps.violation = c.neg ? 'shutdown' : v; }); }, 1));
+  E('if', 'switchport port-security mac-address sticky', c => { needSw(c); eachIf(c, i => { i.ps.sticky = !c.neg; }); }, 1);
+  E('if', 'switchport port-security mac-address <mac>', c => { needSw(c); eachIf(c, i => { if (c.neg) i.ps.macs = i.ps.macs.filter(x => x !== c.a[0]); else if (!i.ps.macs.includes(c.a[0])) i.ps.macs.push(c.a[0]); }); }, 1);
+
+  /* dhcp pool mode */
+  const P = c => c.d.cfg.dhcp.pools[c.d.ctx.name];
+  E('dhcp', 'network <ip> <mask>', c => { P(c).network = c.neg ? '' : netOf(c.a[0], c.a[1]); P(c).mask = c.neg ? '' : c.a[1]; }, 1);
+  E('dhcp', 'default-router <ip>', c => { P(c).router = c.neg ? '' : c.a[0]; }, 1);
+  E('dhcp', 'dns-server <*>', c => { const ips = c.a[0].split(/\s+/); if (!ips.every(isIp)) fail(1); P(c).dns = c.neg ? [] : ips; }, 1);
+  E('dhcp', 'domain-name <w>', c => { P(c).domain = c.neg ? '' : c.a[0]; }, 1);
+  E('dhcp', 'lease <*>', c => { }, 1);
+
+  /* ospf mode */
+  const O = c => c.d.cfg.ospf[c.d.ctx.pid];
+  E('ospf', 'router-id <ip>', c => { O(c).rid = c.neg ? '' : c.a[0]; }, 1);
+  E('ospf', 'network <ip> <wild> area <w>', c => { const o = O(c), [ip, wild, area] = c.a, k = o.networks.findIndex(n => n.ip === ip && n.wild === wild); if (c.neg) { if (k >= 0) o.networks.splice(k, 1); return; } const item = { ip, wild, area }; if (k >= 0) o.networks[k] = item; else o.networks.push(item); }, 1);
+  E('ospf', 'passive-interface default', c => { O(c).passiveDefault = !c.neg; }, 1);
+  E('ospf', 'passive-interface <*>', c => { const n = ifName(c.a[0].replace(/\s+/g, '')); if (!n || !c.d.cfg.ifaces[n]) fail(1); const o = O(c); if (c.neg) o.passive = o.passive.filter(x => x !== n); else if (!o.passive.includes(n)) o.passive.push(n); }, 1);
+  E('ospf', 'default-information originate', c => { O(c).defOrig = !c.neg; }, 1);
+  E('ospf', 'log-adjacency-changes', () => { }, 1);
+
+  /* "no <command>" without arguments (real IOS accepts these) */
+  const NO = (modes, pat, f) => E(modes, pat, f, 2);
+  NO('config', 'enable secret', c => { c.d.cfg.enableSecret = ''; }); NO('config', 'enable password', c => { c.d.cfg.enablePassword = ''; });
+  NO('config', 'ip default-gateway', c => { c.d.cfg.defaultGw = ''; }); NO('config', 'ip domain-name', c => { c.d.cfg.domainName = ''; });
+  NO('config', 'banner motd', c => { c.d.cfg.banner = ''; }); NO('config', 'username <w>', c => { delete c.d.cfg.users[c.a[0]]; });
+  NO('if', 'description', c => eachIf(c, i => { i.desc = ''; })); NO('if', 'speed', c => eachIf(c, i => { i.speed = 'auto'; })); NO('if', 'duplex', c => eachIf(c, i => { i.duplex = 'auto'; }));
+  NO('if', 'switchport access vlan', c => { needSw(c); eachIf(c, i => { i.accessVlan = 1; }); }); NO('if', 'switchport trunk native vlan', c => { needSw(c); eachIf(c, i => { i.trunkNative = 1; }); });
+  NO('if', 'switchport trunk allowed vlan', c => { needSw(c); eachIf(c, i => { i.trunkAllowed = null; }); });
+  NO('if', 'switchport port-security maximum', c => { needSw(c); eachIf(c, i => { i.ps.max = 1; }); }); NO('if', 'switchport port-security violation', c => { needSw(c); eachIf(c, i => { i.ps.violation = 'shutdown'; }); });
+  NO('line', 'password', c => { L(c).password = ''; }); NO('line', 'exec-timeout', c => { L(c).timeout = ''; }); NO('line', 'transport input', c => { L(c).transport = ''; });
+  NO('ospf', 'router-id', c => { O(c).rid = ''; }); NO('dhcp', 'default-router', c => { P(c).router = ''; }); NO('dhcp', 'dns-server', c => { P(c).dns = []; }); NO('dhcp', 'network', c => { P(c).network = ''; P(c).mask = ''; });
+  return { makeDevice, exec, prompt, tab, saved, vtyCovers, linkState, isUp, runCfg, ifName, isIp, fmtVlist, T };
+})();
+
+/* ===== SCENARIOS ===== */
+const SW24 = ['Fa0/1', 'Fa0/2', 'Fa0/3', 'Fa0/4', 'Fa0/5', 'Fa0/6', 'Fa0/7', 'Fa0/8', 'Fa0/9', 'Fa0/10', 'Fa0/11', 'Fa0/12', 'Fa0/13', 'Fa0/14', 'Fa0/15', 'Fa0/16', 'Fa0/17', 'Fa0/18', 'Fa0/19', 'Fa0/20', 'Fa0/21', 'Fa0/22', 'Fa0/23', 'Fa0/24', 'Gi0/1', 'Gi0/2'];
+const RT = ['Gi0/0', 'Gi0/1', 'Se0/0/0'];
+const swSpec = (o = {}) => Object.assign({ type: 'switch', ports: SW24, cabled: 'all' }, o);
+const rtSpec = (o = {}) => Object.assign({ type: 'router', ports: RT, cabled: 'all' }, o);
+const setV = (d, id, name) => { d.cfg.vlans[id] = { name }; };
+const setIp = (d, n, ip, mask, shut) => { const i = d.cfg.ifaces[n]; i.ip = ip; i.mask = mask; i.shut = !!shut; };
+const iface = (d, n) => d.cfg.ifaces[n];
+const route = (d, net, mask, nh) => d.cfg.routes.some(r => r.net === net && r.mask === mask && r.nh === nh);
+const rules = (d, name) => (d.cfg.acls[name] || { rules: [] }).rules;
+
+const SCENARIOS = [
+  { id: 'hostname', lvl: 'Beginner', title: 'First login: name and protect the switch',
+    story: 'Pudhu switch box-la irundhu eduthirukkeenga. Mudhal velai: adhukku oru peyar kudukkanum, privileged mode-ku password podanum, ennanu theriyaadha command type panninaal DNS-ku wait pannaama irukkanum, login pannum yaarukkum warning kaattanum.',
+    topo: 'PC ──── [ Switch ]', device: swSpec({ host: 'Switch', cabled: ['Fa0/1'] }),
+    checks: [
+      { t: 'Hostname is SW-HQ', f: d => d.cfg.hostname === 'SW-HQ' || 'hostname is ' + d.cfg.hostname },
+      { t: 'Enable secret is Cisco@123 (use enable secret, not enable password)', f: d => d.cfg.enableSecret === 'Cisco@123' || 'enable secret not set to Cisco@123' },
+      { t: 'DNS lookup is disabled (no ip domain-lookup)', f: d => d.cfg.domainLookup === false },
+      { t: 'MOTD banner contains the word Authorized', f: d => /Authorized/i.test(d.cfg.banner) || 'banner is: "' + d.cfg.banner + '"' }],
+    hints: ['Privileged mode: enable, then configure terminal.', 'enable secret <password>, no ip domain-lookup, banner motd #your text#'],
+    solution: ['enable', 'configure terminal', 'hostname SW-HQ', 'enable secret Cisco@123', 'no ip domain-lookup', 'banner motd #Authorized Access Only#'] },
+  { id: 'lines', lvl: 'Beginner', title: 'Secure the console and remote lines',
+    story: 'Security audit-la console-um telnet/vty lines-um open-ah irukku nu sonnaanga. Console-ku password C0nsole, vty lines 0-15 ellam-kum password V7y, rendu idathilum login kattaayam. Config-la irukkira passwords plain text-ah theriyaama encrypt pannanum.',
+    topo: 'Admin PC ──── [ Switch ]', device: swSpec({ host: 'SW1', cabled: ['Fa0/1'] }),
+    checks: [
+      { t: 'Console password is C0nsole and login is enabled', f: d => (d.cfg.lines.con.password === 'C0nsole' && d.cfg.lines.con.login === 'login') || 'console line not correct' },
+      { t: 'VTY 0-15 password is V7y and login is enabled', f: d => IOS.vtyCovers(d, 15).some(l => l.password === 'V7y' && l.login === 'login') || 'no vty range reaching line 15 with password + login' },
+      { t: 'service password-encryption is on', f: d => d.cfg.pwEnc }],
+    hints: ['line console 0 → password … → login', 'line vty 0 15 uses the same password/login pair. service password-encryption is a global command.'],
+    solution: ['enable', 'conf t', 'line console 0', 'password C0nsole', 'login', 'exit', 'line vty 0 15', 'password V7y', 'login', 'exit', 'service password-encryption'] },
+  { id: 'svi', lvl: 'Beginner', title: 'Management IP on a switch',
+    story: 'Switch-ai remote-ah manage panna oru IP venum. Management VLAN 1: 192.168.10.2/24, interface-ai up pannanum, default gateway 192.168.10.1. (Layer-2 switch-ku IP physical port-la illa, VLAN interface-la (SVI) dhaan.)',
+    topo: 'Router 192.168.10.1 ──── [ Switch  Vlan1 ]', device: swSpec({ host: 'SW1', cabled: ['Fa0/1'] }),
+    checks: [
+      { t: 'Interface Vlan1 has IP 192.168.10.2 255.255.255.0', f: d => { const i = iface(d, 'Vlan1'); return (i && i.ip === '192.168.10.2' && i.mask === '255.255.255.0') || 'Vlan1 ip is ' + (i && i.ip || 'unassigned'); } },
+      { t: 'Interface Vlan1 is up (no shutdown)', f: d => !iface(d, 'Vlan1').shut || 'Vlan1 is administratively down' },
+      { t: 'Default gateway is 192.168.10.1', f: d => d.cfg.defaultGw === '192.168.10.1' }],
+    hints: ['interface vlan 1 → ip address … → no shutdown', 'The gateway is a global command: ip default-gateway <ip>'],
+    solution: ['enable', 'conf t', 'interface vlan 1', 'ip address 192.168.10.2 255.255.255.0', 'no shutdown', 'exit', 'ip default-gateway 192.168.10.1'] },
+  { id: 'vlans', lvl: 'Beginner', title: 'Create the VLANs',
+    story: 'Company-la 3 department irukku. Switch-la 3 VLAN create pannanum: 10 = Sales, 20 = Engineering, 30 = HR (names exact-ah).',
+    topo: '[ Switch ]  VLAN 10 | 20 | 30', device: swSpec({ host: 'SW1', cabled: ['Fa0/1'] }),
+    checks: [{ t: 'VLAN 10 is named Sales', f: d => (d.cfg.vlans[10] || {}).name === 'Sales' }, { t: 'VLAN 20 is named Engineering', f: d => (d.cfg.vlans[20] || {}).name === 'Engineering' }, { t: 'VLAN 30 is named HR', f: d => (d.cfg.vlans[30] || {}).name === 'HR' }],
+    hints: ['vlan 10 puts you in config-vlan mode.', 'Then name Sales, exit, and repeat. Check with show vlan brief.'],
+    solution: ['enable', 'conf t', 'vlan 10', 'name Sales', 'exit', 'vlan 20', 'name Engineering', 'exit', 'vlan 30', 'name HR', 'end', 'show vlan brief'] },
+  { id: 'access', lvl: 'Beginner', title: 'Put ports in the right VLANs',
+    story: 'VLAN 10 (Sales) and VLAN 20 (Engineering) already create aagiduchu. Fa0/1 to Fa0/5 Sales PCs, Fa0/6 to Fa0/10 Engineering PCs. Ellam access ports-ah irukkanum. interface range use pannunga. Use pannaatha Fa0/24 port-ai shutdown pannunga.',
+    topo: 'Sales PCs → Fa0/1-5 | Eng PCs → Fa0/6-10', device: swSpec({ host: 'SW1', init: d => { setV(d, 10, 'Sales'); setV(d, 20, 'Engineering'); } }),
+    checks: [
+      { t: 'Fa0/1 - Fa0/5 are access ports in VLAN 10', f: d => ['Fa0/1', 'Fa0/2', 'Fa0/3', 'Fa0/4', 'Fa0/5'].every(n => iface(d, n).swMode === 'access' && iface(d, n).accessVlan === 10) || 'one of Fa0/1-5 is not access/VLAN 10' },
+      { t: 'Fa0/6 - Fa0/10 are access ports in VLAN 20', f: d => ['Fa0/6', 'Fa0/7', 'Fa0/8', 'Fa0/9', 'Fa0/10'].every(n => iface(d, n).swMode === 'access' && iface(d, n).accessVlan === 20) || 'one of Fa0/6-10 is not access/VLAN 20' },
+      { t: 'Unused port Fa0/24 is shut down', f: d => iface(d, 'Fa0/24').shut }],
+    hints: ['interface range fa0/1 - 5, then switchport mode access, switchport access vlan 10.', 'Same for fa0/6 - 10 with VLAN 20. Fa0/24: just shutdown.'],
+    solution: ['enable', 'conf t', 'interface range fa0/1 - 5', 'switchport mode access', 'switchport access vlan 10', 'exit', 'interface range fa0/6 - 10', 'switchport mode access', 'switchport access vlan 20', 'exit', 'interface fa0/24', 'shutdown', 'end', 'show vlan brief'] },
+  { id: 'router-ip', lvl: 'Beginner', title: 'Give the router its IP addresses',
+    story: 'Router R1: Gi0/0 LAN side (192.168.1.1/24, description LAN) and Gi0/1 link to ISP (10.0.0.1/30, description ISP). Router interfaces default-ah shutdown-la irukkum, adhai nyabagam vechchu up pannunga.',
+    topo: 'LAN ──── Gi0/0 [ R1 ] Gi0/1 ──── ISP', device: rtSpec({ host: 'Router' }),
+    checks: [
+      { t: 'Hostname is R1', f: d => d.cfg.hostname === 'R1' },
+      { t: 'Gi0/0: 192.168.1.1/24, description LAN, up', f: d => { const i = iface(d, 'Gi0/0'); return (i.ip === '192.168.1.1' && i.mask === '255.255.255.0' && i.desc === 'LAN' && !i.shut) || 'Gi0/0 not correct yet'; } },
+      { t: 'Gi0/1: 10.0.0.1/30, description ISP, up', f: d => { const i = iface(d, 'Gi0/1'); return (i.ip === '10.0.0.1' && i.mask === '255.255.255.252' && i.desc === 'ISP' && !i.shut) || 'Gi0/1 not correct yet'; } }],
+    hints: ['A /30 mask is 255.255.255.252.', 'After ip address, do no shutdown. Verify with show ip interface brief.'],
+    solution: ['enable', 'conf t', 'hostname R1', 'interface gi0/0', 'description LAN', 'ip address 192.168.1.1 255.255.255.0', 'no shutdown', 'exit', 'interface gi0/1', 'description ISP', 'ip address 10.0.0.1 255.255.255.252', 'no shutdown', 'end', 'show ip interface brief'] },
+  { id: 'save', lvl: 'Beginner', title: 'Make a change and save it',
+    story: 'Guest Wi-Fi-ku VLAN 50 "Guest" add pannanum. Reload aanaalum change poga koodaathu, adhanaala running-config-ai startup-config-ku save pannanum.',
+    topo: '[ SW1 ]', device: swSpec({ host: 'SW1', saved: true, cabled: ['Fa0/1'], init: d => { setV(d, 10, 'Sales'); } }),
+    checks: [{ t: 'VLAN 50 exists and is named Guest', f: d => (d.cfg.vlans[50] || {}).name === 'Guest' }, { t: 'running-config is saved to startup-config', f: d => IOS.saved(d) || 'startup-config differs from running-config' }],
+    hints: ['vlan 50 → name Guest.', 'Back in privileged mode (#): write memory or copy running-config startup-config.'],
+    solution: ['enable', 'conf t', 'vlan 50', 'name Guest', 'end', 'write memory'] },
+  { id: 'trunk', lvl: 'Intermediate', title: 'Build a trunk to the next switch',
+    story: 'Gi0/1 dhaan neighbour switch-ku pogura link. Adhai trunk-ah maathunga. Native VLAN 99, allowed VLANs 10, 20 and 99 mattum (ellaa VLAN-um poga koodaathu).',
+    topo: '[ SW1 ] Gi0/1 ════ trunk ════ [ SW2 ]', device: swSpec({ host: 'SW1', cabled: ['Gi0/1'], init: d => { setV(d, 10, 'Sales'); setV(d, 20, 'Engineering'); setV(d, 99, 'Native'); } }),
+    checks: [{ t: 'Gi0/1 is a trunk port', f: d => iface(d, 'Gi0/1').swMode === 'trunk' }, { t: 'Native VLAN is 99', f: d => iface(d, 'Gi0/1').trunkNative === 99 }, { t: 'Allowed VLANs are exactly 10, 20, 99', f: d => { const a = iface(d, 'Gi0/1').trunkAllowed; return (a && a.join() === '10,20,99') || 'allowed: ' + (a ? a.join(',') : 'all'); } }],
+    hints: ['switchport mode trunk first.', 'switchport trunk native vlan 99, then switchport trunk allowed vlan 10,20,99. Verify: show interfaces trunk.'],
+    solution: ['enable', 'conf t', 'interface gi0/1', 'switchport mode trunk', 'switchport trunk native vlan 99', 'switchport trunk allowed vlan 10,20,99', 'end', 'show interfaces trunk'] },
+  { id: 'portsec', lvl: 'Intermediate', title: 'Port security on a user port',
+    story: 'Fa0/2-la oru Sales PC connect aagum. Adhu access port (VLAN 10), maximum 2 MAC addresses, sticky learning on, violation aanaal port shut aagaama restrict mode. (Order-la oru trap irukku: port-security-ku mudhal mode set pannanum.)',
+    topo: 'PC ──── Fa0/2 [ SW1 ]', device: swSpec({ host: 'SW1', cabled: ['Fa0/2'], init: d => setV(d, 10, 'Sales') }),
+    checks: [{ t: 'Fa0/2 is an access port in VLAN 10', f: d => iface(d, 'Fa0/2').swMode === 'access' && iface(d, 'Fa0/2').accessVlan === 10 }, { t: 'Port security is enabled', f: d => iface(d, 'Fa0/2').ps.on }, { t: 'Maximum 2 MAC addresses', f: d => iface(d, 'Fa0/2').ps.max === 2 }, { t: 'Sticky MAC learning enabled', f: d => iface(d, 'Fa0/2').ps.sticky }, { t: 'Violation mode is restrict', f: d => iface(d, 'Fa0/2').ps.violation === 'restrict' }],
+    hints: ['If you see "Command rejected … dynamic port" you forgot switchport mode access.', 'switchport port-security, then maximum 2, mac-address sticky, violation restrict.'],
+    solution: ['enable', 'conf t', 'interface fa0/2', 'switchport mode access', 'switchport access vlan 10', 'switchport port-security', 'switchport port-security maximum 2', 'switchport port-security mac-address sticky', 'switchport port-security violation restrict', 'end', 'show port-security interface fa0/2'] },
+  { id: 'static', lvl: 'Intermediate', title: 'Static and default routes',
+    story: 'R1 already LAN and ISP side-ku configure aagiduchu. Remote network 172.16.0.0/16 ISP router (10.0.0.2) vazhiyaa poganum, mattha ellaa internet traffic-um (default route) adhe next hop-ku poganum.',
+    topo: 'LAN 192.168.1.0/24 ── [ R1 ] ── 10.0.0.0/30 ── [ ISP 10.0.0.2 ] ── 172.16.0.0/16', device: rtSpec({ host: 'R1', reach: ['10.0.0.2', '172.16.5.5'], init: d => { setIp(d, 'Gi0/0', '192.168.1.1', '255.255.255.0'); setIp(d, 'Gi0/1', '10.0.0.1', '255.255.255.252'); } }),
+    checks: [{ t: 'Static route 172.16.0.0/16 via 10.0.0.2', f: d => route(d, '172.16.0.0', '255.255.0.0', '10.0.0.2') }, { t: 'Default route 0.0.0.0/0 via 10.0.0.2', f: d => route(d, '0.0.0.0', '0.0.0.0', '10.0.0.2') }],
+    hints: ['ip route <network> <mask> <next-hop>. /16 = 255.255.0.0', 'Default route: ip route 0.0.0.0 0.0.0.0 10.0.0.2. Test with ping 172.16.5.5 and show ip route.'],
+    solution: ['enable', 'conf t', 'ip route 172.16.0.0 255.255.0.0 10.0.0.2', 'ip route 0.0.0.0 0.0.0.0 10.0.0.2', 'end', 'show ip route', 'ping 172.16.5.5'] },
+  { id: 'ssh', lvl: 'Intermediate', title: 'Replace Telnet with SSH',
+    story: 'Telnet-la password clear text-ah pogum. SSH setup pannunga: domain name netprep.local, RSA key 1024 bits, local user admin (secret Adm1n), SSH version 2, vty 0-15 la local login and SSH mattum. (Order important: domain name illaama key generate aagaadhu.)',
+    topo: 'Admin ── SSH ── [ SW1 ]', device: swSpec({ host: 'SW1', cabled: ['Fa0/1'] }),
+    checks: [{ t: 'Domain name is netprep.local', f: d => d.cfg.domainName === 'netprep.local' }, { t: 'RSA key of 1024 bits exists', f: d => d.cfg.rsa === 1024 || 'rsa bits: ' + d.cfg.rsa }, { t: 'Local user admin with secret Adm1n', f: d => (d.cfg.users.admin || {}).kind === 'secret' && d.cfg.users.admin.pw === 'Adm1n' }, { t: 'SSH version 2 enabled', f: d => d.cfg.sshVer === 2 || 'SSH v2 not enabled (needs RSA 768+ bits first)' }, { t: 'VTY 0-15: login local and transport input ssh', f: d => IOS.vtyCovers(d, 15).some(l => l.login === 'local' && l.transport === 'ssh') || 'vty lines not correct' }],
+    hints: ['ip domain-name first, then crypto key generate rsa (answer 1024 when asked for bits).', 'username admin secret Adm1n, ip ssh version 2, then line vty 0 15 → login local → transport input ssh.'],
+    solution: ['enable', 'conf t', 'ip domain-name netprep.local', 'crypto key generate rsa modulus 1024', 'username admin secret Adm1n', 'ip ssh version 2', 'line vty 0 15', 'login local', 'transport input ssh'] },
+  { id: 'dhcp', lvl: 'Intermediate', title: 'Router as a DHCP server',
+    story: 'Gi0/0 (192.168.10.1/24) LAN-ku serve pannudhu. .1 to .10 servers-ku reserve pannanum (exclude). Pool name LAN10: network 192.168.10.0/24, default gateway 192.168.10.1, DNS 8.8.8.8.',
+    topo: 'PCs (DHCP) ── [ R1 Gi0/0 ]', device: rtSpec({ host: 'R1', init: d => setIp(d, 'Gi0/0', '192.168.10.1', '255.255.255.0') }),
+    checks: [{ t: 'Excluded range 192.168.10.1 - 192.168.10.10', f: d => d.cfg.dhcp.excluded.some(([a, b]) => a === '192.168.10.1' && b === '192.168.10.10') }, { t: 'Pool LAN10 network 192.168.10.0 255.255.255.0', f: d => { const p = d.cfg.dhcp.pools.LAN10; return (p && p.network === '192.168.10.0' && p.mask === '255.255.255.0') || 'pool LAN10 network missing'; } }, { t: 'Default router 192.168.10.1', f: d => (d.cfg.dhcp.pools.LAN10 || {}).router === '192.168.10.1' }, { t: 'DNS server 8.8.8.8', f: d => ((d.cfg.dhcp.pools.LAN10 || {}).dns || []).includes('8.8.8.8') }],
+    hints: ['Exclusions are global: ip dhcp excluded-address 192.168.10.1 192.168.10.10.', 'ip dhcp pool LAN10 → network … → default-router … → dns-server …'],
+    solution: ['enable', 'conf t', 'ip dhcp excluded-address 192.168.10.1 192.168.10.10', 'ip dhcp pool LAN10', 'network 192.168.10.0 255.255.255.0', 'default-router 192.168.10.1', 'dns-server 8.8.8.8'] },
+  { id: 'roas', lvl: 'Intermediate', title: 'Router-on-a-stick (inter-VLAN routing)',
+    story: 'Oru router port, rendu VLAN. Gi0/0 switch-oda trunk-ku connect aagiruku. Physical Gi0/0-ai up pannunga (IP vendaam), subinterface Gi0/0.10 (VLAN 10, 192.168.10.1/24) and Gi0/0.20 (VLAN 20, 192.168.20.1/24) create pannunga.',
+    topo: '[ R1 ] Gi0/0 ═ trunk ═ [ SW ]  VLAN 10 / VLAN 20', device: rtSpec({ host: 'R1' }),
+    checks: [{ t: 'Physical Gi0/0 is up and has no IP address', f: d => !iface(d, 'Gi0/0').shut && !iface(d, 'Gi0/0').ip || 'Gi0/0 must be no shutdown without an IP' }, { t: 'Gi0/0.10: dot1q 10, 192.168.10.1/24', f: d => { const i = iface(d, 'Gi0/0.10'); return (i && i.encap === '10' && i.ip === '192.168.10.1' && i.mask === '255.255.255.0') || 'Gi0/0.10 not configured'; } }, { t: 'Gi0/0.20: dot1q 20, 192.168.20.1/24', f: d => { const i = iface(d, 'Gi0/0.20'); return (i && i.encap === '20' && i.ip === '192.168.20.1' && i.mask === '255.255.255.0') || 'Gi0/0.20 not configured'; } }],
+    hints: ['interface gi0/0.10 creates a subinterface. Set encapsulation first.', 'encapsulation dot1q 10, then ip address 192.168.10.1 255.255.255.0.'],
+    solution: ['enable', 'conf t', 'interface gi0/0', 'no shutdown', 'exit', 'interface gi0/0.10', 'encapsulation dot1q 10', 'ip address 192.168.10.1 255.255.255.0', 'exit', 'interface gi0/0.20', 'encapsulation dot1q 20', 'ip address 192.168.20.1 255.255.255.0', 'end', 'show ip interface brief'] },
+  { id: 'acl-std', lvl: 'Advanced', title: 'Standard ACL: block one host',
+    story: 'LAN-la host 192.168.1.50 internet-ku poga koodaathu, mattha ellaarum pogalaam. Named standard ACL BLOCK50 create panni Gi0/1-la (ISP side) outbound apply pannunga. Last-la permit any marakkaatheenga (implicit deny irukku).',
+    topo: 'LAN ── Gi0/0 [ R1 ] Gi0/1 ── ISP', device: rtSpec({ host: 'R1', init: d => { setIp(d, 'Gi0/0', '192.168.1.1', '255.255.255.0'); setIp(d, 'Gi0/1', '10.0.0.1', '255.255.255.252'); } }),
+    checks: [{ t: 'ACL BLOCK50 first rule: deny host 192.168.1.50', f: d => rules(d, 'BLOCK50')[0] === 'deny host 192.168.1.50' || 'first rule is: ' + (rules(d, 'BLOCK50')[0] || 'none') }, { t: 'ACL BLOCK50 has permit any after it', f: d => rules(d, 'BLOCK50')[1] === 'permit any' }, { t: 'BLOCK50 applied outbound on Gi0/1', f: d => iface(d, 'Gi0/1').aclOut === 'BLOCK50' || 'Gi0/1 out ACL: ' + (iface(d, 'Gi0/1').aclOut || 'none') }],
+    hints: ['ip access-list standard BLOCK50 enters the ACL sub-mode.', 'deny host 192.168.1.50, permit any, exit, then under Gi0/1: ip access-group BLOCK50 out.'],
+    solution: ['enable', 'conf t', 'ip access-list standard BLOCK50', 'deny host 192.168.1.50', 'permit any', 'exit', 'interface gi0/1', 'ip access-group BLOCK50 out', 'end', 'show access-lists'] },
+  { id: 'acl-ext', lvl: 'Advanced', title: 'Extended ACL: protect a web server',
+    story: 'DMZ-la web server 172.16.0.10. LAN 192.168.1.0/24 la irundhu adhukku HTTP (tcp 80) vara koodaathu, mattha traffic ellam allow. Numbered ACL 110 use pannunga, LAN interface Gi0/0 inbound apply pannunga.',
+    topo: 'LAN ── Gi0/0 [ R1 ] Gi0/1 ── DMZ 172.16.0.10', device: rtSpec({ host: 'R1', init: d => { setIp(d, 'Gi0/0', '192.168.1.1', '255.255.255.0'); setIp(d, 'Gi0/1', '172.16.0.1', '255.255.255.0'); } }),
+    checks: [{ t: 'ACL 110: deny tcp 192.168.1.0 0.0.0.255 host 172.16.0.10 eq 80', f: d => rules(d, '110')[0] === 'deny tcp 192.168.1.0 0.0.0.255 host 172.16.0.10 eq 80' || 'first rule is: ' + (rules(d, '110')[0] || 'none') }, { t: 'ACL 110: permit ip any any as the last rule', f: d => rules(d, '110')[1] === 'permit ip any any' }, { t: 'ACL 110 applied inbound on Gi0/0', f: d => iface(d, 'Gi0/0').aclIn === '110' }],
+    hints: ['Extended syntax: access-list 110 deny tcp <src> <wildcard> host <dst> eq 80  (eq www also works).', 'Apply near the source: interface gi0/0 → ip access-group 110 in.'],
+    solution: ['enable', 'conf t', 'access-list 110 deny tcp 192.168.1.0 0.0.0.255 host 172.16.0.10 eq 80', 'access-list 110 permit ip any any', 'interface gi0/0', 'ip access-group 110 in', 'end', 'show access-lists'] },
+  { id: 'ospf', lvl: 'Advanced', title: 'Single-area OSPF',
+    story: 'R1 OSPF area 0 la serkkanum. Process 1, router-id 1.1.1.1. Gi0/0 (10.1.1.1/30, link to R2) and Gi0/1 (192.168.1.1/24, LAN) rendu network-um advertise pannunga. LAN-la OSPF hello thevai illa, adhanaala Gi0/1 passive pannunga.',
+    topo: 'LAN 192.168.1.0/24 ── Gi0/1 [ R1 ] Gi0/0 ── 10.1.1.0/30 ── [ R2 ]', device: rtSpec({ host: 'R1', init: d => { setIp(d, 'Gi0/0', '10.1.1.1', '255.255.255.252'); setIp(d, 'Gi0/1', '192.168.1.1', '255.255.255.0'); } }),
+    checks: [{ t: 'OSPF process 1 with router-id 1.1.1.1', f: d => (d.cfg.ospf[1] || {}).rid === '1.1.1.1' || 'router-id missing' }, { t: 'network 10.1.1.0 0.0.0.3 area 0', f: d => ((d.cfg.ospf[1] || { networks: [] }).networks).some(n => n.ip === '10.1.1.0' && n.wild === '0.0.0.3' && n.area === '0') }, { t: 'network 192.168.1.0 0.0.0.255 area 0', f: d => ((d.cfg.ospf[1] || { networks: [] }).networks).some(n => n.ip === '192.168.1.0' && n.wild === '0.0.0.255' && n.area === '0') }, { t: 'Gi0/1 is a passive interface', f: d => ((d.cfg.ospf[1] || { passive: [] }).passive).includes('Gi0/1') }],
+    hints: ['OSPF uses wildcard masks: /30 → 0.0.0.3, /24 → 0.0.0.255.', 'router ospf 1 → router-id 1.1.1.1 → network … area 0 → passive-interface gi0/1. Verify with show ip protocols.'],
+    solution: ['enable', 'conf t', 'router ospf 1', 'router-id 1.1.1.1', 'network 10.1.1.0 0.0.0.3 area 0', 'network 192.168.1.0 0.0.0.255 area 0', 'passive-interface gi0/1', 'end', 'show ip protocols'] },
+  { id: 'fix-sw', lvl: 'Advanced', title: 'Troubleshoot: three dead PC ports',
+    story: 'Helpdesk: Fa0/5, Fa0/6, Fa0/7-la irukkira PC-kku network illa. Moonum VLAN 10 (Sales) access ports-ah irukkanum. show running-config and show interfaces status paatthu problem kandupidichi fix pannunga.',
+    topo: '3 PCs → Fa0/5, Fa0/6, Fa0/7 [ SW1 ]', device: swSpec({ host: 'SW1', cabled: ['Fa0/5', 'Fa0/6', 'Fa0/7'], saved: true, init: d => { setV(d, 10, 'Sales'); const a = iface(d, 'Fa0/5'); a.swMode = 'access'; a.accessVlan = 10; a.shut = true; const b = iface(d, 'Fa0/6'); b.swMode = 'access'; b.accessVlan = 99; const c = iface(d, 'Fa0/7'); c.swMode = 'trunk'; } }),
+    checks: [{ t: 'Fa0/5 is up (not shutdown) in VLAN 10', f: d => (!iface(d, 'Fa0/5').shut && iface(d, 'Fa0/5').accessVlan === 10) || 'Fa0/5: ' + (iface(d, 'Fa0/5').shut ? 'shutdown' : 'up') }, { t: 'Fa0/6 is an access port in VLAN 10', f: d => iface(d, 'Fa0/6').swMode === 'access' && iface(d, 'Fa0/6').accessVlan === 10 || 'Fa0/6 vlan: ' + iface(d, 'Fa0/6').accessVlan }, { t: 'Fa0/7 is an access port in VLAN 10', f: d => iface(d, 'Fa0/7').swMode === 'access' && iface(d, 'Fa0/7').accessVlan === 10 || 'Fa0/7 mode: ' + iface(d, 'Fa0/7').swMode }, { t: 'Fix is saved to startup-config', f: d => IOS.saved(d) }],
+    hints: ['show interfaces status: look for "disabled" and VLAN/trunk columns.', 'Fa0/5: no shutdown. Fa0/6: access vlan 10. Fa0/7: switchport mode access + access vlan 10. Then save.'],
+    solution: ['enable', 'conf t', 'interface fa0/5', 'no shutdown', 'exit', 'interface fa0/6', 'switchport access vlan 10', 'exit', 'interface fa0/7', 'switchport mode access', 'switchport access vlan 10', 'end', 'write memory'] },
+  { id: 'fix-rt', lvl: 'Advanced', title: 'Troubleshoot: router LAN not working',
+    story: 'R1 Gi0/0 192.168.50.1/24 LAN gateway-ah irukkanum, Gi0/1 10.9.9.1/30. PCs gateway-ai ping panna mudiyala. show ip interface brief and show running-config use panni fix pannunga.',
+    topo: 'LAN ── Gi0/0 [ R1 ] Gi0/1 ── ISP', device: rtSpec({ host: 'R1', init: d => { setIp(d, 'Gi0/0', '192.168.50.1', '255.255.255.128', true); setIp(d, 'Gi0/1', '10.9.9.1', '255.255.255.252'); } }),
+    checks: [{ t: 'Gi0/0 is 192.168.50.1 with mask 255.255.255.0', f: d => iface(d, 'Gi0/0').ip === '192.168.50.1' && iface(d, 'Gi0/0').mask === '255.255.255.0' || 'mask is ' + iface(d, 'Gi0/0').mask }, { t: 'Gi0/0 is up/up', f: d => IOS.isUp(d, 'Gi0/0') || 'Gi0/0 is ' + IOS.linkState(d, 'Gi0/0')[0] }, { t: 'Gi0/1 still 10.9.9.1/30 and up', f: d => iface(d, 'Gi0/1').ip === '10.9.9.1' && IOS.isUp(d, 'Gi0/1') }],
+    hints: ['show ip interface brief shows administratively down. Also check the mask in show running-config.', 'interface gi0/0 → ip address 192.168.50.1 255.255.255.0 → no shutdown.'],
+    solution: ['enable', 'show ip interface brief', 'conf t', 'interface gi0/0', 'ip address 192.168.50.1 255.255.255.0', 'no shutdown', 'end', 'show ip interface brief'] }
+];
+
+/* ===== UI ===== */
+(function () {
+  if (typeof document === 'undefined') return;
+  const $ = id => document.getElementById(id);
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) { } } };
+  const jget = (k, d) => { try { return JSON.parse(store.get(k)) ?? d; } catch (_) { return d; } };
+  let user = 'guest', uname = 'Guest';
+  try { const cur = store.get('ccnaCur'), us = jget('ccnaUsers', {}); if (cur && us[cur]) { user = cur; uname = us[cur].name; } } catch (_) { }
+  const PK = () => 'termProg:' + user;
+  let prog = jget(PK(), {});
+  let cur = null, dev = null, hist = [], hi = 0, hintsUsed = 0, solShown = false;
+
+  function esc(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+  function print(text, cls) { const sc = $('scroll'); const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text === '' ? '\u00a0' : text; sc.appendChild(d); sc.scrollTop = sc.scrollHeight; }
+  function setPrompt() { $('pr').textContent = IOS.prompt(dev); }
+  function submitLine(line) {
+    const pr = IOS.prompt(dev);
+    print(pr + line, 'p'); if (line.trim() && !dev.pending) { hist.push(line); hi = hist.length; }
+    const out = IOS.exec(dev, line);
+    out.forEach(l => String(l).split('\n').forEach(x => print(x, /^%|^\s*\^$|rejected|^Please/.test(x) ? 'e' : '')));
+    setPrompt(); return out;
+  }
+  function renderChips() {
+    const done = Object.values(prog).filter(p => p.st).length; $('prog').textContent = 'Solved ' + done + ' / ' + SCENARIOS.length; $('who').textContent = '👤 ' + uname;
+    let html = '', last = '';
+    SCENARIOS.forEach(s => { if (s.lvl !== last) { html += '<span class="lvl">' + s.lvl + '</span>'; last = s.lvl; } const p = prog[s.id]; html += '<button class="chip' + (cur && cur.id === s.id ? ' on' : '') + '" data-id="' + s.id + '">' + esc(s.title.split(':')[0].length < 34 ? s.title : s.title.slice(0, 32) + '…') + '<span class="st">' + (p ? (p.st === 'solved' ? '✅' : '☑️') : '') + '</span></button>'; });
+    $('chips').innerHTML = html;
+    const on = $('chips').querySelector('.chip.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (_) { } }
+  }
+  function renderChecks(res) {
+    $('chk').innerHTML = cur.checks.map((c, i) => { const r = res && res[i]; return '<li class="' + (r ? (r.ok ? 'ok' : 'no') : '') + '"><span class="ic">' + (r ? (r.ok ? '✅' : '❌') : '⬜') + '</span><span>' + esc(c.t) + (r && !r.ok && r.msg ? '<small>' + esc(r.msg) + '</small>' : '') + '</span></li>'; }).join('');
+  }
+  function load(id) {
+    cur = SCENARIOS.find(s => s.id === id) || SCENARIOS[0]; dev = IOS.makeDevice(cur.device); hist = []; hi = 0; hintsUsed = 0; solShown = false;
+    $('lv').textContent = cur.lvl; $('lv').className = 'lv ' + cur.lvl; $('ttl').textContent = cur.title; $('story').textContent = cur.story; $('topo').textContent = cur.topo;
+    $('hintBox').innerHTML = ''; $('result').innerHTML = ''; $('solBox').innerHTML = ''; $('scroll').innerHTML = ''; $('devname').textContent = cur.device.type === 'router' ? 'Router console' : 'Switch console';
+    renderChecks(null); renderChips(); print('Simulated Cisco IOS – ' + (cur.device.type === 'router' ? 'router' : 'switch') + '. Type ? for help.', 'n'); print('', ''); setPrompt(); location.hash = cur.id; $('inp').focus();
+  }
+  function runChecks() {
+    const res = cur.checks.map(c => { let r; try { r = c.f(dev.cfg ? dev : dev); } catch (e) { r = 'check error: ' + e.message; } return r === true ? { ok: true } : { ok: false, msg: typeof r === 'string' ? r : '' }; });
+    renderChecks(res); const n = res.filter(r => r.ok).length, all = n === res.length;
+    if (all) {
+      const st = solShown ? 'sol' : hintsUsed ? 'help' : 'solved', old = prog[cur.id];
+      const rank = { solved: 3, help: 2, sol: 1 }; if (!old || rank[st] > rank[old.st]) prog[cur.id] = { st, hints: hintsUsed, t: Date.now() };
+      store.set(PK(), JSON.stringify(prog)); renderChips();
+      const idx = SCENARIOS.indexOf(cur), nx = SCENARIOS[idx + 1];
+      $('result').innerHTML = '<div class="msg good">🎉 All ' + res.length + ' checks passed' + (st === 'solved' ? ' – no hints used!' : st === 'help' ? ' (with ' + hintsUsed + ' hint(s)).' : ' (after viewing the solution – try again later without it).') + (nx ? ' <button class="btn sm" id="nxt" style="margin-left:8px">Next: ' + esc(nx.title.split(':')[0]) + ' →</button>' : ' You finished every scenario!') + '</div>';
+      if (nx) $('nxt').onclick = () => load(nx.id);
+    } else $('result').innerHTML = '<div class="msg bad">' + n + ' / ' + res.length + ' checks passed. Fix the ❌ items and run again. (Config is checked on the final state, so any correct command order works.)</div>';
+  }
+  $('run').onclick = runChecks;
+  $('hint').onclick = () => { if (hintsUsed >= cur.hints.length) { $('hintBox').innerHTML += '<div class="msg warn">No more hints. Try the Solution button if you are stuck.</div>'; return; } hintsUsed++; $('hintBox').innerHTML += '<div class="msg info">💡 Hint ' + hintsUsed + '/' + cur.hints.length + ': ' + esc(cur.hints[hintsUsed - 1]) + '</div>'; };
+  $('sol').onclick = () => { if (!solShown && !confirm('Solution paathaa indha scenario "solved with solution" nu mark aagum. Paakkanuma?')) return; solShown = true; $('solBox').innerHTML = '<div class="sol">' + esc(cur.solution.join('\n')) + '</div>'; };
+  $('reset').onclick = () => { if (confirm('Device-ai fresh ah reset pannanuma? Type pannina ellam poidum.')) load(cur.id); };
+  $('chips').onclick = e => { const b = e.target.closest('[data-id]'); if (b) load(b.dataset.id); };
+  $('term').onclick = () => { if (!getSelection().toString()) $('inp').focus(); };
+  $('bCls').onclick = () => { $('scroll').innerHTML = ''; $('inp').focus(); };
+  $('bTab').onclick = () => { const r = IOS.tab(dev, $('inp').value); if (r !== null) $('inp').value = r; $('inp').focus(); };
+  $('bQ').onclick = () => { const l = $('inp').value; submitLine(l + (l && !/\s$/.test(l) ? '' : '') + '?'); $('inp').value = l; $('inp').focus(); };
+  $('bUp').onclick = () => { if (hi > 0) { hi--; $('inp').value = hist[hi]; } $('inp').focus(); };
+  $('inp').addEventListener('keydown', e => {
+    const inp = $('inp');
+    if (e.key === 'Enter') { const l = inp.value; inp.value = ''; submitLine(l); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) { hi--; inp.value = hist[hi]; } }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); if (hi < hist.length - 1) { hi++; inp.value = hist[hi]; } else { hi = hist.length; inp.value = ''; } }
+    else if (e.key === 'Tab') { e.preventDefault(); const r = IOS.tab(dev, inp.value); if (r !== null) inp.value = r; }
+    else if (e.key === '?' ) { e.preventDefault(); const l = inp.value; submitLine(l + '?'); }
+    else if (e.ctrlKey && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); if (/config/.test(IOS.prompt(dev))) submitLine('end'); }
+    else if (e.ctrlKey && (e.key === 'c' || e.key === 'C')) { e.preventDefault(); print(IOS.prompt(dev) + inp.value + '^C', 'p'); inp.value = ''; dev.pending = null; setPrompt(); }
+    else if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); $('scroll').innerHTML = ''; }
+  });
+  window.__LAB = { load, runChecks, submitLine, get dev() { return dev; }, get cur() { return cur; }, SCENARIOS, IOS, get prog() { return prog; } };
+  load((location.hash || '').slice(1) || SCENARIOS[0].id);
+})();
+</script>
+</body>
+</html>

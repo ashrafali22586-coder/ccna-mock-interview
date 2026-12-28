@@ -11,6 +11,7 @@ const SUITES = [
   { name: 'ui-subnetting', page: 'subnetting.html', file: 'subnetting.ui.js' },
   { name: 'ui-exam', page: 'ccna-exam.html', file: 'exam.ui.js' },
   { name: 'ui-scenarios', page: 'scenarios.html', file: 'scenarios.ui.js' },
+  { name: 'ui-terminal', page: 'terminal-lab.html', file: 'terminal.ui.js' },
   { name: 'ui-notes-html', page: 'study/CCNA-Networking-Notes.html', file: 'notes.ui.js' },
   { name: 'ui-notes-html-dark', page: 'study/CCNA-Networking-Notes.html', file: 'notes.ui.js', dark: true },
   { name: 'ui-flashcards', page: 'study/CCNA-Flashcards.html', file: 'flash.ui.js' },

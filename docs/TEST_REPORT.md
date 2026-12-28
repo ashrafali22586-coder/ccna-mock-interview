@@ -1,18 +1,19 @@
 # Test Report — NetPrep CCNA Practice Suite
 
-Generated: 2026-12-28 13:56 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
+Generated: 2026-12-28 14:23 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
 
-**Overall: 284/285 checks passed** ❌
+**Overall: 424/433 checks passed** ❌
 
 ## Summary
 
 | Layer | Suite | Passed | Status |
 |---|---|---|---|
-| Deployment / "backend" (HTTP) | deployed-site | 21/22 | ❌ 1 failing |
+| Deployment / "backend" (HTTP) | deployed-site | 16/25 | ❌ 9 failing |
 | Logic & data (Node) | exam-bank | 23/23 | ✅ pass |
 | Logic & data (Node) | interview-logic | 15/15 | ✅ pass |
 | Logic & data (Node) | lab-logic | 12/12 | ✅ pass |
 | Logic & data (Node) | subnetting-logic | 12/12 | ✅ pass |
+| Logic & data (Node) | terminal-engine | 104/104 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-exam | 54/54 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-flashcards-dark | 21/21 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-flashcards | 21/21 | ✅ pass |
@@ -21,6 +22,7 @@ Generated: 2026-12-28 13:56 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
 | Frontend UI (headless Chrome) | ui-notes-html | 14/14 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-scenarios | 25/25 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-subnetting | 21/21 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-terminal | 41/41 | ✅ pass |
 
 ## What "backend" means here
 
@@ -42,32 +44,35 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 
 ## Detailed results
 
-### deployed-site — 21/22
+### deployed-site — 16/25
 
 | # | Test | Result |
 |---|---|---|
 | 1 | GET / → 200 text/html | ✅ |
-| 2 | GET / body is identical to local index.html (deployed = committed) | ✅ |
+| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162027B (host may be serving an older commit, or local changes are not pushed yet) |
 | 3 | GET / contains page marker "NetPrep" and a <title> | ✅ |
 | 4 | GET /index.html → 200 text/html | ✅ |
-| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ✅ |
+| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162027B (host may be serving an older commit, or local changes are not pushed yet) |
 | 6 | GET /index.html contains page marker "NetPrep" and a <title> | ✅ |
 | 7 | GET /subnetting.html → 200 text/html | ✅ |
-| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ✅ |
+| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ❌ deployed 38631B ≠ local 38693B (host may be serving an older commit, or local changes are not pushed yet) |
 | 9 | GET /subnetting.html contains page marker "Subnetting" and a <title> | ✅ |
 | 10 | GET /ccna-exam.html → 200 text/html | ✅ |
-| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 109604B ≠ local 122163B (host may be serving an older commit, or local changes are not pushed yet) |
+| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 122163B ≠ local 122225B (host may be serving an older commit, or local changes are not pushed yet) |
 | 12 | GET /ccna-exam.html contains page marker "CCNA" and a <title> | ✅ |
 | 13 | GET /scenarios.html → 200 text/html | ✅ |
-| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ✅ |
+| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ❌ deployed 52430B ≠ local 52492B (host may be serving an older commit, or local changes are not pushed yet) |
 | 15 | GET /scenarios.html contains page marker "Scenario Lab" and a <title> | ✅ |
-| 16 | unknown path returns 404 (not a soft 200) | ✅ |
-| 17 | HEAD request works | ✅ |
-| 18 | served over HTTPS | ✅ |
-| 19 | response time under 5 s for each page (warm) | ✅ |
-| 20 | every relative link between pages resolves to a 200 | ✅ |
-| 21 | no server API exists: /api, /api/questions return 404 (documented as static-only) | ✅ |
-| 22 | only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs | ✅ |
+| 16 | GET /terminal-lab.html → 200 text/html | ❌ status 404 |
+| 17 | GET /terminal-lab.html body is identical to local terminal-lab.html (deployed = committed) | ❌ deployed 10B ≠ local 84730B (host may be serving an older commit, or local changes are not pushed yet) |
+| 18 | GET /terminal-lab.html contains page marker "Terminal Lab" and a <title> | ❌ marker/title missing |
+| 19 | unknown path returns 404 (not a soft 200) | ✅ |
+| 20 | HEAD request works | ✅ |
+| 21 | served over HTTPS | ✅ |
+| 22 | response time under 5 s for each page (warm) | ✅ |
+| 23 | every relative link between pages resolves to a 200 | ❌ terminal-lab.html → 404 |
+| 24 | no server API exists: /api, /api/questions return 404 (documented as static-only) | ✅ |
+| 25 | only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs | ✅ |
 
 ### exam-bank — 23/23
 
@@ -150,6 +155,115 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 10 | nthSubnet: N-th subnet network = (N-1) x block size | ✅ |
 | 11 | binary / decimal converters are exact (all 256 values) | ✅ |
 | 12 | mask helpers: /0../32 masks round-trip | ✅ |
+
+### terminal-engine — 104/104
+
+| # | Test | Result |
+|---|---|---|
+| 1 | 18 scenarios in 3 levels, unique ids, every one has story, topology, checks, 2 hints and a solution | ✅ |
+| 2 | [hostname] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 3 | [hostname] the written solution passes ALL 4 checks with no error line | ✅ |
+| 4 | [hostname] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 5 | [lines] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 6 | [lines] the written solution passes ALL 3 checks with no error line | ✅ |
+| 7 | [lines] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 8 | [svi] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 9 | [svi] the written solution passes ALL 3 checks with no error line | ✅ |
+| 10 | [svi] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 11 | [vlans] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 12 | [vlans] the written solution passes ALL 3 checks with no error line | ✅ |
+| 13 | [vlans] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 14 | [access] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 15 | [access] the written solution passes ALL 3 checks with no error line | ✅ |
+| 16 | [access] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 17 | [router-ip] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 18 | [router-ip] the written solution passes ALL 3 checks with no error line | ✅ |
+| 19 | [router-ip] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 20 | [save] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 21 | [save] the written solution passes ALL 2 checks with no error line | ✅ |
+| 22 | [save] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 23 | [trunk] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 24 | [trunk] the written solution passes ALL 3 checks with no error line | ✅ |
+| 25 | [trunk] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 26 | [portsec] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 27 | [portsec] the written solution passes ALL 5 checks with no error line | ✅ |
+| 28 | [portsec] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 29 | [static] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 30 | [static] the written solution passes ALL 2 checks with no error line | ✅ |
+| 31 | [static] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 32 | [ssh] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 33 | [ssh] the written solution passes ALL 5 checks with no error line | ✅ |
+| 34 | [ssh] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 35 | [dhcp] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 36 | [dhcp] the written solution passes ALL 4 checks with no error line | ✅ |
+| 37 | [dhcp] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 38 | [roas] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 39 | [roas] the written solution passes ALL 3 checks with no error line | ✅ |
+| 40 | [roas] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 41 | [acl-std] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 42 | [acl-std] the written solution passes ALL 3 checks with no error line | ✅ |
+| 43 | [acl-std] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 44 | [acl-ext] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 45 | [acl-ext] the written solution passes ALL 3 checks with no error line | ✅ |
+| 46 | [acl-ext] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 47 | [ospf] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 48 | [ospf] the written solution passes ALL 4 checks with no error line | ✅ |
+| 49 | [ospf] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 50 | [fix-sw] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 51 | [fix-sw] the written solution passes ALL 4 checks with no error line | ✅ |
+| 52 | [fix-sw] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 53 | [fix-rt] fresh device fails at least one check (tests are not vacuous) | ✅ |
+| 54 | [fix-rt] the written solution passes ALL 3 checks with no error line | ✅ |
+| 55 | [fix-rt] a wrong answer is detected: skipping the last config line fails a check | ✅ |
+| 56 | prompt changes with the mode: > # (config)# (config-if)# (config-line)# (config-vlan)# (config-router)# (dhcp-config)# (config-std-nacl)# | ✅ |
+| 57 | hostname change updates the prompt | ✅ |
+| 58 | exit/end: exit goes one level up, end jumps to #; Ctrl-Z style "end" works from deep modes | ✅ |
+| 59 | "do" runs privileged commands from config mode without leaving the mode | ✅ |
+| 60 | abbreviations work: conf t, int fa0/1, sh ip int br, sw mo acc, no sh | ✅ |
+| 61 | interface name forms: fa0/1, fastethernet0/1, Fa 0/1 style, gi0/1, g0/1, vlan 10, vlan10, lo0 | ✅ |
+| 62 | invalid command: caret under the first bad token + "% Invalid input detected" | ✅ |
+| 63 | incomplete command: "hostname", "ip route 10.0.0.0" and "show ip" say % Incomplete command. | ✅ |
+| 64 | ambiguous command is reported (e.g. "s" + "c" collisions in config-if) | ✅ |
+| 65 | commands from the wrong mode are rejected: show run in user mode, conf t in user mode, ip address in config mode | ✅ |
+| 66 | "no" prefix: no shutdown, no ip domain-lookup, no vlan, no ip route | ✅ |
+| 67 | blank line does nothing; unknown "no" target is invalid | ✅ |
+| 68 | "?" lists next keywords; "sh?" lists completions; "ip ?" shows route/ssh/dhcp | ✅ |
+| 69 | Tab completes unique prefixes and common prefixes | ✅ |
+| 70 | switchport access vlan auto-creates a missing VLAN with a message (like real IOS) | ✅ |
+| 71 | interface range: fa0/1 - 4, fa0/1-4, "fa0/1 , fa0/3" and out-of-range rejected | ✅ |
+| 72 | trunk allowed vlan: set, add, remove, all, none and compressed ranges in running-config | ✅ |
+| 73 | port-security needs access/trunk mode first: "Command rejected … dynamic port" | ✅ |
+| 74 | physical switch port refuses "ip address" (L2 port) but SVI accepts it | ✅ |
+| 75 | router port refuses switchport commands | ✅ |
+| 76 | show vlan brief lists VLANs with their ports; trunk ports are not listed under access VLANs | ✅ |
+| 77 | show interfaces trunk prints mode, native VLAN and allowed list | ✅ |
+| 78 | router interfaces start administratively down; no shutdown brings them up/up and prints %LINK / %LINEPROTO | ✅ |
+| 79 | ip address validation: bad mask, network/broadcast address ("Bad mask /24 for address …"), garbage | ✅ |
+| 80 | /30 and /31 and /32 style masks are accepted for host addresses | ✅ |
+| 81 | show ip interface brief reflects IP, method and status; Vlan1 is administratively down by default | ✅ |
+| 82 | an uncabled switch port shows down/down; a cabled port up/up; shutdown makes it administratively down | ✅ |
+| 83 | SVI comes up only when its VLAN exists and has an up port | ✅ |
+| 84 | subinterfaces: created only on routers with an existing parent; encapsulation only on subinterfaces | ✅ |
+| 85 | enable secret is stored hashed in running-config; enable password shows plain until service password-encryption | ✅ |
+| 86 | login before password prints the real IOS warning; with a password it does not | ✅ |
+| 87 | line vty ranges: 0 4 and 5 15 are separate blocks; invalid range rejected | ✅ |
+| 88 | banner motd: one-line form and multi-line form with delimiter | ✅ |
+| 89 | crypto key generate rsa needs a domain name; asks for modulus bits; SSH v2 needs >= 768 bits | ✅ |
+| 90 | usernames: secret is hashed, password plain; "no username" removes it | ✅ |
+| 91 | static routes appear in show ip route only when the next hop is reachable; default route sets the gateway of last resort | ✅ |
+| 92 | ip route validation: bad mask / next hop rejected; "no ip route" removes it | ✅ |
+| 93 | ping: replies for own interface IP and for scenario hosts that are routable; times out otherwise | ✅ |
+| 94 | DHCP: excluded-address (one and two arguments), pool sub-mode, show ip dhcp pool | ✅ |
+| 95 | ACLs: named standard/extended, numbered, rule normalisation (eq www = eq 80), sequence numbers, show access-lists | ✅ |
+| 96 | ACL errors: rule must start with permit/deny; extended rule needs a protocol; bad ACL number | ✅ |
+| 97 | ip access-group on an interface (in/out) shows in running-config | ✅ |
+| 98 | OSPF: router-id, network statements (wildcard validated), passive-interface, show ip protocols | ✅ |
+| 99 | startup-config: not present until saved; write memory / copy run start (with filename prompt) save it; later changes make it differ | ✅ |
+| 100 | output filters: \| include, \| exclude, \| begin, \| section work on show run | ✅ |
+| 101 | show running-config interface fa0/1 prints only that interface block | ✅ |
+| 102 | running-config shows non-default values only and ends with "end" | ✅ |
+| 103 | pending prompts: Ctrl-C style cancel is handled by the UI (engine keeps a pending prompt object), blank answers use defaults | ✅ |
+| 104 | engine robustness: 3000 random garbage/command-fragment lines never throw | ✅ |
 
 ### ui-exam — 54/54
 
@@ -391,3 +505,49 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 19 | lifetime "Solved" counter is persisted in localStorage | ✅ |
 | 20 | 1,000 random sums of the Mixed level generate without problems and are solvable by their own answers | ✅ |
 | 21 | no uncaught JavaScript errors during the run | ✅ |
+
+### ui-terminal — 41/41
+
+| # | Test | Result |
+|---|---|---|
+| 1 | page loads: 18 scenario chips in 3 level groups, first scenario shown, 4 requirements unchecked | ✅ |
+| 2 | typing a command echoes "prompt + command" and the prompt follows the mode (enable → conf t) | ✅ |
+| 3 | error line is styled red and has a caret under the bad token | ✅ |
+| 4 | Run checks with nothing done: 0/4 passed, every requirement ❌ and a red message | ✅ |
+| 5 | partial progress: hostname only → 1/4, that requirement turns green | ✅ |
+| 6 | Tab completes a command, Up arrow recalls history, Down clears | ✅ |
+| 7 | "?" shows help without running anything | ✅ |
+| 8 | Hint button reveals hints one by one, then says there are no more | ✅ |
+| 9 | finishing the scenario after using hints: all pass, saved as "solved with help", chip marked, Next button offered | ✅ |
+| 10 | Next button opens the next scenario with a fresh device (prompt reset, screen cleared) | ✅ |
+| 11 | Solution button reveals the commands and marks the attempt "solved with solution" | ✅ |
+| 12 | re-solving cleanly later upgrades the status (sol → solved), never downgrades | ✅ |
+| 13 | Reset lab wipes the device and terminal | ✅ |
+| 14 | switching scenario via chip loads that scenario; router scenario starts as "Router>" | ✅ |
+| 15 | multi-line prompts work in the UI: crypto key asks for bits, banner collects lines | ✅ |
+| 16 | Ctrl+Z jumps to privileged mode; Ctrl+C cancels a pending prompt; Ctrl+L clears | ✅ |
+| 17 | on-screen buttons (Tab / ? / Up / Clear) work for phones without those keys | ✅ |
+| 18 | Ctrl+Z / pending prompts do not leak between scenarios | ✅ |
+| 19 | [hostname] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅ | ✅ |
+| 20 | [lines] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 21 | [svi] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 22 | [vlans] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 23 | [access] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 24 | [router-ip] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 25 | [save] solve it only by typing into the terminal UI → Run checks → all 2 requirements ✅ | ✅ |
+| 26 | [trunk] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 27 | [portsec] solve it only by typing into the terminal UI → Run checks → all 5 requirements ✅ | ✅ |
+| 28 | [static] solve it only by typing into the terminal UI → Run checks → all 2 requirements ✅ | ✅ |
+| 29 | [ssh] solve it only by typing into the terminal UI → Run checks → all 5 requirements ✅ | ✅ |
+| 30 | [dhcp] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅ | ✅ |
+| 31 | [roas] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 32 | [acl-std] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 33 | [acl-ext] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 34 | [ospf] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅ | ✅ |
+| 35 | [fix-sw] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅ | ✅ |
+| 36 | [fix-rt] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅ | ✅ |
+| 37 | all 18 scenarios solved → progress shows 18 / 18 and last scenario says you finished | ✅ |
+| 38 | progress survives a reload (stored per user key) and guest key is used without login | ✅ |
+| 39 | page links: back to the other NetPrep pages | ✅ |
+| 40 | contrast audit (WCAG AA) of the whole page incl. terminal | ✅ |
+| 41 | no uncaught JavaScript errors during the run | ✅ |

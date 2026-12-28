@@ -1,0 +1,171 @@
+{
+  "suite": "ui-terminal",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "seconds": 1,
+  "results": [
+    {
+      "name": "page loads: 18 scenario chips in 3 level groups, first scenario shown, 4 requirements unchecked",
+      "ok": true
+    },
+    {
+      "name": "typing a command echoes \"prompt + command\" and the prompt follows the mode (enable → conf t)",
+      "ok": true
+    },
+    {
+      "name": "error line is styled red and has a caret under the bad token",
+      "ok": true
+    },
+    {
+      "name": "Run checks with nothing done: 0/4 passed, every requirement ❌ and a red message",
+      "ok": true
+    },
+    {
+      "name": "partial progress: hostname only → 1/4, that requirement turns green",
+      "ok": true
+    },
+    {
+      "name": "Tab completes a command, Up arrow recalls history, Down clears",
+      "ok": true
+    },
+    {
+      "name": "\"?\" shows help without running anything",
+      "ok": true
+    },
+    {
+      "name": "Hint button reveals hints one by one, then says there are no more",
+      "ok": true
+    },
+    {
+      "name": "finishing the scenario after using hints: all pass, saved as \"solved with help\", chip marked, Next button offered",
+      "ok": true
+    },
+    {
+      "name": "Next button opens the next scenario with a fresh device (prompt reset, screen cleared)",
+      "ok": true
+    },
+    {
+      "name": "Solution button reveals the commands and marks the attempt \"solved with solution\"",
+      "ok": true
+    },
+    {
+      "name": "re-solving cleanly later upgrades the status (sol → solved), never downgrades",
+      "ok": true
+    },
+    {
+      "name": "Reset lab wipes the device and terminal",
+      "ok": true
+    },
+    {
+      "name": "switching scenario via chip loads that scenario; router scenario starts as \"Router>\"",
+      "ok": true
+    },
+    {
+      "name": "multi-line prompts work in the UI: crypto key asks for bits, banner collects lines",
+      "ok": true
+    },
+    {
+      "name": "Ctrl+Z jumps to privileged mode; Ctrl+C cancels a pending prompt; Ctrl+L clears",
+      "ok": true
+    },
+    {
+      "name": "on-screen buttons (Tab / ? / Up / Clear) work for phones without those keys",
+      "ok": true
+    },
+    {
+      "name": "Ctrl+Z / pending prompts do not leak between scenarios",
+      "ok": true
+    },
+    {
+      "name": "[hostname] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[lines] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[svi] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[vlans] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[access] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[router-ip] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[save] solve it only by typing into the terminal UI → Run checks → all 2 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[trunk] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[portsec] solve it only by typing into the terminal UI → Run checks → all 5 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[static] solve it only by typing into the terminal UI → Run checks → all 2 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[ssh] solve it only by typing into the terminal UI → Run checks → all 5 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[dhcp] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[roas] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[acl-std] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[acl-ext] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[ospf] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[fix-sw] solve it only by typing into the terminal UI → Run checks → all 4 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "[fix-rt] solve it only by typing into the terminal UI → Run checks → all 3 requirements ✅",
+      "ok": true
+    },
+    {
+      "name": "all 18 scenarios solved → progress shows 18 / 18 and last scenario says you finished",
+      "ok": true
+    },
+    {
+      "name": "progress survives a reload (stored per user key) and guest key is used without login",
+      "ok": true
+    },
+    {
+      "name": "page links: back to the other NetPrep pages",
+      "ok": true
+    },
+    {
+      "name": "contrast audit (WCAG AA) of the whole page incl. terminal",
+      "ok": true
+    },
+    {
+      "name": "no uncaught JavaScript errors during the run",
+      "ok": true
+    }
+  ]
+}

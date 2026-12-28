@@ -10,6 +10,7 @@
 | GET/HEAD | `/subnetting.html` | Subnetting Lab |
 | GET/HEAD | `/ccna-exam.html` | CCNA Exam Prep |
 | GET/HEAD | `/scenarios.html` | Scenario Lab (worked examples, scenarios, activities) |
+| GET/HEAD | `/terminal-lab.html` | Terminal Lab (simulated Cisco IOS terminal, 18 scenarios) |
 | any | anything else | `404` (e.g. `/api`, `/api/questions` → 404) |
 
 Each of the four pages is one self-contained file (inline CSS and JS). The only external request is the optional Google Fonts stylesheet; without it system fonts are used.

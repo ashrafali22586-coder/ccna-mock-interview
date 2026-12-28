@@ -17,6 +17,21 @@ Tips: speak in full sentences — answers under 12 words score at most 2/10 and 
 - **Learn**: click bits to see binary ⇄ decimal, learn powers of 2, class ranges, CIDR → mask table, formulas and a worked example.
 - **Practice**: choose a level (Basic → Medium) or a specific sum type. Fill every box, press **Check** (or Enter). Use **Hint** or **Show solution** when stuck; **Next** (or Enter) for a new sum. Accepted formats: `/27` or `27`, extra spaces, binary without leading zeros.
 
+## Terminal Lab (terminal-lab.html)
+
+A simulated Cisco IOS terminal, in the style of LeetCode / HackerRank.
+
+1. Pick a scenario (18, grouped Beginner / Intermediate / Advanced) and read the story and the **Requirements** list.
+2. Type commands in the terminal like on a real switch/router: `enable`, `configure terminal`, `interface fa0/1`, `show running-config` …
+   Short forms work (`conf t`, `int g0/0`, `sh ip int br`), `?` lists options, **Tab** completes, **↑/↓** recall history, **Ctrl+Z** = `end`.
+   On a phone use the on-screen **Tab / ? / Prev / Clear** buttons.
+3. Press **Run checks**. Every requirement turns ✅ or ❌ (with what was found). Checks look at the *final device state*, so any correct command order and any abbreviation passes.
+4. Stuck? **Hint** (2 per scenario), then **Solution**. Status per scenario: ✅ solved, ☑️ solved with hint/solution. Re-solving without help upgrades it.
+5. **Reset lab** gives a fresh device.
+
+What is simulated: VLANs, access/trunk ports, SVIs, port-security, SSH (RSA keys, `ip ssh version 2` rules), lines and passwords, DHCP pools, static routes, subinterfaces, named/numbered ACLs, OSPF configuration, `show` commands and output filters. Real-IOS behaviours are kept on purpose (port-security rejected on a dynamic port, `Bad mask` on a network address, SSH v2 needs a 768-bit key, IP address refused on an L2 port).
+Not simulated: routing protocol adjacencies/traffic, `ping` only replies for your own interface IPs and for hosts named in the scenario that are reachable by your config, multi-device topologies. Progress is stored in this browser (per logged-in user from the Exam Prep page, otherwise "Guest").
+
 ## Scenario Lab (scenarios.html)
 
 - **Worked examples & sums** — nine cards (hosts, prefix for N hosts, same subnet?, wildcard mask, route summarisation, transfer time, OSPF cost, split a /24, IPv6 shortening). Read *idea → formula → solved example*, then do **Your turn**: Check (or Enter), **Show solution**, **Another sum →** as many times as you like. The badge shows how many you solved.
