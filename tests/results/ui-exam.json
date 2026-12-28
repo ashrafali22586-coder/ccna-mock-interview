@@ -1,8 +1,12 @@
 {
   "suite": "ui-exam",
-  "chrome": "Google Chrome 159.0.8154.108",
-  "seconds": 1,
+  "chrome": "Google Chrome 159.0.8154.113",
+  "seconds": 2,
   "results": [
+    {
+      "name": "login screen blocks the page until you sign in; bad PIN / name rejected",
+      "ok": true
+    },
     {
       "name": "dashboard: header stats, 4 tabs, Revise shown first",
       "ok": true
@@ -177,6 +181,38 @@
     },
     {
       "name": "navigation links point to existing pages",
+      "ok": true
+    },
+    {
+      "name": "per-login mixes: attempt 1 all new; attempts 2 and 3 have exactly 5-6 old questions, rest new; 25 unique per set",
+      "ok": true
+    },
+    {
+      "name": "wrong answers are brought back first as the old questions",
+      "ok": true
+    },
+    {
+      "name": "two different logins get different sets (not the same 25)",
+      "ok": true
+    },
+    {
+      "name": "progress is per user: best score of asha is not visible to ravi",
+      "ok": true
+    },
+    {
+      "name": "wrong PIN for an existing user is refused; right PIN logs in; names are case-insensitive",
+      "ok": true
+    },
+    {
+      "name": "login survives reload state: ccnaCur stored; logout clears it and shows login",
+      "ok": true
+    },
+    {
+      "name": "exam prefers unseen questions: 100 unique questions",
+      "ok": true
+    },
+    {
+      "name": "after all questions are seen the picker still fills 25 unique (oldest first, no crash)",
       "ok": true
     },
     {

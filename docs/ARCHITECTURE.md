@@ -31,7 +31,7 @@ Learn tab is interactive explanations. Practice tab: `G` has 17 generator object
 Two tabs. **Worked examples**: `EX` holds 9 generators; each card shows the idea, formula, a deterministic solved demo (`seeded()`), and an endless random "your turn" (`rnd`). Progress per type is kept in `labEx`. **Scenarios**: `buildQueue()` interleaves the 13 `SCEN` cases with 6 `ACTS` break activities (after every second scenario); one small state machine (`Q`) renders any ask kind (`mcq`, `fixed`, `tf`, `type`, `line`), gives instant feedback, and collects mistakes for the final review. The data and generators are DOM-free and wrapped in `/*DATA-START*/ … /*DATA-END*/` markers so Node tests can load them without a browser.
 
 ### ccna-exam.html — Exam Prep
-`QB` (175 questions) is tagged by domain. `buildSet(i)` selects a fixed domain mix for each of the 7 sets (no question repeats across sets). `buildExam()` samples 100 questions using the official domain weights. A single runner (`startRun`) serves sets, domain drills and the real exam; the config decides timer, instant feedback and palette.
+`QB` (191 questions) is tagged by domain and given an id (its index). Users log in (browser-only, localStorage). `pickFor(counts, repeats)` builds each test per user: 5–6 previously-seen questions (ones the user got wrong first) and the rest never-seen, keeping the domain mix; when unseen questions run out it falls back to the oldest-seen. `buildSet()`, `buildDrill()` and `buildExam()` call it. Per-user keys: `ccnaUsers`, `ccnaCur`, `ccnaSeen:<user>`, `ccnaSetBest:<user>`, `ccnaExamHist:<user>`. A single runner (`startRun`) serves sets, domain drills and the real exam; the config decides timer, instant feedback and palette.
 
 ## Deployment
 

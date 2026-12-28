@@ -156,6 +156,7 @@ th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu
 </style>
 </head>
 <body>
+<div id="loginHost"></div>
 <div class="wrap">
 
 <!-- ================= MAIN ================= -->
@@ -165,14 +166,15 @@ th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu
     <div class="row">
       <a class="pill" href="index.html">🎤 Mock interview</a>
       <a class="pill" href="subnetting.html">🔢 Subnetting Lab</a><a class="pill" href="scenarios.html">🛠 Scenario Lab</a>
+      <span class="pill" id="whoPill" style="color:var(--ink);font-weight:700;display:none"></span><button class="btn ghost sm" id="logoutBtn" style="display:none">Logout</button>
     </div>
   </div>
 
   <div class="hero">
     <h1>CCNA <em>Revision</em> &amp; Real Exam</h1>
-    <p>Mudhalla revise pannunga, activities-la practice pannunga, apram <b>7 sets × 25 questions</b> (175 questions, ella domain-um). Kadaisila <b>real exam simulator</b>: 100 questions, 120 minutes, scaled score – ennoda exam maadhiri.</p>
+    <p>Mudhalla revise pannunga, activities-la practice pannunga, apram <b>7 sets × 25 questions</b> (191-question bank, ella domain-um; ovvoru login-kkum different mix). Kadaisila <b>real exam simulator</b>: 100 questions, 120 minutes, scaled score – ennoda exam maadhiri.</p>
     <div class="stats">
-      <div class="stat"><b id="stQ">175</b><span>questions</span></div>
+      <div class="stat"><b id="stQ">191</b><span>questions</span></div>
       <div class="stat"><b>7</b><span>practice sets</span></div>
       <div class="stat"><b>6</b><span>exam domains</span></div>
       <div class="stat"><b id="stBest">–</b><span>best real-exam score</span></div>
@@ -209,7 +211,7 @@ th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu
 
   <!-- SETS -->
   <section id="p-sets" class="hidden">
-    <div class="box info">Ovvoru set-kum <b>25 questions</b>: Fundamentals 5 · Access 5 · IP Connectivity 6 · IP Services 3 · Security 4 · Automation 2. Ella 7 sets serndhu 175 questions – repeat illa.
+    <div class="box info">Ovvoru set-kum <b>25 questions</b>: Fundamentals 5 · Access 5 · IP Connectivity 6 · IP Services 3 · Security 4 · Automation 2. Login pannina <b>ungalukku mattum</b> thani question mix varum: ovvoru attempt-la <b>5–6 pazhaya questions</b> (mundhi paarthadhu, mukkiyama thappaana-vai) + <b>matha ellam pudhusu</b>. Ellaa pudhu questions-um mudinjaa dhaan pazhayadhu adhigam repeat aagum.
       <label style="display:block;margin-top:8px"><input type="checkbox" id="instant" checked> Ovvoru question-kum udane answer + explanation kaattu (practice mode)</label></div>
     <div class="grid" id="setGrid"></div>
   </section>
@@ -459,7 +461,7 @@ Q('sec',"Which attack floods a switch with random source MAC addresses to fill i
 Q('sec',"What is the main difference between DoS and DDoS?",["DDoS uses many distributed sources","DoS uses many sources","DDoS only targets DNS","DoS is encrypted"],"A distributed attack comes from many compromised hosts at once."),
 Q('sec',"Which security goal is addressed by hashing?",["Integrity","Confidentiality","Availability","Accounting"],"A hash lets the receiver verify the data was not altered."),
 
-/* ============ AUTOMATION & PROGRAMMABILITY (14) ============ */
+/* ============ AUTOMATION & PROGRAMMABILITY (30) ============ */
 Q('auto',"In a software-defined network, which plane contains the logic that decides where traffic should be sent?",["Control plane","Data plane","Management plane only","Physical plane"],"The control plane makes decisions; the data plane forwards."),
 Q('auto',"Which API type connects an SDN controller to applications and orchestration tools?",["Northbound API","Southbound API","Eastbound API","Westbound API"],"Northbound APIs face the applications; southbound APIs (OpenFlow, NETCONF) face the devices."),
 Q('auto',"Which two are southbound protocols or APIs used by controllers to configure devices? (Choose two.)",["NETCONF","OpenFlow","HTTP GET to the portal","Python"],"Controllers use NETCONF, RESTCONF, OpenFlow, SNMP or CLI to program network devices.",2),
@@ -473,8 +475,27 @@ Q('auto',"What is a benefit of Cisco DNA Center compared with managing each devi
 Q('auto',"Which is a benefit of network automation?",["Fewer configuration errors and more consistent configurations","It removes the need for security","It needs no testing","It increases manual work"],"Automation reduces human error and speeds up changes."),
 Q('auto',"What does the HTTP status code 401 mean?",["Unauthorized","OK","Not found","Created"],"200 = OK, 201 = Created, 401 = Unauthorized, 404 = Not found."),
 Q('auto',"Which part of a REST API request identifies the resource being accessed?",["The URI","The HTTP status code","The response body","The Content-Type"],"The Uniform Resource Identifier names the resource."),
-Q('auto',"In a traditional network, where does the control plane reside?",["Distributed on each device","On a central controller","On the cloud only","On the access points only"],"Each router and switch runs its own control plane; controller-based networks centralise it.")
+Q('auto',"In a traditional network, where does the control plane reside?",["Distributed on each device","On a central controller","On the cloud only","On the access points only"],"Each router and switch runs its own control plane; controller-based networks centralise it."),
+/* --- reviewed additions (second reviewer pass) --- */
+Q('auto',"A client sends an HTTP request to a REST API to add a new VLAN object. Which method and success status code are typically used?",["POST, 201 Created","GET, 200 OK","DELETE, 204 No Content","PUT, 404 Not Found"],"POST creates a new resource and a successful creation is normally answered with 201 Created. GET only reads, DELETE removes, and 404 is an error code, not a success code."),
+Q('auto',"A REST API call returns HTTP status 503 Service Unavailable. Which class of status code is this?",["5xx server error","4xx client error","3xx redirection","2xx success"],"Codes in the 5xx range mean the server failed or is unavailable even though the request may be valid. 4xx means the client sent a bad request, 3xx is redirection and 2xx is success."),
+Q('auto',"Which part of a REST API request tells the server what data format the client is sending, for example application/json?",["The Content-Type header","The URI path that names the target resource","The HTTP status line returned by the server","The query string after the question mark"],"The Content-Type header describes the format of the request body. The URI identifies the resource, the status line exists only in responses and the query string passes parameters, not the body format."),
+Q('auto',"Given {\"devices\":[{\"name\":\"SW1\",\"ip\":\"10.0.0.1\"},{\"name\":\"SW2\",\"ip\":\"10.0.0.2\"}]}, which value does devices[1].name return?",["SW2","SW1","10.0.0.2","devices"],"JSON arrays are zero-indexed, so devices[0] is the SW1 object and devices[1] is the SW2 object, whose name key holds SW2. 10.0.0.2 is the ip value of the same object, not its name."),
+Q('auto',"In a Cisco SD-Access fabric, which node stores the mapping of endpoint identifiers to their locations using LISP?",["Fabric control plane node","Fabric border node connected to external networks","Fabric edge node connected to endpoints","Wireless LAN controller"],"The control plane node acts as the LISP map server and resolver, tracking which edge node each endpoint sits behind. Edge nodes attach endpoints, border nodes link the fabric to outside networks, and a WLC manages access points rather than holding the fabric location database."),
+Q('auto',"In Ansible, what does the inventory file contain?",["The list of managed hosts and groups that playbooks target","The compiled firmware images that are pushed to each device","The NetFlow records exported by each managed interface","The private SSH key and password vault of the controller"],"An Ansible inventory defines which hosts and host groups are targeted by a playbook, and Ansible then pushes tasks to them, normally over SSH. It is not a firmware store, a flow collector or a key file."),
+Q('auto',"Which interface of Cisco DNA Center lets third-party applications request network actions programmatically?",["The northbound REST Intent API","A southbound CLI session over SSH to each switch","The console port on the controller appliance","An SNMP trap receiver on the managed devices"],"DNA Center exposes a REST-based Intent API northbound for applications and scripts. Southbound it talks to devices using methods such as SSH, SNMP and NETCONF, so the other options are not application-facing interfaces."),
+Q('auto',"Which Cisco DNA Center feature collects telemetry and highlights network or client health issues with suggested fixes?",["Assurance","Plug and Play","Software image repository","Template editor"],"DNA Center Assurance analyses telemetry from devices and clients to show health and propose remediation. Plug and Play onboards new devices, the image repository stores software and the template editor builds configuration templates."),
+Q('auto',"Which statement about RESTCONF is correct?",["It uses HTTP methods to access YANG-modelled data","It runs only over Telnet sessions to the device VTY lines","It is a proprietary Cisco CLI for configuring access switches","It uses OpenFlow messages to program the switch data plane"],"RESTCONF maps HTTP verbs such as GET and POST onto YANG-modelled configuration and state data, returning JSON or XML. It does not use Telnet, it is not a CLI, and OpenFlow is a separate SDN protocol."),
+/* --- reviewed additions, round 2 --- */
+Q('auto',"Which statement correctly contrasts the HTTP PUT and PATCH methods in a REST API?",["PUT sends a complete replacement of the resource, while PATCH sends only the changes","PUT sends only the changed fields, while PATCH sends a complete replacement of the resource","PUT deletes the resource and its children, while PATCH recreates it from a template","PATCH only retrieves the resource, while PUT only lists the available methods on it"],"PUT replaces the whole resource with the body supplied, whereas PATCH applies a partial modification to selected fields. The reversed statement swaps the two behaviours, and neither method is used for deleting or for listing options."),
+Q('auto',"How does Puppet deliver configuration to a managed node?",["The agent on the node periodically pulls its catalog from the Puppet master","The control node pushes playbooks to the device over SSH","An engineer pastes commands into each device's console session","An SNMP trap collector sends the configuration to the device"],"Puppet is agent-based and pull-driven: each agent checks in with the Puppet master at intervals and applies the catalog it receives. Pushing playbooks over SSH describes Ansible, while console pasting is manual work and SNMP traps only report events."),
+Q('auto',"Which two statements describe controller-based networking? (Choose two.)",["Intent is defined once on the controller and applied to many devices","Applications can request network changes through a northbound API","A controller can only manage a single device at a time","The controller itself forwards every user data packet instead of the switches"],"A controller provides a central point of policy and exposes northbound APIs, so it can configure many devices at once. It does not forward user traffic, because the data plane stays on the network devices, and it is built to manage many devices, not one.",2),
+Q('auto',"In an SD-Access fabric, which role do wired endpoints such as laptops and IP phones connect to directly?",["Fabric edge node","Fabric intermediate node","Cisco Identity Services Engine","A syslog collector"],"Edge nodes are the access devices that endpoints plug into, and they apply policy to that traffic. Intermediate nodes only provide underlay IP connectivity between fabric nodes, ISE is a policy and authentication server, and a syslog collector just stores log messages."),
+Q('auto',"Which statement correctly distinguishes HTTP status code 404 from 403?",["404 means the resource was not found, while 403 means access to it is forbidden","404 means access is forbidden, while 403 means the resource was not found","404 means the server crashed, while 403 means the client was redirected","Both are success codes, with 404 for reads and 403 for creates"],"Both codes are in the 4xx client-error class. 404 Not Found says the URI does not match a resource, whereas 403 Forbidden says the server understood the request but refuses to allow it. Neither is a success or redirect code."),
+Q('auto',"How many key-value pairs does the top-level JSON object contain: {\"name\":\"R1\",\"interfaces\":[{\"id\":\"Gi0/1\"},{\"id\":\"Gi0/2\"}],\"ospf\":{\"area\":0}}?",["3","2","4","5"],"The top-level pairs are name, interfaces and ospf, so there are three. The id and area keys sit inside nested objects, and the two items inside the interfaces array are values within a single pair, so they do not add to the top-level count."),
+Q('auto',"Which data format shows structure using indentation and hyphenated list items, with no braces or closing tags, as in Ansible playbooks?",["YAML","XML","JSON","CSV"],"YAML relies on indentation and dashes for lists, which makes it easy to read and the format used for Ansible playbooks. XML uses opening and closing tags, JSON uses braces and brackets, and CSV is flat comma-separated rows with no nesting."),
 ];
+
 /* ================= DOMAINS ================= */
 const DOMAINS = [
   {id:'fund',  name:'Network Fundamentals',          ico:'🧱', w:20},
@@ -697,14 +718,65 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(_){return null}},
 const jget = (k,d)=>{ try{ return JSON.parse(store.get(k)) ?? d; }catch(_){ return d; } };
 const DNAME = Object.fromEntries(DOMAINS.map(d=>[d.id,d.name]));
 const DICO  = Object.fromEntries(DOMAINS.map(d=>[d.id,d.ico]));
+QB.forEach((q,i)=>q.id=i);
 const BY = {}; DOMAINS.forEach(d=>BY[d.id]=QB.filter(q=>q.d===d.id));
 const SET_COUNTS = {fund:5, access:5, conn:6, svc:3, sec:4, auto:2};
 const EXAM_COUNTS = {fund:20, access:20, conn:25, svc:10, sec:15, auto:10};
 const EXAM_MIN = 120, PASS_PCT = 0.75;
 const fmtT = s => { s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0'); };
 
-function buildSet(i){ const qs=[]; DOMAINS.forEach(d=>{ const n=SET_COUNTS[d.id]; qs.push(...BY[d.id].slice(i*n,(i+1)*n)); }); return shuffle(qs); }
-function buildExam(){ const qs=[]; DOMAINS.forEach(d=>qs.push(...shuffle(BY[d.id]).slice(0,EXAM_COUNTS[d.id]))); return shuffle(qs); }
+/* ---- accounts (browser-only: stored in this browser's localStorage, not a server) ---- */
+const hashPin=(u,p)=>{ let h=2166136261; const x=u+'|'+p; for(let i=0;i<x.length;i++){ h^=x.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h.toString(36); };
+const getUsers=()=>jget('ccnaUsers',{});
+let USER=null;
+const UK=k=>k+':'+USER;
+function login(name,pin){
+  name=(name||'').trim(); const key=name.toLowerCase();
+  if(!/^[a-z0-9_.-]{2,20}$/i.test(name)) return 'Name: 2–20 letters / numbers (space illa).';
+  if(!/^\d{4,8}$/.test(pin||'')) return 'PIN: 4 to 8 digits venum.';
+  const us=getUsers(), h=hashPin(key,pin);
+  if(us[key]){ if(us[key].h!==h) return 'PIN thappu. Thirumba try pannunga.'; }
+  else { us[key]={name,h,created:Date.now()}; store.set('ccnaUsers',JSON.stringify(us)); }
+  USER=key; store.set('ccnaCur',key); return '';
+}
+function logout(){ USER=null; store.set('ccnaCur',''); showLogin(); }
+function showLogin(){
+  $('whoPill').style.display='none'; $('logoutBtn').style.display='none';
+  $('loginHost').innerHTML=`<div class="modal"><div class="card"><h3 style="margin-bottom:6px">🔐 Login</h3>
+   <p class="muted" style="margin-bottom:10px">Pudhu name + PIN kudutha account create aagum. Ungalukku thaniya question mix varum.</p>
+   <label>Name<input type="text" id="lgName" autocomplete="username" maxlength="20"></label>
+   <label style="display:block;margin-top:8px">PIN (4–8 digits)<input type="text" id="lgPin" inputmode="numeric" autocomplete="off" maxlength="8"></label>
+   <p id="lgErr" style="color:#c0262d;min-height:1.3em;margin:8px 0"></p>
+   <button class="btn" id="lgGo">Login / Create account →</button>
+   <p class="muted" style="font-size:.78rem;margin-top:10px">Note: idhu indha browser-la mattum save aagum (server illa). Vera device/browser-la login pannina progress theriyaadhu.</p></div></div>`;
+  const go=()=>{ const e=login($('lgName').value,$('lgPin').value); if(e){ $('lgErr').textContent=e; return; } $('loginHost').innerHTML=''; afterLogin(); };
+  $('lgGo').onclick=go; $('lgPin').onkeydown=e=>{ if(e.key==='Enter') go(); }; $('lgName').onkeydown=e=>{ if(e.key==='Enter') $('lgPin').focus(); };
+  setTimeout(()=>{ try{$('lgName').focus()}catch(_){} },0);
+}
+function afterLogin(){ $('whoPill').textContent='👤 '+(getUsers()[USER]||{}).name; $('whoPill').style.display=''; $('logoutBtn').style.display=''; refreshDash(); }
+
+/* ---- per-user question picker: ~5-6 old (wrong ones first) + rest NEW ---- */
+function pickFor(counts, repeats){
+  const seen=jget(UK('ccnaSeen'),{}), now=Date.now(), cnt={}, chosen=new Set(), out=[];
+  const take=q=>{ cnt[q.d]=(cnt[q.d]||0)+1; chosen.add(q.id); out.push(q); };
+  const room=q=>(cnt[q.d]||0)<(counts[q.d]||0);
+  // 1) old questions: the ones you got wrong first, then other seen ones (random), up to `repeats`
+  const seenQs=QB.filter(q=>seen[q.id]&&counts[q.d]), wrong=shuffle(seenQs.filter(q=>seen[q.id].w)), okQs=shuffle(seenQs.filter(q=>!seen[q.id].w));
+  for(const q of wrong.concat(okQs)){ if(out.length>=repeats) break; if(room(q)) take(q); }
+  // 2) the rest of each domain: NEW (never seen) questions
+  DOMAINS.forEach(d=>{
+    const n=counts[d.id]||0; if(!n) return;
+    shuffle(BY[d.id].filter(q=>!seen[q.id]&&!chosen.has(q.id))).forEach(q=>{ if(room(q)) take(q); });
+    // 3) new ones exhausted → oldest-seen first
+    BY[d.id].filter(q=>seen[q.id]&&!chosen.has(q.id)).sort((x,y)=>seen[x.id].t-seen[y.id].t).forEach(q=>{ if(room(q)) take(q); });
+  });
+  out.forEach(q=>{ const o=seen[q.id]||{}; seen[q.id]={t:now,n:(o.n||0)+1,w:!!o.w}; });
+  store.set(UK('ccnaSeen'),JSON.stringify(seen));
+  return shuffle(out);
+}
+const buildSet=()=>pickFor(SET_COUNTS, 5+Math.floor(Math.random()*2));
+const buildDrill=id=>{ const c={}; c[id]=10; return pickFor(c, 2); };
+const buildExam=()=>pickFor(EXAM_COUNTS, 0);
 const mk = q => ({q, order:shuffle(q.opts.map((_,i)=>i)), sel:[], checked:false});
 const isRight = it => it.sel.length===it.q.k && it.sel.every(i=>i<it.q.k);
 
@@ -721,7 +793,7 @@ function setTab(t){
 document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 
 function refreshDash(){
-  const best=jget('ccnaSetBest',{}), hist=jget('ccnaExamHist',[]);
+  const best=jget(UK('ccnaSetBest'),{}), hist=jget(UK('ccnaExamHist'),[]);
   $('setGrid').innerHTML = Array.from({length:7},(_,i)=>{
     const b=best['s'+i];
     return `<div class="setcard"><h3>Set ${i+1}</h3><div class="muted" style="font-size:.85rem">25 questions · all 6 domains</div>
@@ -731,7 +803,7 @@ function refreshDash(){
   $('stBest').textContent = hist.length ? Math.max(...hist.map(h=>h.scaled)) : '–';
   $('examHist').innerHTML = hist.length ? `<h3 style="margin-bottom:8px">Previous real-exam attempts</h3><table><thead><tr><th>Date</th><th>Score</th><th>Result</th><th>Correct</th></tr></thead><tbody>`+hist.slice().reverse().map(h=>`<tr><td>${esc(h.date)}</td><td><b>${h.scaled}</b></td><td>${h.scaled>=825?'✅ Pass':'❌ Fail'}</td><td>${h.correct}/${h.total}</td></tr>`).join('')+`</tbody></table>` : '<span class="muted">Innum real exam attempt pannala. All the best! 🍀</span>';
 }
-$('setGrid').onclick=e=>{ const b=e.target.closest('[data-set]'); if(!b) return; const i=+b.dataset.set; startRun({type:'set',idx:i,title:`Practice Set ${i+1}`,qs:buildSet(i),instant:$('instant').checked,minutes:0}); };
+$('setGrid').onclick=e=>{ const b=e.target.closest('[data-set]'); if(!b) return; const i=+b.dataset.set; startRun({type:'set',idx:i,title:`Practice Set ${i+1}`,qs:buildSet(),instant:$('instant').checked,minutes:0}); };
 $('examMix').innerHTML = DOMAINS.map(d=>`<span class="chip t">${d.ico} ${esc(d.name)} · ${EXAM_COUNTS[d.id]}</span>`).join('');
 $('startExam').onclick=()=>startRun({type:'exam',title:'CCNA Real Exam Simulation',qs:buildExam(),instant:false,minutes:EXAM_MIN});
 
@@ -741,7 +813,7 @@ $('reviseList').innerHTML = DOMAINS.map((d,i)=>{ const n=NOTES[d.id]; return `<d
  <div class="h4">Must-know commands</div><div class="chips">${n.cmds.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>
  <div class="h4">Exam traps</div><div class="box tip" style="margin-top:4px"><ul style="margin:0">${n.traps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
  <div style="margin-top:12px"><button class="btn sm" data-drill="${d.id}">Drill this domain (10 Qs) →</button></div></div></details>`; }).join('');
-$('reviseList').onclick=e=>{ const b=e.target.closest('[data-drill]'); if(!b) return; const id=b.dataset.drill; startRun({type:'drill',title:'Drill · '+DNAME[id],qs:shuffle(BY[id]).slice(0,10),instant:true,minutes:0}); };
+$('reviseList').onclick=e=>{ const b=e.target.closest('[data-drill]'); if(!b) return; const id=b.dataset.drill; startRun({type:'drill',title:'Drill · '+DNAME[id],qs:buildDrill(id),instant:true,minutes:0}); };
 
 /* ================= ACTIVITIES ================= */
 document.querySelectorAll('#actTabs button').forEach(b=>b.onclick=()=>{
@@ -838,6 +910,7 @@ cliDraw();
 /* ================= RUNNER ================= */
 let R=null, timerId=null;
 function startRun(cfg){
+  if(!USER){ showLogin(); return; }
   R={...cfg, items:cfg.qs.map(mk), cur:0, flags:new Set(), start:Date.now(), left:(cfg.minutes||0)*60};
   ['main','result'].forEach(id=>$(id).classList.add('hidden')); $('runner').classList.remove('hidden');
   $('rTitle').textContent=R.title; $('rTimer').classList.toggle('hidden',!R.minutes);
@@ -897,8 +970,9 @@ function finish(auto){
   const dom={}; DOMAINS.forEach(d=>dom[d.id]={n:0,c:0}); R.items.forEach(it=>{ dom[it.q.d].n++; if(isRight(it)) dom[it.q.d].c++; });
   LAST={cfg:R,items:R.items,flags:new Set(R.flags),correct,total,pct,secs,dom,auto};
   const scaled=Math.round(300+700*pct), pass=pct>=PASS_PCT;
-  if(R.type==='set'){ const b=jget('ccnaSetBest',{}); const p=Math.round(pct*100); b['s'+R.idx]=Math.max(b['s'+R.idx]||0,p); store.set('ccnaSetBest',JSON.stringify(b)); }
-  if(R.type==='exam'){ const h=jget('ccnaExamHist',[]); h.push({date:new Date().toLocaleDateString(),scaled,correct,total}); store.set('ccnaExamHist',JSON.stringify(h.slice(-10))); }
+  if(R.type==='set'){ const b=jget(UK('ccnaSetBest'),{}); const p=Math.round(pct*100); b['s'+R.idx]=Math.max(b['s'+R.idx]||0,p); store.set(UK('ccnaSetBest'),JSON.stringify(b)); }
+  if(R.type==='exam'){ const h=jget(UK('ccnaExamHist'),[]); h.push({date:new Date().toLocaleDateString(),scaled,correct,total}); store.set(UK('ccnaExamHist'),JSON.stringify(h.slice(-10))); }
+  { const sn=jget(UK('ccnaSeen'),{}); R.items.forEach(it=>{ const o=sn[it.q.id]||{t:Date.now(),n:1}; o.w=!isRight(it); sn[it.q.id]=o; }); store.set(UK('ccnaSeen'),JSON.stringify(sn)); } // remember which ones you got wrong → they come back first
   ['main','runner'].forEach(id=>$(id).classList.add('hidden')); $('result').classList.remove('hidden');
   $('resTitle').textContent=R.title;
   const col=pass?'#12a37f':pct>=.5?'#e8a200':'#e5484d';
@@ -923,7 +997,8 @@ $('revFilter').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; r
 $('resHome').onclick=()=>showMain();
 $('resRetry').onclick=()=>{ const c=LAST.cfg; if(c.type==='set') startRun({type:'set',idx:c.idx,title:c.title,qs:buildSet(c.idx),instant:c.instant,minutes:0}); else if(c.type==='exam') startRun({type:'exam',title:c.title,qs:buildExam(),instant:false,minutes:EXAM_MIN}); else startRun({...c,qs:shuffle(c.qs)}); };
 if(location.hash==='#exam') setTab('exam');
-refreshDash();
+$('logoutBtn').onclick=logout;
+{ const cur=store.get('ccnaCur'); if(cur && getUsers()[cur]){ USER=cur; afterLogin(); } else showLogin(); }
 </script>
 </body>
 </html>

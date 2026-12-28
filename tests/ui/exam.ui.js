@@ -1,13 +1,15 @@
 // CCNA exam prep (ccna-exam.html)
 const optEls = () => $$('#rCard .opt');
 const clickOpt = oi => { const e = document.querySelector(`#rCard .opt[data-o="${oi}"]`); ok(e, 'option ' + oi + ' present'); e.click(); }; // re-query: drawQ() re-renders after every click
-const clickAnswer = correct => { const k = R.items[R.cur].q.k; if (correct) for (let i = 0; i < k; i++) clickOpt(i); else clickOpt(k); };
+const clickAnswer = correct => { R.items[R.cur].sel = []; drawQ(); const k = R.items[R.cur].q.k;  /* start from a clean selection: re-clicking a chosen option toggles it off */ if (correct) for (let i = 0; i < k; i++) clickOpt(i); else clickOpt(k); };
 // answer a whole run through the UI. nCorrect questions right, the rest wrong; submit via modal
 const runAll = (nCorrect, { instant = false, stopAt = null } = {}) => { const n = R.items.length; for (let i = 0; i < n; i++) { if (i === stopAt) return; clickAnswer(i < nCorrect); if (instant) $('rCheck').click(); if (i < n - 1) $('rNext').click(); } };
 const submit = () => { $('rEnd').click(); ok(document.getElementById('mYes'), 'modal'); $('mYes').click(); };
+const doLogin = (n, pin) => { $('lgName').value = n; $('lgPin').value = pin; $('lgGo').click(); };
 const tab = id => document.querySelector(`#tabs .tab[data-t="${id}"]`).click();
 
-await t('dashboard: header stats, 4 tabs, Revise shown first', () => { eq(txt('stQ'), '175'); eq($$('#tabs .tab').length, 4); ok(vis('p-revise')); ok(!vis('p-sets')); });
+await t('login screen blocks the page until you sign in; bad PIN / name rejected', () => { ok(document.getElementById('lgGo'), 'login shown'); ok(getComputedStyle($('logoutBtn')).display === 'none' && getComputedStyle($('whoPill')).display === 'none', 'no empty user pill / Logout before login'); doLogin('a b', '1234'); ok(txt('lgErr').length > 3); doLogin('asha', '12'); ok(txt('lgErr').includes('PIN')); doLogin('asha', '1234'); ok(!document.getElementById('lgGo')); ok(txt('whoPill').includes('asha')); });
+await t('dashboard: header stats, 4 tabs, Revise shown first', () => { eq(txt('stQ'), '191'); eq($$('#tabs .tab').length, 4); ok(vis('p-revise')); ok(!vis('p-sets')); });
 await t('tabs switch panels (revise / act / sets / exam)', () => { ['act', 'sets', 'exam', 'revise'].forEach(x => { tab(x); ['revise', 'act', 'sets', 'exam'].forEach(y => eq(vis('p-' + y), x === y, x + '/' + y)); }); });
 await t('Revise: 6 domain sections with weights, 1st open, each has points/commands/traps', () => { eq($$('details.dom').length, 6); ok($$('details.dom')[0].open); const w = $$('.wbadge').map(x => x.textContent); ok(w[0].includes('20%') && w[2].includes('25%'), w.join()); $$('details.dom').forEach(d => { ok(d.querySelectorAll('.dbody li').length >= 8); ok(d.querySelectorAll('.chip').length >= 2); }); });
 await t('Practice sets: 7 cards, none attempted yet', () => { tab('sets'); eq($$('#setGrid .setcard').length, 7); ok(txt('setGrid').includes('Not attempted')); });
@@ -18,12 +20,12 @@ await t('wrong answer in instant mode: red option, green correct option, explana
 await t('Check without selecting anything does nothing', () => { $('rNext').click(); $('rCheck').click(); ok(!R.items[R.cur].checked); });
 await t('Previous / Next / palette navigation and arrow keys', () => { const c = R.cur; $('rPrev').click(); eq(R.cur, c - 1); $('rNext').click(); eq(R.cur, c); $$('#pal button')[10].click(); eq(R.cur, 10); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); eq(R.cur, 11); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' })); eq(R.cur, 10); $$('#pal button')[0].click(); ok($('rPrev').disabled); });
 await t('Flag for review toggles and shows on the palette', () => { $('rFlag').click(); ok(R.flags.has(R.cur)); ok($$('#pal button')[R.cur].classList.contains('flag')); ok(txt('rFlag').includes('Flagged')); $('rFlag').click(); ok(!R.flags.has(R.cur)); });
-await t('multi-answer question: can pick at most N options', () => { const i = R.items.findIndex(x => x.q.k > 1); if (i < 0) { startRun({ type: 'drill', title: 'x', qs: QB.filter(q => q.k > 1), instant: true, minutes: 0 }); } else { R.cur = i; drawQ(); } ok(txt('rCard').includes('Choose 2')); clickOpt(0); clickOpt(1); clickOpt(2); eq(R.items[R.cur].sel.length, 2); clickOpt(0); eq(R.items[R.cur].sel.length, 1); });
+await t('multi-answer question: can pick at most N options', () => { const i = R.items.findIndex(x => x.q.k > 1); if (i < 0) { startRun({ type: 'drill', title: 'x', qs: QB.filter(q => q.k > 1), instant: true, minutes: 0 }); } else { R.cur = i; } R.items[R.cur].sel = []; R.items[R.cur].checked = false; drawQ(); ok(txt('rCard').includes('Choose 2')); clickOpt(0); clickOpt(1); clickOpt(2); eq(R.items[R.cur].sel.length, 2); clickOpt(0); eq(R.items[R.cur].sel.length, 1); });
 await t('multi-answer scoring is all-or-nothing', () => { const q = QB.find(x => x.k === 2); const it = { q, order: [0, 1, 2, 3], sel: [0], checked: false }; ok(!isRight(it)); it.sel = [0, 1]; ok(isRight(it)); it.sel = [0, 2]; ok(!isRight(it)); it.sel = [0, 1, 2]; ok(!isRight(it)); });
-await t('Set 1 answered 100% correct through the UI → 25/25, exam-ready, best saved', () => { showMain('sets'); document.querySelector('[data-set="0"]').click(); runAll(25, { instant: true }); submit(); ok(vis('result')); ok(txt('resRing').includes('25/25'), txt('resRing')); ok(txt('resVerdict').includes('Exam-ready')); eq($$('#resDom tr').length, 6); ok(JSON.parse(localStorage.getItem('ccnaSetBest')).s0 === 100); });
+await t('Set 1 answered 100% correct through the UI → 25/25, exam-ready, best saved', () => { showMain('sets'); document.querySelector('[data-set="0"]').click(); runAll(25, { instant: true }); submit(); ok(vis('result')); ok(txt('resRing').includes('25/25'), txt('resRing')); ok(txt('resVerdict').includes('Exam-ready')); eq($$('#resDom tr').length, 6); ok(JSON.parse(localStorage.getItem('ccnaSetBest:asha')).s0 === 100); });
 await t('result review: All=25 entries, Wrong=0, Unanswered=0', () => { eq($$('#revList .rev').length, 25); document.querySelector('#revFilter [data-f="wrong"]').click(); eq($$('#revList .rev').length, 0); document.querySelector('#revFilter [data-f="skip"]').click(); eq($$('#revList .rev').length, 0); });
 await t('Set 1 answered 0% → 0/25 with review of all 25 mistakes and correct answers', () => { $('resRetry').click(); ok(vis('runner')); runAll(0, { instant: false }); submit(); ok(txt('resRing').includes('0/25')); ok(txt('resVerdict').includes('Start with revision')); document.querySelector('#revFilter [data-f="wrong"]').click(); eq($$('#revList .rev.no').length, 25); ok(txt('revList').includes('Correct answer')); });
-await t('best score keeps the higher value (100 stays after a 0% retry)', () => eq(JSON.parse(localStorage.getItem('ccnaSetBest')).s0, 100));
+await t('best score keeps the higher value (100 stays after a 0% retry)', () => eq(JSON.parse(localStorage.getItem('ccnaSetBest:asha')).s0, 100));
 await t('Practice mode OFF: no feedback during the set, palette shows "answered"', () => { showMain('sets'); $('instant').checked = false; document.querySelector('[data-set="1"]').click(); clickAnswer(true); ok(!document.getElementById('rCheck'), 'no check button'); ok(!txt('rCard').includes('Correct!')); ok($$('#pal button.ans').length === 1); });
 await t('unanswered + flagged questions are reported in the submit dialog', () => { R.flags.add(3); $('rEnd').click(); const m = txt('modalHost'); ok(m.includes('24 question(s) unanswered'), m); ok(m.includes('1</b> flagged') || m.includes('1 flagged') || /1\s*flagged/.test(m), m); $('mNo').click(); ok(vis('runner')); ok(!document.getElementById('mYes')); $('rEnd').click(); $('mYes').click(); ok(vis('result')); ok(txt('resTime').includes('Unanswered: 24')); });
 await t('domain drill from Revise: 10 questions of one domain, instant feedback', () => { showMain('revise'); document.querySelector('[data-drill="conn"]').click(); ok(vis('runner')); eq(R.items.length, 10); ok(R.items.every(x => x.q.d === 'conn')); ok(txt('rTitle').includes('IP Connectivity')); runAll(10, { instant: true }); submit(); ok(txt('resRing').includes('10/10')); });
@@ -52,3 +54,27 @@ await t('CLI lab: abbreviations accepted (conf t, sh ip int br, int g0/1, wr)', 
 await t('CLI lab UI: correct answer → green box; Enter advances; wrong → red with expected command', () => { document.querySelector('#actTabs [data-a="cli"]').click(); CL.order = shuffle(CLI.map((_, i) => i)); CL.n = 0; CL.ok = 0; CL.done = 0; cliDraw(); let t0 = CLI[CL.order[0]]; $('clIn').value = t0.a.find(a => !a.startsWith('re:')) || 'int g0/1'; $('clCheck').click(); ok(txt('clMsg').includes('Correct'), txt('clMsg')); $('clIn').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); eq(CL.n, 1); $('clIn').value = 'nonsense'; $('clCheck').click(); ok(txt('clMsg').includes('Expected')); eq(CL.done, 2); eq(CL.ok, 1); });
 await t('CLI lab UI: skip, show answer, and complete all 33 tasks', () => { $('clShow').click(); ok(txt('clMsg').includes('Answer')); let g = 0; while (CL.n < CLI.length && g++ < 100) $('clSkip').click(); ok(txt('a-cli').includes('CLI lab complete')); $('clRestart').click(); eq(CL.n, 0); });
 await t('navigation links point to existing pages', () => { const hrefs = $$('a[href]').map(a => a.getAttribute('href')); ok(hrefs.includes('index.html') && hrefs.includes('subnetting.html')); });
+
+const ids = qs => qs.map(q => q.id), inter = (a, b) => a.filter(x => b.includes(x)).length;
+const logoutBtn = () => $('logoutBtn').click();
+await t('per-login mixes: attempt 1 all new; attempts 2 and 3 have exactly 5-6 old questions, rest new; 25 unique per set', () => {
+  logoutBtn(); doLogin('ravi', '4321'); const seenBefore = new Set();
+  let prev = null; const reps = [];
+  for (let a = 0; a < 3; a++) { const qs = ids(buildSet()); eq(qs.length, 25); eq(new Set(qs).size, 25); const old = qs.filter(x => seenBefore.has(x)).length; reps.push(old); qs.forEach(x => seenBefore.add(x)); }
+  eq(reps[0], 0); ok(reps[1] >= 5 && reps[1] <= 6, 'attempt2 old=' + reps[1]); ok(reps[2] >= 5 && reps[2] <= 6, 'attempt3 old=' + reps[2]);
+});
+await t('wrong answers are brought back first as the old questions', () => {
+  logoutBtn(); doLogin('meena', '1111'); const first = buildSet();
+  const sn = JSON.parse(localStorage.getItem('ccnaSeen:meena')); const wrong = first.slice(0, 8).map(q => q.id); wrong.forEach(i => sn[i].w = true); first.slice(8).forEach(q => sn[q.id].w = false);
+  localStorage.setItem('ccnaSeen:meena', JSON.stringify(sn));
+  const again = ids(buildSet()); const old = again.filter(x => sn[x]); ok(old.length >= 5 && old.length <= 6); ok(old.every(x => wrong.includes(x)), 'repeats should come from the 8 wrong ones: ' + old);
+});
+await t('two different logins get different sets (not the same 25)', () => {
+  logoutBtn(); doLogin('user-a', '2222'); const a = ids(buildSet()); logoutBtn(); doLogin('user-b', '3333'); const b = ids(buildSet());
+  ok(inter(a, b) < 25, 'identical sets'); ok(inter(a, b) < 20, 'too similar: ' + inter(a, b));
+});
+await t('progress is per user: best score of asha is not visible to ravi', () => { logoutBtn(); doLogin('asha', '1234'); tab('sets'); ok(txt('setGrid').includes('100%')); logoutBtn(); doLogin('ravi', '4321'); tab('sets'); ok(!txt('setGrid').includes('100%')); });
+await t('wrong PIN for an existing user is refused; right PIN logs in; names are case-insensitive', () => { logoutBtn(); doLogin('ASHA', '9999'); ok(txt('lgErr').includes('PIN thappu')); doLogin('Asha', '1234'); ok(!document.getElementById('lgGo')); ok(txt('whoPill').includes('asha')); });
+await t('login survives reload state: ccnaCur stored; logout clears it and shows login', () => { eq(localStorage.getItem('ccnaCur'), 'asha'); logoutBtn(); eq(localStorage.getItem('ccnaCur'), ''); ok(document.getElementById('lgGo')); doLogin('asha', '1234'); });
+await t('exam prefers unseen questions: 100 unique questions', () => { const q = ids(buildExam()); eq(q.length, 100); eq(new Set(q).size, 100); });
+await t('after all questions are seen the picker still fills 25 unique (oldest first, no crash)', () => { logoutBtn(); doLogin('heavy', '5555'); for (let i = 0; i < 12; i++) { const q = ids(buildSet()); eq(new Set(q).size, 25); } });

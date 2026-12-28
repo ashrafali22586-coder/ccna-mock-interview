@@ -9,8 +9,8 @@ const { suite, eq, ok } = require('./lib/tf');
   const code = slice(js, 'const Q=', '/* ================= SETUP');
   const out = run(code, `return {QB, DOMAINS, CARDS, CLI, ORDERS, MATCH, NOTES};`);
   const { QB, DOMAINS, CARDS, CLI, ORDERS, MATCH, NOTES } = out;
-  const want = { fund: 35, access: 35, conn: 42, svc: 21, sec: 28, auto: 14 };
-  t('175 questions in total', () => eq(QB.length, 175));
+  const want = { fund: 35, access: 35, conn: 42, svc: 21, sec: 28, auto: 30 };
+  t('191 questions in total', () => eq(QB.length, 191));
   Object.entries(want).forEach(([d, n]) => t(`domain ${d} has ${n} questions`, () => eq(QB.filter(q => q.d === d).length, n)));
   t('every question has >=4 unique options', () => QB.forEach((q, i) => { ok(q.opts.length >= 4, 'Q' + i + ' options'); eq(new Set(q.opts).size, q.opts.length, 'Q' + i + ' duplicate option'); }));
   t('k (number of correct) is valid and < options', () => QB.forEach((q, i) => ok(q.k >= 1 && q.k < q.opts.length, 'Q' + i)));
@@ -19,11 +19,7 @@ const { suite, eq, ok } = require('./lib/tf');
   t('every question has an explanation', () => QB.forEach((q, i) => ok(q.why && q.why.length > 15, 'Q' + i)));
   t('no duplicate question text', () => eq(new Set(QB.map(q => q.text)).size, QB.length));
   t('no "all of the above" style options', () => QB.forEach(q => ok(!q.opts.some(o => /^(all|none|both) of the above$/i.test(o)), q.text)));
-  t('7 sets x 25 cover all 175 questions exactly once', () => {
-    const SC = { fund: 5, access: 5, conn: 6, svc: 3, sec: 4, auto: 2 }, seen = new Set();
-    for (let i = 0; i < 7; i++) { let n = 0; DOMAINS.forEach(d => { const sl = QB.filter(q => q.d === d.id).slice(i * SC[d.id], (i + 1) * SC[d.id]); eq(sl.length, SC[d.id], `set ${i + 1} ${d.id}`); sl.forEach(q => seen.add(q)); n += sl.length; }); eq(n, 25, 'set ' + (i + 1)); }
-    eq(seen.size, 175);
-  });
+  t('every domain has enough questions for 7 fresh sets per user (pool >= 7 x per-set count)', () => { const SC = { fund: 5, access: 5, conn: 6, svc: 3, sec: 4, auto: 2 }; Object.entries(SC).forEach(([d, n]) => ok(QB.filter(q => q.d === d).length >= 7 * n, d + ' pool too small')); eq(Object.values(SC).reduce((a, b) => a + b, 0), 25); });
   t('real exam: 100 questions fit domain weights (20/20/25/10/15/10)', () => { const W = { fund: 20, access: 20, conn: 25, svc: 10, sec: 15, auto: 10 }; let sum = 0; Object.entries(W).forEach(([d, n]) => { ok(want[d] >= n, d + ' pool too small'); sum += n; }); eq(sum, 100); });
   t('domain weights sum to 100%', () => eq(DOMAINS.reduce((a, d) => a + d.w, 0), 100));
   t('revision notes exist for every domain', () => DOMAINS.forEach(d => { ok(NOTES[d.id].points.length >= 6 && NOTES[d.id].cmds.length && NOTES[d.id].traps.length, d.id); }));

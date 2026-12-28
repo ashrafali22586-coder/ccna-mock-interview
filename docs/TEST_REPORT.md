@@ -1,20 +1,24 @@
 # Test Report — NetPrep CCNA Practice Suite
 
-Generated: 2026-12-20 14:20 UTC · Node v26.13.0 · Google Chrome 159.0.8154.108
+Generated: 2026-12-28 13:56 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
 
-**Overall: 206/206 checks passed** ✅
+**Overall: 284/285 checks passed** ❌
 
 ## Summary
 
 | Layer | Suite | Passed | Status |
 |---|---|---|---|
-| Deployment / "backend" (HTTP) | deployed-site | 22/22 | ✅ pass |
+| Deployment / "backend" (HTTP) | deployed-site | 21/22 | ❌ 1 failing |
 | Logic & data (Node) | exam-bank | 23/23 | ✅ pass |
 | Logic & data (Node) | interview-logic | 15/15 | ✅ pass |
 | Logic & data (Node) | lab-logic | 12/12 | ✅ pass |
 | Logic & data (Node) | subnetting-logic | 12/12 | ✅ pass |
-| Frontend UI (headless Chrome) | ui-exam | 45/45 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-exam | 54/54 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-flashcards-dark | 21/21 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-flashcards | 21/21 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-index | 31/31 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-notes-html-dark | 14/14 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-notes-html | 14/14 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-scenarios | 25/25 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-subnetting | 21/21 | ✅ pass |
 
@@ -38,7 +42,7 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 
 ## Detailed results
 
-### deployed-site — 22/22
+### deployed-site — 21/22
 
 | # | Test | Result |
 |---|---|---|
@@ -52,7 +56,7 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ✅ |
 | 9 | GET /subnetting.html contains page marker "Subnetting" and a <title> | ✅ |
 | 10 | GET /ccna-exam.html → 200 text/html | ✅ |
-| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ✅ |
+| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 109604B ≠ local 122163B (host may be serving an older commit, or local changes are not pushed yet) |
 | 12 | GET /ccna-exam.html contains page marker "CCNA" and a <title> | ✅ |
 | 13 | GET /scenarios.html → 200 text/html | ✅ |
 | 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ✅ |
@@ -69,13 +73,13 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 
 | # | Test | Result |
 |---|---|---|
-| 1 | 175 questions in total | ✅ |
+| 1 | 191 questions in total | ✅ |
 | 2 | domain fund has 35 questions | ✅ |
 | 3 | domain access has 35 questions | ✅ |
 | 4 | domain conn has 42 questions | ✅ |
 | 5 | domain svc has 21 questions | ✅ |
 | 6 | domain sec has 28 questions | ✅ |
-| 7 | domain auto has 14 questions | ✅ |
+| 7 | domain auto has 30 questions | ✅ |
 | 8 | every question has >=4 unique options | ✅ |
 | 9 | k (number of correct) is valid and < options | ✅ |
 | 10 | multi-answer questions say "Choose N" | ✅ |
@@ -83,7 +87,7 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 12 | every question has an explanation | ✅ |
 | 13 | no duplicate question text | ✅ |
 | 14 | no "all of the above" style options | ✅ |
-| 15 | 7 sets x 25 cover all 175 questions exactly once | ✅ |
+| 15 | every domain has enough questions for 7 fresh sets per user (pool >= 7 x per-set count) | ✅ |
 | 16 | real exam: 100 questions fit domain weights (20/20/25/10/15/10) | ✅ |
 | 17 | domain weights sum to 100% | ✅ |
 | 18 | revision notes exist for every domain | ✅ |
@@ -147,55 +151,116 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 11 | binary / decimal converters are exact (all 256 values) | ✅ |
 | 12 | mask helpers: /0../32 masks round-trip | ✅ |
 
-### ui-exam — 45/45
+### ui-exam — 54/54
 
 | # | Test | Result |
 |---|---|---|
-| 1 | dashboard: header stats, 4 tabs, Revise shown first | ✅ |
-| 2 | tabs switch panels (revise / act / sets / exam) | ✅ |
-| 3 | Revise: 6 domain sections with weights, 1st open, each has points/commands/traps | ✅ |
-| 4 | Practice sets: 7 cards, none attempted yet | ✅ |
-| 5 | Set 1 (practice mode): 25 questions, no timer, 6 domains | ✅ |
-| 6 | instant mode: option click selects, Check shows green correct + explanation + palette green | ✅ |
-| 7 | after checking, options are locked (clicking does nothing) | ✅ |
-| 8 | wrong answer in instant mode: red option, green correct option, explanation | ✅ |
-| 9 | Check without selecting anything does nothing | ✅ |
-| 10 | Previous / Next / palette navigation and arrow keys | ✅ |
-| 11 | Flag for review toggles and shows on the palette | ✅ |
-| 12 | multi-answer question: can pick at most N options | ✅ |
-| 13 | multi-answer scoring is all-or-nothing | ✅ |
-| 14 | Set 1 answered 100% correct through the UI → 25/25, exam-ready, best saved | ✅ |
-| 15 | result review: All=25 entries, Wrong=0, Unanswered=0 | ✅ |
-| 16 | Set 1 answered 0% → 0/25 with review of all 25 mistakes and correct answers | ✅ |
-| 17 | best score keeps the higher value (100 stays after a 0% retry) | ✅ |
-| 18 | Practice mode OFF: no feedback during the set, palette shows "answered" | ✅ |
-| 19 | unanswered + flagged questions are reported in the submit dialog | ✅ |
-| 20 | domain drill from Revise: 10 questions of one domain, instant feedback | ✅ |
-| 21 | Real exam: 100 questions drawn by domain weights, 2:00:00 timer, no feedback | ✅ |
-| 22 | exam timer counts down (virtual 5 s) | ✅ |
-| 23 | timer turns red in the last 10 minutes | ✅ |
-| 24 | exam palette: jump to Q50, flag it, answered state, navigation | ✅ |
-| 25 | exam boundary: exactly 75/100 correct → scaled 825 = PASS | ✅ |
-| 26 | exam boundary: 74/100 correct → scaled 818 = NOT YET | ✅ |
-| 27 | exam 100/100 → 1000; 0/100 → 300 | ✅ |
-| 28 | exam result: domain table, flagged filter, history row, best score on dashboard | ✅ |
-| 29 | exam: time up auto-submits with a notice | ✅ |
-| 30 | exam: Retry gives a fresh 100-question paper | ✅ |
-| 31 | exam: options are shuffled (correct answer not always option A) | ✅ |
-| 32 | Flashcards: 51 cards, flip on click, Known/Again, domain filter | ✅ |
-| 33 | Flashcards: finishing the deck shows completion and restart works | ✅ |
-| 34 | Match pairs: all 7 pools produce 6 unique pairs that can be solved | ✅ |
-| 35 | Match pairs: a wrong pair is rejected, counted as a try, and not locked | ✅ |
-| 36 | Match pairs: clicking a right item with no left item selected does nothing | ✅ |
-| 37 | Order: Check is disabled until all steps chosen; correct order passes for all 7 sequences | ✅ |
-| 38 | Order: reversed order fails and shows the correct sequence | ✅ |
-| 39 | Order: clicking a chosen step removes it; Reset and Next sequence work | ✅ |
-| 40 | CLI lab: 33 tasks; each accepted answer matches, case/space-insensitive; garbage never matches | ✅ |
-| 41 | CLI lab: abbreviations accepted (conf t, sh ip int br, int g0/1, wr) | ✅ |
-| 42 | CLI lab UI: correct answer → green box; Enter advances; wrong → red with expected command | ✅ |
-| 43 | CLI lab UI: skip, show answer, and complete all 33 tasks | ✅ |
-| 44 | navigation links point to existing pages | ✅ |
-| 45 | no uncaught JavaScript errors during the run | ✅ |
+| 1 | login screen blocks the page until you sign in; bad PIN / name rejected | ✅ |
+| 2 | dashboard: header stats, 4 tabs, Revise shown first | ✅ |
+| 3 | tabs switch panels (revise / act / sets / exam) | ✅ |
+| 4 | Revise: 6 domain sections with weights, 1st open, each has points/commands/traps | ✅ |
+| 5 | Practice sets: 7 cards, none attempted yet | ✅ |
+| 6 | Set 1 (practice mode): 25 questions, no timer, 6 domains | ✅ |
+| 7 | instant mode: option click selects, Check shows green correct + explanation + palette green | ✅ |
+| 8 | after checking, options are locked (clicking does nothing) | ✅ |
+| 9 | wrong answer in instant mode: red option, green correct option, explanation | ✅ |
+| 10 | Check without selecting anything does nothing | ✅ |
+| 11 | Previous / Next / palette navigation and arrow keys | ✅ |
+| 12 | Flag for review toggles and shows on the palette | ✅ |
+| 13 | multi-answer question: can pick at most N options | ✅ |
+| 14 | multi-answer scoring is all-or-nothing | ✅ |
+| 15 | Set 1 answered 100% correct through the UI → 25/25, exam-ready, best saved | ✅ |
+| 16 | result review: All=25 entries, Wrong=0, Unanswered=0 | ✅ |
+| 17 | Set 1 answered 0% → 0/25 with review of all 25 mistakes and correct answers | ✅ |
+| 18 | best score keeps the higher value (100 stays after a 0% retry) | ✅ |
+| 19 | Practice mode OFF: no feedback during the set, palette shows "answered" | ✅ |
+| 20 | unanswered + flagged questions are reported in the submit dialog | ✅ |
+| 21 | domain drill from Revise: 10 questions of one domain, instant feedback | ✅ |
+| 22 | Real exam: 100 questions drawn by domain weights, 2:00:00 timer, no feedback | ✅ |
+| 23 | exam timer counts down (virtual 5 s) | ✅ |
+| 24 | timer turns red in the last 10 minutes | ✅ |
+| 25 | exam palette: jump to Q50, flag it, answered state, navigation | ✅ |
+| 26 | exam boundary: exactly 75/100 correct → scaled 825 = PASS | ✅ |
+| 27 | exam boundary: 74/100 correct → scaled 818 = NOT YET | ✅ |
+| 28 | exam 100/100 → 1000; 0/100 → 300 | ✅ |
+| 29 | exam result: domain table, flagged filter, history row, best score on dashboard | ✅ |
+| 30 | exam: time up auto-submits with a notice | ✅ |
+| 31 | exam: Retry gives a fresh 100-question paper | ✅ |
+| 32 | exam: options are shuffled (correct answer not always option A) | ✅ |
+| 33 | Flashcards: 51 cards, flip on click, Known/Again, domain filter | ✅ |
+| 34 | Flashcards: finishing the deck shows completion and restart works | ✅ |
+| 35 | Match pairs: all 7 pools produce 6 unique pairs that can be solved | ✅ |
+| 36 | Match pairs: a wrong pair is rejected, counted as a try, and not locked | ✅ |
+| 37 | Match pairs: clicking a right item with no left item selected does nothing | ✅ |
+| 38 | Order: Check is disabled until all steps chosen; correct order passes for all 7 sequences | ✅ |
+| 39 | Order: reversed order fails and shows the correct sequence | ✅ |
+| 40 | Order: clicking a chosen step removes it; Reset and Next sequence work | ✅ |
+| 41 | CLI lab: 33 tasks; each accepted answer matches, case/space-insensitive; garbage never matches | ✅ |
+| 42 | CLI lab: abbreviations accepted (conf t, sh ip int br, int g0/1, wr) | ✅ |
+| 43 | CLI lab UI: correct answer → green box; Enter advances; wrong → red with expected command | ✅ |
+| 44 | CLI lab UI: skip, show answer, and complete all 33 tasks | ✅ |
+| 45 | navigation links point to existing pages | ✅ |
+| 46 | per-login mixes: attempt 1 all new; attempts 2 and 3 have exactly 5-6 old questions, rest new; 25 unique per set | ✅ |
+| 47 | wrong answers are brought back first as the old questions | ✅ |
+| 48 | two different logins get different sets (not the same 25) | ✅ |
+| 49 | progress is per user: best score of asha is not visible to ravi | ✅ |
+| 50 | wrong PIN for an existing user is refused; right PIN logs in; names are case-insensitive | ✅ |
+| 51 | login survives reload state: ccnaCur stored; logout clears it and shows login | ✅ |
+| 52 | exam prefers unseen questions: 100 unique questions | ✅ |
+| 53 | after all questions are seen the picker still fills 25 unique (oldest first, no crash) | ✅ |
+| 54 | no uncaught JavaScript errors during the run | ✅ |
+
+### ui-flashcards-dark — 21/21
+
+| # | Test | Result |
+|---|---|---|
+| 1 | deck loads: 861 cards with unique ids, non-empty question and answer, valid kinds | ✅ |
+| 2 | card kinds per 123 topics: 123 definition, 123 keywords, 246 interview, 123 how, 123 types, 123 quick-fact | ✅ |
+| 3 | first screen: "Card 1 / 861", front side shows the question | ✅ |
+| 4 | turn shuffle off: cards come in source order | ✅ |
+| 5 | tap flips the card and tapping again flips it back | ✅ |
+| 6 | Space key flips; arrow keys move | ✅ |
+| 7 | "I knew it" saves progress, moves on; "Again" un-saves it | ✅ |
+| 8 | keyboard K marks known, A marks again | ✅ |
+| 9 | kind filter: interview only = 246 cards, all interview | ✅ |
+| 10 | kind filter: definition + keywords = 246 cards | ✅ |
+| 11 | unit filter: each of the 12 units gives only its own cards and the counts add up to 861 | ✅ |
+| 12 | "Unknown only" hides cards already known | ✅ |
+| 13 | shuffle on gives a different order but the same cards | ✅ |
+| 14 | finishing a small deck shows the completion message | ✅ |
+| 15 | empty deck (everything known) shows a friendly message | ✅ |
+| 16 | reset progress clears known cards | ✅ |
+| 17 | answers render lists and keyword chips on the back of cards | ✅ |
+| 18 | front and back of EVERY one of the 861 cards are readable (WCAG contrast) | ✅ |
+| 19 | flashcard controls and header are readable | ✅ |
+| 20 | colour scheme under test is really applied (page is dark in the dark run, light in the light run) | ✅ |
+| 21 | no uncaught JavaScript errors during the run | ✅ |
+
+### ui-flashcards — 21/21
+
+| # | Test | Result |
+|---|---|---|
+| 1 | deck loads: 861 cards with unique ids, non-empty question and answer, valid kinds | ✅ |
+| 2 | card kinds per 123 topics: 123 definition, 123 keywords, 246 interview, 123 how, 123 types, 123 quick-fact | ✅ |
+| 3 | first screen: "Card 1 / 861", front side shows the question | ✅ |
+| 4 | turn shuffle off: cards come in source order | ✅ |
+| 5 | tap flips the card and tapping again flips it back | ✅ |
+| 6 | Space key flips; arrow keys move | ✅ |
+| 7 | "I knew it" saves progress, moves on; "Again" un-saves it | ✅ |
+| 8 | keyboard K marks known, A marks again | ✅ |
+| 9 | kind filter: interview only = 246 cards, all interview | ✅ |
+| 10 | kind filter: definition + keywords = 246 cards | ✅ |
+| 11 | unit filter: each of the 12 units gives only its own cards and the counts add up to 861 | ✅ |
+| 12 | "Unknown only" hides cards already known | ✅ |
+| 13 | shuffle on gives a different order but the same cards | ✅ |
+| 14 | finishing a small deck shows the completion message | ✅ |
+| 15 | empty deck (everything known) shows a friendly message | ✅ |
+| 16 | reset progress clears known cards | ✅ |
+| 17 | answers render lists and keyword chips on the back of cards | ✅ |
+| 18 | front and back of EVERY one of the 861 cards are readable (WCAG contrast) | ✅ |
+| 19 | flashcard controls and header are readable | ✅ |
+| 20 | colour scheme under test is really applied (page is dark in the dark run, light in the light run) | ✅ |
+| 21 | no uncaught JavaScript errors during the run | ✅ |
 
 ### ui-index — 31/31
 
@@ -232,6 +297,44 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 29 | ending with no answers goes back home | ✅ |
 | 30 | mic button without speech support shows a typed fallback hint (no crash) | ✅ |
 | 31 | no uncaught JavaScript errors during the run | ✅ |
+
+### ui-notes-html-dark — 14/14
+
+| # | Test | Result |
+|---|---|---|
+| 1 | 123 topic cards in 12 unit sections with 12 nav pills | ✅ |
+| 2 | every card has Definition, Example, How it works, Types, 5+ keyword chips and exactly 2 interview questions | ✅ |
+| 3 | interview answers are hidden until clicked (details closed by default) and non-empty | ✅ |
+| 4 | search "ospf" shows only matching topics and hides empty unit sections | ✅ |
+| 5 | search with no match shows the empty message | ✅ |
+| 6 | clearing the search restores all 123 topics | ✅ |
+| 7 | clicking a keyword chip searches for that keyword | ✅ |
+| 8 | Show all answers opens all 246 answers; second click closes them | ✅ |
+| 9 | studied tick is saved and counted; unticking removes it | ✅ |
+| 10 | topic numbers run 1..123 in order and titles are unique | ✅ |
+| 11 | every piece of text is readable (WCAG contrast >= 4.5, large text >= 3) against its own background | ✅ |
+| 12 | text stays readable when answers are opened and a keyword search is active | ✅ |
+| 13 | colour scheme under test is really applied (page is dark in the dark run, light in the light run) | ✅ |
+| 14 | no uncaught JavaScript errors during the run | ✅ |
+
+### ui-notes-html — 14/14
+
+| # | Test | Result |
+|---|---|---|
+| 1 | 123 topic cards in 12 unit sections with 12 nav pills | ✅ |
+| 2 | every card has Definition, Example, How it works, Types, 5+ keyword chips and exactly 2 interview questions | ✅ |
+| 3 | interview answers are hidden until clicked (details closed by default) and non-empty | ✅ |
+| 4 | search "ospf" shows only matching topics and hides empty unit sections | ✅ |
+| 5 | search with no match shows the empty message | ✅ |
+| 6 | clearing the search restores all 123 topics | ✅ |
+| 7 | clicking a keyword chip searches for that keyword | ✅ |
+| 8 | Show all answers opens all 246 answers; second click closes them | ✅ |
+| 9 | studied tick is saved and counted; unticking removes it | ✅ |
+| 10 | topic numbers run 1..123 in order and titles are unique | ✅ |
+| 11 | every piece of text is readable (WCAG contrast >= 4.5, large text >= 3) against its own background | ✅ |
+| 12 | text stays readable when answers are opened and a keyword search is active | ✅ |
+| 13 | colour scheme under test is really applied (page is dark in the dark run, light in the light run) | ✅ |
+| 14 | no uncaught JavaScript errors during the run | ✅ |
 
 ### ui-scenarios — 25/25
 

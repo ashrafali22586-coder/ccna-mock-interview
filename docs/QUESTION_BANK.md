@@ -5,7 +5,7 @@
 | Bank | Count | Where |
 |---|---|---|
 | Interview questions | 92 across 12 topics | `index.html` (`BANK`) |
-| Exam questions | 175 (fund 35 · access 35 · conn 42 · svc 21 · sec 28 · auto 14) | `ccna-exam.html` (`QB`) |
+| Exam questions | 191 (fund 35 · access 35 · conn 42 · svc 21 · sec 28 · auto 30) | `ccna-exam.html` (`QB`) |
 | Flashcards | 51 | `CARDS` |
 | Match-pair pools | 7 pools of 8 pairs (6 shown per round) | `MATCH` |
 | Ordering sequences | 7 | `ORDERS` |

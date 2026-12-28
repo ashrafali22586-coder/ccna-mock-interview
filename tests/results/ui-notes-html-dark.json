@@ -1,0 +1,63 @@
+{
+  "suite": "ui-notes-html-dark",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "seconds": 1,
+  "results": [
+    {
+      "name": "123 topic cards in 12 unit sections with 12 nav pills",
+      "ok": true
+    },
+    {
+      "name": "every card has Definition, Example, How it works, Types, 5+ keyword chips and exactly 2 interview questions",
+      "ok": true
+    },
+    {
+      "name": "interview answers are hidden until clicked (details closed by default) and non-empty",
+      "ok": true
+    },
+    {
+      "name": "search \"ospf\" shows only matching topics and hides empty unit sections",
+      "ok": true
+    },
+    {
+      "name": "search with no match shows the empty message",
+      "ok": true
+    },
+    {
+      "name": "clearing the search restores all 123 topics",
+      "ok": true
+    },
+    {
+      "name": "clicking a keyword chip searches for that keyword",
+      "ok": true
+    },
+    {
+      "name": "Show all answers opens all 246 answers; second click closes them",
+      "ok": true
+    },
+    {
+      "name": "studied tick is saved and counted; unticking removes it",
+      "ok": true
+    },
+    {
+      "name": "topic numbers run 1..123 in order and titles are unique",
+      "ok": true
+    },
+    {
+      "name": "every piece of text is readable (WCAG contrast >= 4.5, large text >= 3) against its own background",
+      "ok": true
+    },
+    {
+      "name": "text stays readable when answers are opened and a keyword search is active",
+      "ok": true
+    },
+    {
+      "name": "colour scheme under test is really applied (page is dark in the dark run, light in the light run)",
+      "ok": true
+    },
+    {
+      "name": "no uncaught JavaScript errors during the run",
+      "ok": true
+    }
+  ]
+}

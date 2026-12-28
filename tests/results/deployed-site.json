@@ -43,7 +43,8 @@
     },
     {
       "name": "GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed)",
-      "ok": true
+      "ok": false,
+      "err": "deployed 109604B ≠ local 122163B (host may be serving an older commit, or local changes are not pushed yet)"
     },
     {
       "name": "GET /ccna-exam.html contains page marker \"CCNA\" and a <title>",

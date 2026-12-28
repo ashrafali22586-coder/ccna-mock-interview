@@ -1,0 +1,91 @@
+{
+  "suite": "ui-flashcards",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "seconds": 1,
+  "results": [
+    {
+      "name": "deck loads: 861 cards with unique ids, non-empty question and answer, valid kinds",
+      "ok": true
+    },
+    {
+      "name": "card kinds per 123 topics: 123 definition, 123 keywords, 246 interview, 123 how, 123 types, 123 quick-fact",
+      "ok": true
+    },
+    {
+      "name": "first screen: \"Card 1 / 861\", front side shows the question",
+      "ok": true
+    },
+    {
+      "name": "turn shuffle off: cards come in source order",
+      "ok": true
+    },
+    {
+      "name": "tap flips the card and tapping again flips it back",
+      "ok": true
+    },
+    {
+      "name": "Space key flips; arrow keys move",
+      "ok": true
+    },
+    {
+      "name": "\"I knew it\" saves progress, moves on; \"Again\" un-saves it",
+      "ok": true
+    },
+    {
+      "name": "keyboard K marks known, A marks again",
+      "ok": true
+    },
+    {
+      "name": "kind filter: interview only = 246 cards, all interview",
+      "ok": true
+    },
+    {
+      "name": "kind filter: definition + keywords = 246 cards",
+      "ok": true
+    },
+    {
+      "name": "unit filter: each of the 12 units gives only its own cards and the counts add up to 861",
+      "ok": true
+    },
+    {
+      "name": "\"Unknown only\" hides cards already known",
+      "ok": true
+    },
+    {
+      "name": "shuffle on gives a different order but the same cards",
+      "ok": true
+    },
+    {
+      "name": "finishing a small deck shows the completion message",
+      "ok": true
+    },
+    {
+      "name": "empty deck (everything known) shows a friendly message",
+      "ok": true
+    },
+    {
+      "name": "reset progress clears known cards",
+      "ok": true
+    },
+    {
+      "name": "answers render lists and keyword chips on the back of cards",
+      "ok": true
+    },
+    {
+      "name": "front and back of EVERY one of the 861 cards are readable (WCAG contrast)",
+      "ok": true
+    },
+    {
+      "name": "flashcard controls and header are readable",
+      "ok": true
+    },
+    {
+      "name": "colour scheme under test is really applied (page is dark in the dark run, light in the light run)",
+      "ok": true
+    },
+    {
+      "name": "no uncaught JavaScript errors during the run",
+      "ok": true
+    }
+  ]
+}

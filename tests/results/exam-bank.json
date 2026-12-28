@@ -2,7 +2,7 @@
   "suite": "exam-bank",
   "results": [
     {
-      "name": "175 questions in total",
+      "name": "191 questions in total",
       "ok": true
     },
     {
@@ -26,7 +26,7 @@
       "ok": true
     },
     {
-      "name": "domain auto has 14 questions",
+      "name": "domain auto has 30 questions",
       "ok": true
     },
     {
@@ -58,7 +58,7 @@
       "ok": true
     },
     {
-      "name": "7 sets x 25 cover all 175 questions exactly once",
+      "name": "every domain has enough questions for 7 fresh sets per user (pool >= 7 x per-set count)",
       "ok": true
     },
     {
