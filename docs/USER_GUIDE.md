@@ -12,7 +12,10 @@
 
 Tips: speak in full sentences — answers under 12 words score at most 2/10 and under 25 words at most 5/10. Understand the concept, don't memorise: explain *what it is, how it works, where it is used*.
 
-## Subnetting Lab (subnetting.html)
+## Subnetting (Scenario Lab → "Subnetting" tab; old subnetting.html redirects here)
+
+The **Notes** (notes.html) and **Flashcards** (flashcards.html) pages are in the top menu bar too.
+
 
 - **Learn**: click bits to see binary ⇄ decimal, learn powers of 2, class ranges, CIDR → mask table, formulas and a worked example.
 - **Practice**: choose a level (Basic → Medium) or a specific sum type. Fill every box, press **Check** (or Enter). Use **Hint** or **Show solution** when stuck; **Next** (or Enter) for a new sum. Accepted formats: `/27` or `27`, extra spaces, binary without leading zeros.

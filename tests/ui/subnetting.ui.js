@@ -1,4 +1,7 @@
-// Subnetting Lab (subnetting.html)
+// Subnetting tab inside Scenario Lab (scenarios.html)
+const SUB = window.__SUB, G = SUB.G, b8 = SUB.b8;
+['cur','st','qNo','level','newQ'].forEach(k => Object.defineProperty(window, k, { get: () => SUB[k], configurable: true }));
+document.querySelector('#mainTabs .tab[data-tab="sub"]').click();
 const maskOf = c => [0, 1, 2, 3].map(i => { const b = Math.max(0, Math.min(8, c - 8 * i)); return b === 0 ? 0 : 256 - Math.pow(2, 8 - b); }).join('.');
 const fill = q => q.fields.forEach((f, i) => { const el = document.getElementById('f' + i); el.value = f.kind === 'cidr' ? '/' + f.ans : f.kind === 'bin' ? b8(f.ans) : String(f.ans); });
 const pickType = key => { document.querySelector('#lvl [data-l="0"]').click(); $('typeSel').value = key; $('typeSel').dispatchEvent(new Event('change')); };
@@ -36,4 +39,4 @@ await t('keyboard: Enter checks, Enter again moves to next sum', () => { pickTyp
 await t('lifetime "Solved" counter is persisted in localStorage', () => { ok(+localStorage.getItem('subTotal') >= 10); ok(txt('totalPill').includes('Solved: ' + st.total)); });
 await t('1,000 random sums of the Mixed level generate without problems and are solvable by their own answers', () => { document.querySelector('#lvl [data-l="0"]').click(); $('typeSel').value = ''; $('typeSel').dispatchEvent(new Event('change')); for (let i = 0; i < 1000; i++) { newQ(); fill(cur); $('checkBtn').click(); cur.fields.forEach((_, j) => ok(document.getElementById('f' + j).classList.contains('ok'), cur.key + ' f' + j)); } });
 
-await t('top menu bar lists all 5 tools (Mock Interview first) and marks this page as current', () => { const a = $$('nav.np-nav a'); eq(a.length, 5); ok(a[0].textContent.includes('Mock Interview')); eq(JSON.stringify(a.map(x => x.getAttribute('href'))), JSON.stringify(['index.html', 'subnetting.html', 'ccna-exam.html', 'scenarios.html', 'terminal-lab.html'])); const cur = a.filter(x => x.hasAttribute('aria-current')); eq(cur.length, 1); eq(cur[0].getAttribute('href'), 'subnetting.html'); });
+await t('top menu bar lists all 6 tools (Mock Interview first) and marks this page as current', () => { const a = $$('nav.np-nav a'); eq(a.length, 6); ok(a[0].textContent.includes('Mock Interview')); eq(JSON.stringify(a.map(x => x.getAttribute('href'))), JSON.stringify(['index.html', 'ccna-exam.html', 'scenarios.html', 'terminal-lab.html', 'notes.html', 'flashcards.html'])); const cur = a.filter(x => x.hasAttribute('aria-current')); eq(cur.length, 1); eq(cur[0].getAttribute('href'), 'scenarios.html'); });

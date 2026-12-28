@@ -24,7 +24,7 @@
 
 Interview planning: `PROFILES` (IT services, networking vendor, security vendor, telecom/ISP, cloud/product, bank, default) give base topic weights by company type; JD keywords add weight to matching topics; the role (`NOC`, `network engineer`, `security`, …) adjusts it. Largest-remainder rounding guarantees exactly 25.
 
-### subnetting.html — Subnetting Lab
+### Subnetting (tab inside scenarios.html; subnetting.html is a redirect stub)
 Learn tab is interactive explanations. Practice tab: `G` has 17 generator objects grouped by level; each builds a random question, the expected answers and a worked solution from the shared `sub()` calculator.
 
 ### terminal-lab.html — Terminal Lab

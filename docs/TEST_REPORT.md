@@ -1,28 +1,28 @@
 # Test Report — NetPrep CCNA Practice Suite
 
-Generated: 2026-12-28 14:27 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
+Generated: 2026-12-28 14:53 UTC · Node v26.13.0 · Google Chrome 159.0.8154.113
 
-**Overall: 424/433 checks passed** ❌
+**Overall: 430/442 checks passed** ❌
 
 ## Summary
 
 | Layer | Suite | Passed | Status |
 |---|---|---|---|
-| Deployment / "backend" (HTTP) | deployed-site | 16/25 | ❌ 9 failing |
+| Deployment / "backend" (HTTP) | deployed-site | 16/28 | ❌ 12 failing |
 | Logic & data (Node) | exam-bank | 23/23 | ✅ pass |
 | Logic & data (Node) | interview-logic | 15/15 | ✅ pass |
-| Logic & data (Node) | lab-logic | 12/12 | ✅ pass |
+| Logic & data (Node) | lab-logic | 13/13 | ✅ pass |
 | Logic & data (Node) | subnetting-logic | 12/12 | ✅ pass |
 | Logic & data (Node) | terminal-engine | 104/104 | ✅ pass |
-| Frontend UI (headless Chrome) | ui-exam | 54/54 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-exam | 55/55 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-flashcards-dark | 21/21 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-flashcards | 21/21 | ✅ pass |
-| Frontend UI (headless Chrome) | ui-index | 31/31 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-index | 32/32 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-notes-html-dark | 14/14 | ✅ pass |
 | Frontend UI (headless Chrome) | ui-notes-html | 14/14 | ✅ pass |
-| Frontend UI (headless Chrome) | ui-scenarios | 25/25 | ✅ pass |
-| Frontend UI (headless Chrome) | ui-subnetting | 21/21 | ✅ pass |
-| Frontend UI (headless Chrome) | ui-terminal | 41/41 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-scenarios | 26/26 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-subnetting | 22/22 | ✅ pass |
+| Frontend UI (headless Chrome) | ui-terminal | 42/42 | ✅ pass |
 
 ## What "backend" means here
 
@@ -44,35 +44,38 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 
 ## Detailed results
 
-### deployed-site — 16/25
+### deployed-site — 16/28
 
 | # | Test | Result |
 |---|---|---|
 | 1 | GET / → 200 text/html | ✅ |
-| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162881B (host may be serving an older commit, or local changes are not pushed yet) |
+| 2 | GET / body is identical to local index.html (deployed = committed) | ❌ deployed 162881B ≠ local 162750B (host may be serving an older commit, or local changes are not pushed yet) |
 | 3 | GET / contains page marker "NetPrep" and a <title> | ✅ |
 | 4 | GET /index.html → 200 text/html | ✅ |
-| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 161850B ≠ local 162881B (host may be serving an older commit, or local changes are not pushed yet) |
+| 5 | GET /index.html body is identical to local index.html (deployed = committed) | ❌ deployed 162881B ≠ local 162750B (host may be serving an older commit, or local changes are not pushed yet) |
 | 6 | GET /index.html contains page marker "NetPrep" and a <title> | ✅ |
-| 7 | GET /subnetting.html → 200 text/html | ✅ |
-| 8 | GET /subnetting.html body is identical to local subnetting.html (deployed = committed) | ❌ deployed 38631B ≠ local 39547B (host may be serving an older commit, or local changes are not pushed yet) |
-| 9 | GET /subnetting.html contains page marker "Subnetting" and a <title> | ✅ |
-| 10 | GET /ccna-exam.html → 200 text/html | ✅ |
-| 11 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 122163B ≠ local 123079B (host may be serving an older commit, or local changes are not pushed yet) |
-| 12 | GET /ccna-exam.html contains page marker "CCNA" and a <title> | ✅ |
-| 13 | GET /scenarios.html → 200 text/html | ✅ |
-| 14 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ❌ deployed 52430B ≠ local 53346B (host may be serving an older commit, or local changes are not pushed yet) |
-| 15 | GET /scenarios.html contains page marker "Scenario Lab" and a <title> | ✅ |
-| 16 | GET /terminal-lab.html → 200 text/html | ❌ status 404 |
-| 17 | GET /terminal-lab.html body is identical to local terminal-lab.html (deployed = committed) | ❌ deployed 10B ≠ local 85584B (host may be serving an older commit, or local changes are not pushed yet) |
-| 18 | GET /terminal-lab.html contains page marker "Terminal Lab" and a <title> | ❌ marker/title missing |
-| 19 | unknown path returns 404 (not a soft 200) | ✅ |
-| 20 | HEAD request works | ✅ |
-| 21 | served over HTTPS | ✅ |
-| 22 | response time under 5 s for each page (warm) | ✅ |
-| 23 | every relative link between pages resolves to a 200 | ❌ terminal-lab.html → 404 |
-| 24 | no server API exists: /api, /api/questions return 404 (documented as static-only) | ✅ |
-| 25 | only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs | ✅ |
+| 7 | GET /notes.html → 200 text/html | ❌ status 404 |
+| 8 | GET /notes.html body is identical to local notes.html (deployed = committed) | ❌ deployed 10B ≠ local 294801B (host may be serving an older commit, or local changes are not pushed yet) |
+| 9 | GET /notes.html contains page marker "Notes" and a <title> | ❌ marker/title missing |
+| 10 | GET /flashcards.html → 200 text/html | ❌ status 404 |
+| 11 | GET /flashcards.html body is identical to local flashcards.html (deployed = committed) | ❌ deployed 10B ≠ local 281293B (host may be serving an older commit, or local changes are not pushed yet) |
+| 12 | GET /flashcards.html contains page marker "Flashcards" and a <title> | ❌ marker/title missing |
+| 13 | GET /ccna-exam.html → 200 text/html | ✅ |
+| 14 | GET /ccna-exam.html body is identical to local ccna-exam.html (deployed = committed) | ❌ deployed 123079B ≠ local 123086B (host may be serving an older commit, or local changes are not pushed yet) |
+| 15 | GET /ccna-exam.html contains page marker "CCNA" and a <title> | ✅ |
+| 16 | GET /scenarios.html → 200 text/html | ✅ |
+| 17 | GET /scenarios.html body is identical to local scenarios.html (deployed = committed) | ❌ deployed 53346B ≠ local 85009B (host may be serving an older commit, or local changes are not pushed yet) |
+| 18 | GET /scenarios.html contains page marker "Scenario Lab" and a <title> | ✅ |
+| 19 | GET /terminal-lab.html → 200 text/html | ✅ |
+| 20 | GET /terminal-lab.html body is identical to local terminal-lab.html (deployed = committed) | ❌ deployed 85584B ≠ local 85568B (host may be serving an older commit, or local changes are not pushed yet) |
+| 21 | GET /terminal-lab.html contains page marker "Terminal Lab" and a <title> | ✅ |
+| 22 | unknown path returns 404 (not a soft 200) | ✅ |
+| 23 | HEAD request works | ✅ |
+| 24 | served over HTTPS | ✅ |
+| 25 | response time under 5 s for each page (warm) | ✅ |
+| 26 | every relative link between pages resolves to a 200 | ❌ notes.html → 404 |
+| 27 | no server API exists: /api, /api/questions return 404 (documented as static-only) | ✅ |
+| 28 | only external dependency is Google Fonts (soft: falls back to system fonts); no external scripts/CSS/APIs | ✅ |
 
 ### exam-bank — 23/23
 
@@ -122,7 +125,7 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 14 | company profiles detect style | ✅ |
 | 15 | company placeholder is replaced in question text | ✅ |
 
-### lab-logic — 12/12
+### lab-logic — 13/13
 
 | # | Test | Result |
 |---|---|---|
@@ -137,7 +140,8 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 9 | activities: every item valid for its kind (answer index in range, options distinct) | ✅ |
 | 10 | fact checks on well-known ports and subnet facts used in the activities | ✅ |
 | 11 | subnetting scenario facts: /26 blocks of 64 (100 -> .64 net, 130 -> .128 net) | ✅ |
-| 12 | index, subnetting and ccna-exam all link to scenarios.html; scenarios.html links back to all three | ✅ |
+| 12 | index and ccna-exam link to scenarios.html; scenarios.html links back to index, ccna-exam and terminal-lab | ✅ |
+| 13 | old subnetting.html is only a redirect stub to scenarios.html#subnetting; no page links to it any more | ✅ |
 
 ### subnetting-logic — 12/12
 
@@ -265,7 +269,7 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 103 | pending prompts: Ctrl-C style cancel is handled by the UI (engine keeps a pending prompt object), blank answers use defaults | ✅ |
 | 104 | engine robustness: 3000 random garbage/command-fragment lines never throw | ✅ |
 
-### ui-exam — 54/54
+### ui-exam — 55/55
 
 | # | Test | Result |
 |---|---|---|
@@ -322,7 +326,8 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 51 | login survives reload state: ccnaCur stored; logout clears it and shows login | ✅ |
 | 52 | exam prefers unseen questions: 100 unique questions | ✅ |
 | 53 | after all questions are seen the picker still fills 25 unique (oldest first, no crash) | ✅ |
-| 54 | no uncaught JavaScript errors during the run | ✅ |
+| 54 | top menu bar lists all 6 tools (Mock Interview first) and marks this page as current | ✅ |
+| 55 | no uncaught JavaScript errors during the run | ✅ |
 
 ### ui-flashcards-dark — 21/21
 
@@ -376,7 +381,7 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 20 | colour scheme under test is really applied (page is dark in the dark run, light in the light run) | ✅ |
 | 21 | no uncaught JavaScript errors during the run | ✅ |
 
-### ui-index — 31/31
+### ui-index — 32/32
 
 | # | Test | Result |
 |---|---|---|
@@ -410,7 +415,8 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 28 | "Practice weak topics" starts a new interview limited to the weak topics | ✅ |
 | 29 | ending with no answers goes back home | ✅ |
 | 30 | mic button without speech support shows a typed fallback hint (no crash) | ✅ |
-| 31 | no uncaught JavaScript errors during the run | ✅ |
+| 31 | top menu bar lists all 6 tools (Mock Interview first) and marks this page as current | ✅ |
+| 32 | no uncaught JavaScript errors during the run | ✅ |
 
 ### ui-notes-html-dark — 14/14
 
@@ -450,7 +456,7 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 13 | colour scheme under test is really applied (page is dark in the dark run, light in the light run) | ✅ |
 | 14 | no uncaught JavaScript errors during the run | ✅ |
 
-### ui-scenarios — 25/25
+### ui-scenarios — 26/26
 
 | # | Test | Result |
 |---|---|---|
@@ -478,9 +484,10 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 22 | "type" activity: empty submit ignored, wrong then right input handled; Enter key works | ✅ |
 | 23 | "line" activity: clicking the wrong line shows the bug line in green | ✅ |
 | 24 | "fixed" (OSI layer) and "tf" activities score correctly in both directions | ✅ |
-| 25 | no uncaught JavaScript errors during the run | ✅ |
+| 25 | top menu bar lists all 6 tools (Mock Interview first) and marks this page as current | ✅ |
+| 26 | no uncaught JavaScript errors during the run | ✅ |
 
-### ui-subnetting — 21/21
+### ui-subnetting — 22/22
 
 | # | Test | Result |
 |---|---|---|
@@ -504,9 +511,10 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 18 | keyboard: Enter checks, Enter again moves to next sum | ✅ |
 | 19 | lifetime "Solved" counter is persisted in localStorage | ✅ |
 | 20 | 1,000 random sums of the Mixed level generate without problems and are solvable by their own answers | ✅ |
-| 21 | no uncaught JavaScript errors during the run | ✅ |
+| 21 | top menu bar lists all 6 tools (Mock Interview first) and marks this page as current | ✅ |
+| 22 | no uncaught JavaScript errors during the run | ✅ |
 
-### ui-terminal — 41/41
+### ui-terminal — 42/42
 
 | # | Test | Result |
 |---|---|---|
@@ -550,4 +558,5 @@ The site is **100% static** (3 HTML files, no server code, no database, no API).
 | 38 | progress survives a reload (stored per user key) and guest key is used without login | ✅ |
 | 39 | page links: back to the other NetPrep pages | ✅ |
 | 40 | contrast audit (WCAG AA) of the whole page incl. terminal | ✅ |
-| 41 | no uncaught JavaScript errors during the run | ✅ |
+| 41 | top menu bar lists all 6 tools (Mock Interview first) and marks this page as current | ✅ |
+| 42 | no uncaught JavaScript errors during the run | ✅ |

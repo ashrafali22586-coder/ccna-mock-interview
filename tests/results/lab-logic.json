@@ -46,7 +46,11 @@
       "ok": true
     },
     {
-      "name": "index, subnetting and ccna-exam all link to scenarios.html; scenarios.html links back to all three",
+      "name": "index and ccna-exam link to scenarios.html; scenarios.html links back to index, ccna-exam and terminal-lab",
+      "ok": true
+    },
+    {
+      "name": "old subnetting.html is only a redirect stub to scenarios.html#subnetting; no page links to it any more",
       "ok": true
     }
   ]

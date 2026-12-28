@@ -8,14 +8,14 @@ if (!fs.existsSync(CHROME)) { console.error('Chrome not found. Set CHROME=...');
 const version = spawnSync(CHROME, ['--version']).stdout.toString().trim();
 const SUITES = [
   { name: 'ui-index', page: 'index.html', file: 'index.ui.js' },
-  { name: 'ui-subnetting', page: 'subnetting.html', file: 'subnetting.ui.js' },
+  { name: 'ui-subnetting', page: 'scenarios.html', file: 'subnetting.ui.js' },
   { name: 'ui-exam', page: 'ccna-exam.html', file: 'exam.ui.js' },
   { name: 'ui-scenarios', page: 'scenarios.html', file: 'scenarios.ui.js' },
   { name: 'ui-terminal', page: 'terminal-lab.html', file: 'terminal.ui.js' },
-  { name: 'ui-notes-html', page: 'study/CCNA-Networking-Notes.html', file: 'notes.ui.js' },
-  { name: 'ui-notes-html-dark', page: 'study/CCNA-Networking-Notes.html', file: 'notes.ui.js', dark: true },
-  { name: 'ui-flashcards', page: 'study/CCNA-Flashcards.html', file: 'flash.ui.js' },
-  { name: 'ui-flashcards-dark', page: 'study/CCNA-Flashcards.html', file: 'flash.ui.js', dark: true }
+  { name: 'ui-notes-html', page: 'notes.html', file: 'notes.ui.js' },
+  { name: 'ui-notes-html-dark', page: 'notes.html', file: 'notes.ui.js', dark: true },
+  { name: 'ui-flashcards', page: 'flashcards.html', file: 'flash.ui.js' },
+  { name: 'ui-flashcards-dark', page: 'flashcards.html', file: 'flash.ui.js', dark: true }
 ];
 const EARLY = d => `<script>window.__DARK=${d};window.__ERR=[];addEventListener('error',function(e){__ERR.push(String(e.message))});addEventListener('unhandledrejection',function(e){__ERR.push(String(e.reason))});</script>`;
 const harness = suite => `<script>
@@ -41,7 +41,7 @@ for (const s of SUITES) {
   if (!fs.existsSync(path.join(ROOT, s.page))) { console.log(`\n[${s.name}] SKIPPED (${s.page} is not in this checkout)`); continue; }
   let html = fs.readFileSync(path.join(ROOT, s.page), 'utf8');
   const suiteCode = fs.readFileSync(path.join(__dirname, '_contrast.js'), 'utf8') + fs.readFileSync(path.join(__dirname, s.file), 'utf8');
-  if (/study\//.test(s.page)) html = html.replace(/@media\s*\(prefers-color-scheme:\s*dark\)/g, s.dark ? '@media all' : '@media not all'); // force the scheme under test
+  if (/^(notes|flashcards)\.html$/.test(s.page)) html = html.replace(/@media\s*\(prefers-color-scheme:\s*dark\)/g, s.dark ? '@media all' : '@media not all'); // force the scheme under test
   html = html.replace('<head>', () => '<head>' + EARLY(!!s.dark)).replace(/<\/body>\s*<\/html>\s*$/, () => harness(suiteCode) + '</body></html>');
   const f = path.join(tmp, path.basename(s.page)); fs.writeFileSync(f, html);
   const t0 = Date.now();

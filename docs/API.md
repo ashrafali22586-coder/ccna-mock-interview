@@ -7,7 +7,9 @@
 | Method | Path | Returns |
 |---|---|---|
 | GET/HEAD | `/` and `/index.html` | Mock Interview page (`text/html`) |
-| GET/HEAD | `/subnetting.html` | Subnetting Lab |
+| GET/HEAD | `/subnetting.html` | Redirect stub → `scenarios.html#subnetting` |
+| GET/HEAD | `/notes.html` | Interactive notes (123 topics) |
+| GET/HEAD | `/flashcards.html` | Interactive flashcards (861 cards) |
 | GET/HEAD | `/ccna-exam.html` | CCNA Exam Prep |
 | GET/HEAD | `/scenarios.html` | Scenario Lab (worked examples, scenarios, activities) |
 | GET/HEAD | `/terminal-lab.html` | Terminal Lab (simulated Cisco IOS terminal, 18 scenarios) |
@@ -66,7 +68,7 @@ Q(domain, text, opts, why, k)
 // k:      number of correct answers (default 1); k>1 shows "Choose k"
 ```
 
-### Subnetting generator (`subnetting.html`)
+### Subnetting generator (`scenarios.html`, Subnetting tab; IIFE, exposed as `window.__SUB`)
 
 `G[key].make()` returns `{ prompt, fields:[{label, kind, ans, opts?}], hint, steps:[...] }`. `kind` is one of `ip`, `cidr`, `bin`, `num`, `net` (network/CIDR such as `10.0.0.0/26`), `choice`.
 

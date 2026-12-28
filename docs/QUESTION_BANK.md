@@ -13,7 +13,7 @@
 | Worked-example generators | 9 | `EX` in `scenarios.html` |
 | Troubleshooting scenarios | 13 (2 questions each) | `SCEN` |
 | Activity breaks | 6 (3–4 items each) | `ACTS` |
-| Subnetting generators | 17 (6 basic · 5 easy-medium · 6 medium) | `G` in `subnetting.html` |
+| Subnetting generators | 17 (6 basic · 5 easy-medium · 6 medium) | `G` in `scenarios.html` (Subnetting tab) |
 
 ## Adding an exam question
 

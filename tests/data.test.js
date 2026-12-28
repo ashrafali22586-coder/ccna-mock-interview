@@ -57,10 +57,10 @@ const { suite, eq, ok } = require('./lib/tf');
   s.finish();
 }
 
-/* ---------- subnetting.html : generators vs an independent implementation ---------- */
+/* ---------- scenarios.html (Subnetting tab) : generators vs an independent implementation ---------- */
 {
   const s = suite('subnetting-logic'); const { t } = s;
-  const js = script('subnetting.html');
+  const js = script('scenarios.html');
   const code = slice(js, 'const rnd=', '/* ================= LEARN TAB') + 'const W=[128,64,32,16,8,4,2,1];\n' + slice(js, '/* ================= EXPLAINERS', '/* ================= PRACTICE UI');
   const L = body => run(code, body);
   // Independent reference: string-based binary arithmetic (different algorithm from the page's integer maths)
